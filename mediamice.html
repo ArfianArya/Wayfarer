@@ -1,683 +1,265 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>MediaMICE — Arfian Arya</title>
+<meta name="description" content="MediaMICE case study: turning a news feed into a cohesive digital magazine through content structure, navigation and visual storytelling.">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="alternate icon" href="favicon.ico" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0A0A0A" />
+<style>x-dc{display:contents}x-dc:not(.ready){visibility:hidden}</style>
+<script src="wf-runtime.js" defer></script>
+<link rel="stylesheet" href="case.css">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/fonts.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/colors.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/typography.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/spacing.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/motion.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/effects.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/base.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/styles.css">
-<link rel="stylesheet" href="theme.css">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script src="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/_ds_bundle.js"></script>
-<script src="night.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Gochi+Hand&amp;display=swap" />
 <style>
-  @keyframes night-fog { 0% { transform: translate3d(-5%,0,0) } 100% { transform: translate3d(5%,0,0) } }
-  :root { --ash: #D8D0C0; --ash-dim: #A39B8B; }
-  html, body { margin: 0; padding: 0; background: var(--ink); }
-  html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-snap-type: none; scroll-behavior: auto } }
-  a { color: var(--ash); text-decoration: none; }
-  a:hover { color: var(--gold-bright); }
-  @keyframes twinkle { 0%, 100% { opacity: .28 } 50% { opacity: .62 } }
-  @keyframes firefly-glow { 0%, 100% { opacity: .06; transform: scale(.75) } 38% { opacity: 1; transform: scale(1.18) } 64% { opacity: .3; transform: scale(.92) } }
-  @keyframes firefly-path { 0% { transform: translate3d(0,0,0) } 30% { transform: translate3d(22px,-16px,0) } 60% { transform: translate3d(-14px,-30px,0) } 100% { transform: translate3d(9px,-46px,0) } }
-  @keyframes forest-breathe { 0%, 100% { transform: scale(1.02) translate3d(0,0,0) } 50% { transform: scale(1.06) translate3d(-14px,8px,0) } }
-  @keyframes hint-drop { 0%, 100% { transform: translateY(0); opacity: .5 } 50% { transform: translateY(6px); opacity: 1 } }
-  @media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important } }
+body{margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{padding:8px 12px;border:1px solid var(--ln2);background:var(--p1);font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+.dir{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:22px}
+.dir .fig{margin:0}
+.dir h3{font-family:var(--disp);font-weight:700;font-size:22px;margin:10px 0 10px}
+.badge{display:inline-block;padding:5px 9px;font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.badge.s{background:var(--red);color:#fff}
+.badge.e{border:1px solid var(--ln2);color:var(--mut)}
+.dec{margin-top:26px;padding:24px 26px;background:var(--tx);color:#fff}
+.dec b{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2vw,28px);display:block;margin:8px 0 10px}
+.dec p{color:#D8D8DE;margin:0}
+.front{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.front .cd h3{font-size:20px}
+.front dl{margin:0}
+.front dt{font-weight:600;font-size:15px;margin-top:12px}
+.front dd{margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--mut)}
+.kp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:22px}
+.brw{border:1px solid var(--ln2);background:var(--p1)}
+.brw-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--ln)}
+.brw-bar i{width:10px;height:10px;border:1px solid var(--ln2)}
+.brw-bar i:first-child{background:var(--red);border-color:var(--red)}
+.brw-bar span{flex:1;padding:6px 10px;background:var(--p2);font-family:var(--mono);font-size:11px;color:var(--mut)}
+.brw-in{height:clamp(420px,46vw,640px);overflow-y:auto;scrollbar-width:thin}
+.brw-in img{display:block;width:100%;height:auto}
+.kp h3{font-family:var(--disp);font-weight:700;font-size:24px;margin:10px 0 12px}
+@media (max-width:1000px){.dir,.kp{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.front{grid-template-columns:minmax(0,1fr)}}
+.lg .wf-mk{width:28px !important;height:28px !important;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.lg .wf-mk-eyes{transform-origin:15px 16.6px;animation:lgblink 4.2s infinite}
+@keyframes lgblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}
+.lg:hover .wf-mk{transform:rotate(-10deg) translateY(-1px)}
+.lg .wf-wm{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.035em}
+.lg .wf-wm i{font-style:normal;color:#DDF58A}
+.hd.s .lg .wf-wm i,.pg .hd .lg .wf-wm i{color:#5B3FD9}
 </style>
 </helmet>
 
-<div style="position: relative; width: 100%; background: var(--ink); font-family: Geist, system-ui, sans-serif; overflow-x: hidden">
-
-  <div style="position: fixed; inset: 0; z-index: 0; pointer-events: none">
-    <div style="position: absolute; inset: -8%; background-image: url(assets/forest.jpg); background-size: cover; background-position: 50% 40%; filter: brightness(.6) contrast(1.06); animation: forest-breathe 46s ease-in-out infinite"></div>
-    <div style="position: absolute; inset: 0; background: radial-gradient(70% 54% at 50% 40%, rgba(var(--ink-rgb),.44), rgba(var(--ink-rgb),.9) 78%), linear-gradient(180deg, rgba(var(--ink-rgb),.74), rgba(var(--ink-rgb),.48) 30%, rgba(var(--ink-rgb),.93))"></div>
-    <div data-night-depth="true" style="position: absolute; inset: 0; background: var(--ink); opacity: 0"></div>
-    <div data-night-fog="true" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0; will-change: opacity">
-      <div style="position: absolute; left: -30%; width: 160%; top: 52%; height: 42%; background: radial-gradient(30% 46% at 24% 50%, rgba(150,124,88,.06), rgba(150,124,88,0) 70%), radial-gradient(34% 40% at 66% 58%, rgba(150,124,88,.05), rgba(150,124,88,0) 70%), radial-gradient(24% 44% at 92% 46%, rgba(150,124,88,.055), rgba(150,124,88,0) 70%); animation: night-fog 80s ease-in-out infinite alternate"></div>
-      <div style="position: absolute; left: -30%; width: 160%; top: 8%; height: 36%; background: radial-gradient(28% 44% at 36% 50%, rgba(130,106,74,.045), rgba(130,106,74,0) 70%), radial-gradient(30% 40% at 78% 40%, rgba(130,106,74,.04), rgba(130,106,74,0) 70%); animation: night-fog 110s ease-in-out infinite alternate-reverse"></div>
-      <div style="position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, rgba(var(--ink-rgb),.35) 30%, rgba(var(--ink-rgb),.8) 100%)"></div>
-    </div>
-    <div style="position: absolute; inset: -14%; background: radial-gradient(44% 32% at 42% 26%, rgba(214,178,120,.10), rgba(214,178,120,0) 70%)"></div>
-    <sc-for list="{{ fireflies }}" as="f" hint-placeholder-count="12">
-      <div style="position: absolute; left: {{ f.left }}; top: {{ f.top }}; animation: firefly-path {{ f.pathDur }} ease-in-out infinite alternate; animation-delay: {{ f.delay }}">
-        <div style="width: {{ f.size }}; height: {{ f.size }}; border-radius: 50%; background: #F2DCAF; filter: blur({{ f.blur }}); box-shadow: 0 0 {{ f.halo }} rgba(227,192,138,.8), 0 0 {{ f.haloWide }} rgba(var(--gold-rgb),.4); opacity: {{ f.peak }}; animation: firefly-glow {{ f.dur }} ease-in-out infinite; animation-delay: {{ f.delay }}"></div>
-      </div>
-    </sc-for>
-    <div style="position: absolute; top: 14%; left: 12%; width: 1px; height: 1px; border-radius: 50%; background: #FFF6D6; opacity: .5; animation: twinkle 6s ease-in-out infinite; box-shadow: 0 0 0 .5px rgba(255,246,214,.6), 24vw 5vh 0 0 #FFF6D6, 44vw -2vh 0 0 rgba(255,246,214,.7), 61vw 9vh 0 0 #FFF6D6, 72vw 3vh 0 0 rgba(255,246,214,.55), 14vw 28vh 0 0 rgba(255,246,214,.7), 36vw 40vh 0 0 #FFF6D6, 50vw 22vh 0 0 rgba(255,246,214,.5), 66vw 46vh 0 0 rgba(255,246,214,.8), 79vw 32vh 0 0 #FFF6D6, 6vw 54vh 0 0 rgba(255,246,214,.6), 30vw 65vh 0 0 rgba(255,246,214,.75), 55vw 60vh 0 0 #FFF6D6, 74vw 70vh 0 0 rgba(255,246,214,.5), 20vw 76vh 0 0 rgba(255,246,214,.65), 46vw 82vh 0 0 #FFF6D6"></div>
+<div class="pg t-mm" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="{{ hdCls }}">
+  <input type="checkbox" id="mn-t" class="mn-t" aria-label="Menu" aria-controls="mn-p" />
+  <div class="wrap hd-in">
+    <a class="lg" href="index.html" aria-label="Wayfarer, home"><svg class="wf-mk" viewBox="0 0 30 30" aria-hidden="true"><path d="M19.5 7.2 Q26.5 1.8 27.6 9.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4.5 19.5 C4.5 5.5 25.5 5.5 25.5 19.5 C21.8 25.4 8.2 25.4 4.5 19.5 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><g class="wf-mk-eyes"><circle cx="12.3" cy="16.6" r="2" fill="currentColor"/><circle cx="17.7" cy="16.6" r="2" fill="currentColor"/></g><path d="M7.5 25.6 Q15 29.4 22.5 25.6" fill="none" stroke="#5B3FD9" stroke-width="2.6" stroke-linecap="round"/></svg><span class="wf-wm">Wayfarer<i>.</i></span></a>
+    <nav aria-label="Primary"><ul class="nv"><li><a href="index.html">Home</a></li><li><a class="cur" href="projects.html">Project</a></li><li><a href="about.html">Profile</a></li></ul></nav>
+    <div class="hd-b"><a class="cta lt" href="mailto:arfianarya@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div>
+    <label class="mn-b" for="mn-t" aria-label="Open menu"><i></i><i></i></label>
   </div>
+  <span class="prog" ref="{{ setProg }}" aria-hidden="true"></span>
+  <div class="mn-p" id="mn-p"><ul><li><a href="index.html"><span>01</span>Home<em aria-hidden="true">↗</em></a></li><li><a class="cur" href="projects.html"><span>02</span>Project<em aria-hidden="true">↗</em></a></li><li><a href="about.html"><span>03</span>Profile<em aria-hidden="true">↗</em></a></li></ul><div class="mn-f"><a href="mailto:arfianarya@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div></div><label class="mn-x" for="mn-t" aria-hidden="true"></label>
+</header>
 
-  <div style="position: fixed; top: 0; left: 0; right: 0; z-index: 12; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px min(6vw, 92px); background: rgba(var(--ink-rgb),{{ navVeil }}); backdrop-filter: {{ navBlur }}; border-bottom: 1px solid rgba(var(--gold-rgb),{{ navLine }}); transition: background 400ms ease, border-color 400ms ease">
-    <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: var(--parchment)" style-hover="color: var(--gold-bright)">
-      <img src="assets/wordmark.png" alt="Wayfarer" decoding="async" style="display: block; height: clamp(22px, 6vw, 30px); width: auto">
-    </a>
-    <button type="button" onClick="{{ toggleMenu }}" aria-label="Menu" style="display: {{ burgerDisplay }}; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -10px; padding: 0; background: none; border: 0; cursor: pointer">
-      <span style="display: block; width: 22px; height: 1px; background: var(--gold); transform: {{ burgerTop }}; transition: transform 300ms cubic-bezier(.4,0,.2,1)"></span>
-      <span style="display: block; width: 22px; height: 1px; background: var(--gold); opacity: {{ burgerMidOp }}; transition: opacity 180ms ease"></span>
-      <span style="display: block; width: 22px; height: 1px; background: var(--gold); transform: {{ burgerBot }}; transition: transform 300ms cubic-bezier(.4,0,.2,1)"></span>
-    </button>
-    <div onClick="{{ closeMenu }}" style="display: {{ navLinksDisplay }}; flex-direction: {{ navDir }}; align-items: {{ navAlign }}; gap: {{ navGap }}; position: {{ navMenuPos }}; top: {{ navMenuTop }}; left: {{ navMenuSide }}; right: {{ navMenuSide }}; padding: {{ navMenuPad }}; background: {{ navMenuBg }}; border-bottom: {{ navMenuLine }}; backdrop-filter: {{ navMenuBlur }}">
-      <div data-nav-item="true" onClick="{{ goHome }}" style="display: flex; align-items: {{ navItemAlign }}; cursor: pointer; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.NavLink" href="index.html" hint-size="60px,18px">Home</x-import>
-      </div>
-      <div data-nav-item="true" onClick="{{ goProjects }}" style="display: flex; align-items: {{ navItemAlign }}; cursor: pointer; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.NavLink" href="projects.html" active="{{ trueVal }}" hint-size="70px,18px">Projects</x-import>
-      </div>
-      <div data-nav-item="true" onClick="{{ goAbout }}" style="display: flex; align-items: {{ navItemAlign }}; cursor: pointer; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.NavLink" href="about.html" hint-size="80px,18px">About Me</x-import>
-      </div>
-      <div style="display: flex; align-items: {{ navItemAlign }}; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <button type="button" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="display: flex; align-items: center; gap: 12px; width: {{ navItemW }}; padding: {{ themeBtnPad }}; background: none; border: 0; font: 600 14px/1.2 var(--font-body); letter-spacing: .02em; color: var(--parchment); cursor: pointer; transition: color 150ms ease" style-hover="color: var(--gold-bright)">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="display: {{ sunDisp }}; flex: none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: {{ moonDisp }}; flex: none"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
-          <span style="display: {{ themeTextDisp }}">{{ themeText }}</span>
-        </button>
-      </div>
+<main id="main">
+<section class="wrap ch">
+  <div class="ch-g">
+  <h1 class="ttl">From news feed to digital magazine.</h1>
+    <div class="ch-r">
+    <p class="sub">Transforming MediaMICE into a cohesive digital magazine experience through thoughtful content structure, navigation and visual storytelling.</p>
+      <div class="stks" aria-label="Key numbers"><span class="stk s0"><b>4</b><span>key page templates</span></span><span class="stk s1"><b>2</b><span>visual directions</span></span></div>
     </div>
   </div>
+</section>
+<div class="cover-x"><figure class="cover" style="margin-left: 0; margin-right: 0; margin-bottom: 0"><img src="assets/mm/cover-wide.jpg" alt="MediaMICE website screens" decoding="async" /></figure></div>
+<section class="wrap pinfo" aria-labelledby="pi-t">
+  <h2 class="mi" id="pi-t">Project information</h2>
+  <div class="meta"><div><span class="pl">Client</span><b>MediaMICE</b></div><div><span class="pl">Platform</span><b>Website</b></div><div><span class="pl">Year</span><b>2025</b></div><div><span class="pl">Role</span><b>UI/UX Designer</b></div></div>
+</section>
 
-  <div style="position: fixed; top: 50%; right: {{ railRight }}; z-index: 11; transform: translateY(-50%); display: {{ railDisplay }}; flex-direction: column; align-items: flex-end; gap: 2px; pointer-events: none; opacity: {{ railOp }}; transition: opacity 600ms ease">
-    <sc-for list="{{ pageNav }}" as="p" hint-placeholder-count="13">
-      <div onClick="{{ p.go }}" title="{{ p.label }}" style="position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 12px; height: 22px; padding-left: 14px; pointer-events: auto; cursor: pointer; color: {{ p.color }}; transition: color 300ms cubic-bezier(.4,0,.2,1)" style-hover="color: var(--gold-bright)">
-        <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; position: absolute; right: 46px; opacity: {{ p.labelOp }}; transform: translateX({{ p.labelX }}); pointer-events: none; transition: opacity 300ms cubic-bezier(.4,0,.2,1), transform 300ms cubic-bezier(.4,0,.2,1)">{{ p.label }}</span>
-        <span style="display: {{ p.numDisplay }}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .1em; opacity: {{ p.numOp }}; transition: opacity 300ms cubic-bezier(.4,0,.2,1)">{{ p.num }}</span>
-        <span style="width: {{ p.tick }}; height: 1px; background: currentColor; transition: width 300ms cubic-bezier(.4,0,.2,1)"></span>
+<div class="wrap cb">
+  <nav class="toc" aria-label="Table of content"><div class="toc-hd"><p class="toc-h">Table of Content</p><span class="toc-c">01 / 06</span></div><span class="toc-bar" aria-hidden="true"><i></i></span><a href="#problem"><span class="te">The problem</span><span class="tt">Where the story began</span><i aria-hidden="true">↘</i></a><a href="#brief"><span class="te">The brief</span><span class="tt">What they wanted</span><i aria-hidden="true">↘</i></a><a href="#directions"><span class="te">Directions</span><span class="tt">Two directions on the table</span><i aria-hidden="true">↘</i></a><a href="#solution"><span class="te">The solution</span><span class="tt">Turning a website into a magazine</span><i aria-hidden="true">↘</i></a><a href="#pages"><span class="te">Key pages</span><span class="tt">Key pages</span><i aria-hidden="true">↘</i></a><a href="#results"><span class="te">The results</span><span class="tt">Output, verified</span><i aria-hidden="true">↘</i></a></nav>
+  <div>
+    <section id="problem" class="cs rv">
+      <span class="mono red">The problem</span>
+      <h2>Where the <span class="h2g">story began</span></h2>
+      <p>MediaMICE publishes across a wide editorial landscape: news, magazines, conference coverage and industry-specific reporting for the global eye care community. During the initial review of the existing website, we identified several challenges that made it difficult for users to navigate and discover that content.</p>
+      <div class="cards k-card">
+        <div class="cd"><span class="mono red">Challenge 01</span><h3>Complex content structure</h3><p>MediaMICE carries news, magazines, conference coverage and industry-specific topics. The existing structure made it hard to see how those sections related to one another; each felt like a separate site.</p></div>
+        <div class="cd"><span class="mono red">Challenge 02</span><h3>Unclear navigation</h3><p>The navigation held many categories and content types but lacked a clear hierarchy, so readers could not quickly get to the content they came for.</p></div>
       </div>
-    </sc-for>
+    </section>
+
+    <section id="brief" class="cs rv">
+      <span class="mono red">The brief</span>
+      <h2>What <span class="h2g">they wanted</span></h2>
+      <p class="big">Create a clearer, more intuitive experience that helps readers <b>discover content easily</b>, and gives MediaMICE a stronger, more cohesive digital presence.</p>
+      <div class="role"><span class="role-wf" aria-hidden="true"><span class="rw-fig"><svg viewBox="0 0 60 66"><rect x="5" y="30" width="15" height="22" rx="5" fill="#FFC7A3"></rect><rect x="8" y="36" width="9" height="6" rx="2" fill="#E89F74"></rect><path d="M17 34 Q30 26 43 34 L47 60 Q30 66 13 60 Z" fill="#D8CCFF"></path><ellipse  cx="23" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><ellipse  cx="37" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><line x1="50" y1="12" x2="53" y2="64" stroke="#C9A27A" stroke-width="3" stroke-linecap="round"></line><circle cx="50" cy="10" r="4.5" fill="#DDF58A"></circle><circle cx="51" cy="40" r="3.5" fill="#F4F4F4"></circle><path d="M36 14 Q48 2 52 14 Q46 13 42 18 Z" fill="#F4F4F4"></path><path d="M12 32 C12 9 48 9 48 32 C42 40 18 40 12 32 Z" fill="#F4F4F4"></path><ellipse cx="30" cy="28" rx="11" ry="8.5" fill="#151517"></ellipse><g class="rw-eyes"><circle cx="26" cy="28" r="2.6" fill="#BDEBF7"></circle><circle cx="34" cy="28" r="2.6" fill="#BDEBF7"></circle></g><path d="M17 37 Q30 44 43 37 L43 41 Q30 48 17 41 Z" fill="#DDF58A"></path><path d="M38 41 L42 51 L36 49 Z" fill="#DDF58A"></path></svg></span><span class="rw-say">Hi, that's me!</span></span><span class="mono red">Role</span><p>As a UI/UX Designer, I designed and refined the MediaMICE web experience, focusing on UX structure, navigation, content discovery and visual consistency. I collaborated with cross-functional stakeholders to translate business and content requirements into a clearer, more intuitive digital experience.</p></div>
+    </section>
+
+    <section id="directions" class="cs rv">
+      <span class="mono red">Directions</span>
+      <h2>Two directions <span class="h2g">on the table</span></h2>
+      <p>To establish the visual direction, we explored concepts that could balance the platform's content-heavy nature with its existing brand identity, then compared them with the client on readability, content focus and visual character. Switch between them.</p>
+      <div class="seg" role="group" aria-label="Direction"><button type="button" class="{{ d0Cls }}" aria-pressed="{{ d0Pr }}" onClick="{{ pickD0 }}">Minimalistic</button><button type="button" class="{{ d1Cls }}" aria-pressed="{{ d1Pr }}" onClick="{{ pickD1 }}">Neo Brutalism</button></div>
+      <sc-if value="{{ isMin }}" hint-placeholder-val="{{ true }}"><div class="dir">
+        <figure class="fig" style="margin: 0"><img class="pop" src="assets/mm/dir-min.jpg" alt="Minimalistic direction board for the MediaMICE homepage" decoding="async" /></figure>
+        <div><span class="badge s">SELECTED</span><h3>Minimalistic</h3><p style="font-size: 16px">A clean, focused approach that keeps articles and industry news at the centre of the experience, using subtle visual elements to give the platform personality.</p><ul class="bl"><li>Simple lines to divide sections</li><li>Minimal interactive elements</li><li>Curved graphic accents</li><li>Brand gradients used sparingly</li><li>Colour to guide the eye</li></ul></div>
+      </div></sc-if>
+      <sc-if value="{{ isNeo }}" hint-placeholder-val="{{ false }}"><div class="dir">
+        <figure class="fig" style="margin: 0"><img class="pop" src="assets/mm/dir-neo.jpg" alt="Neo brutalist direction board for the MediaMICE homepage" decoding="async" /></figure>
+        <div><span class="badge e">EXPLORED</span><h3>Neo brutalism</h3><p style="font-size: 16px">A bold, expressive direction combining raw layouts with playful graphic elements to give the platform a more distinctive and energetic personality.</p><ul class="bl"><li>Bold type, unconventional layouts</li><li>Pseudo-shadows for depth</li><li>Vibrant, saturated gradients</li><li>Curved graphic movement</li><li>Playful doodles</li></ul></div>
+      </div></sc-if>
+      <div class="dec"><span class="mono" style="color: #ff8a95">The decision</span><b>The client chose restraint.</b><p>Minimalistic aligned most closely with the goal of making MediaMICE feel like a digital magazine, while keeping readability and content discovery intact. That direction became the foundation of the final visual language, refined across navigation, content sections, article layouts and supporting components.</p></div>
+    </section>
+
+    <section id="solution" class="cs rv">
+      <span class="mono red">The solution</span>
+      <h2>Turning a website <span class="h2g">into a magazine</span></h2>
+      <p>The final design works on four fronts at once: how it reads, how it is structured, how it invites browsing, and how it reaches an international audience.</p>
+      <div class="fr-acc">
+        <div class="{{ fi0 }}">
+          <button type="button" class="fr-h" aria-expanded="{{ fs0 }}" onClick="{{ fg0 }}"><span class="fr-l">A</span><span class="fr-t">Editorial visual language</span><span class="fr-x" aria-hidden="true"></span></button>
+          <div class="fr-body"><div class="fr-in"><dl><dt>Content first.</dt><dd>A minimal visual language keeps articles, images and headlines as the primary focus of the experience.</dd><dt>Strong hierarchy.</dt><dd>Typography, spacing and section dividers separate headlines, categories and supporting content the way a print spread would.</dd><dt>Selective accents.</dt><dd>MediaMICE's vibrant brand colours appear in small doses: enough for personality, never enough to compete with the story.</dd></dl></div></div>
+        </div>
+        <div class="{{ fi1 }}">
+          <button type="button" class="fr-h" aria-expanded="{{ fs1 }}" onClick="{{ fg1 }}"><span class="fr-l">B</span><span class="fr-t">Structure &amp; navigation</span><span class="fr-x" aria-hidden="true"></span></button>
+          <div class="fr-body"><div class="fr-in"><dl><dt>Simplified navigation.</dt><dd>Major areas (news, subspecialties, conference coverage, magazines) were reorganised into a hierarchy users can hold in their head.</dd><dt>Clear categories.</dt><dd>Content is grouped into recognisable sections, so readers identify what they want without navigating unnecessary layers.</dd><dt>Improved discoverability.</dt><dd>Search and key navigation elements were given clearer placement for moving between content types.</dd></dl></div></div>
+        </div>
+        <div class="{{ fi2 }}">
+          <button type="button" class="fr-h" aria-expanded="{{ fs2 }}" onClick="{{ fg2 }}"><span class="fr-l">C</span><span class="fr-t">The magazine experience</span><span class="fr-x" aria-hidden="true"></span></button>
+          <div class="fr-body"><div class="fr-in"><dl><dt>An editorial homepage.</dt><dd>Instead of a corporate landing page, the layout leads with featured stories, headlines, imagery and industry news.</dd><dt>Visual storytelling.</dt><dd>Large imagery, prominent headlines and structured blocks give important stories real weight on the page.</dd><dt>Beyond articles.</dt><dd>News, magazines, conference coverage and specialty content sit together in one cohesive editorial platform.</dd></dl></div></div>
+        </div>
+        <div class="{{ fi3 }}">
+          <button type="button" class="fr-h" aria-expanded="{{ fs3 }}" onClick="{{ fg3 }}"><span class="fr-l">D</span><span class="fr-t">Reach &amp; consistency</span><span class="fr-x" aria-hidden="true"></span></button>
+          <div class="fr-body"><div class="fr-in"><dl><dt>Language switching.</dt><dd>A dedicated selector makes the platform accessible to an international readership.</dd><dt>Consistent components.</dt><dd>Navigation, buttons, cards and categories follow one visual system across the experience.</dd><dt>Scalable design.</dt><dd>The system accommodates new kinds of editorial content without breaking hierarchy or tone.</dd></dl></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pages" class="cs rv">
+      <span class="mono red">Key pages</span>
+      <h2>Key <span class="h2g">pages</span></h2>
+      <p>Four full-length page designs that carry the new magazine structure, from the homepage cover to the publications hub. Pick a page to see how it reads from top to bottom.</p>
+      <span class="bc-s">↕ Scroll inside the frame</span>
+            <div class="seg" role="group" aria-label="Page"><sc-for list="{{ pages }}" as="p" hint-placeholder-count="4"><button type="button" class="{{ p.cls }}" aria-pressed="{{ p.pr }}" onClick="{{ p.go }}"><span class="tl-f">{{ p.label }}</span><span class="tl-s">{{ p.short }}</span></button></sc-for></div>
+      <div class="kp">
+        <div class="brw">
+          <div class="brw-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ pg.url }}</span></div>
+          <div class="brw-in" ref="{{ setBrw }}" tabindex="0" aria-label="{{ pg.al }}">
+            <sc-if value="{{ k0 }}" hint-placeholder-val="{{ true }}"><img class="pop" src="assets/mm/home-full.jpg" alt="MediaMICE homepage design" decoding="async" /></sc-if>
+            <sc-if value="{{ k1 }}" hint-placeholder-val="{{ false }}"><img class="pop" src="assets/mm/mag-full-v2.jpg" alt="MediaMICE magazines hub design" decoding="async" /></sc-if>
+            <sc-if value="{{ k2 }}" hint-placeholder-val="{{ false }}"><img class="pop" src="assets/mm/article-full-v2.jpg" alt="MediaMICE article detail page design" decoding="async" /></sc-if>
+            <sc-if value="{{ k3 }}" hint-placeholder-val="{{ false }}"><img class="pop" src="assets/mm/pub-full-v2.jpg" alt="MediaMICE publications hub design" decoding="async" /></sc-if>
+          </div>
+        </div>
+        <div aria-live="polite"><h3>{{ pg.label }}</h3><p style="font-size: 16px">{{ pg.desc }}</p></div>
+      </div>
+      <p class="note mm-note"><span class="gn-i" aria-hidden="true">i</span>Selected screens shown for portfolio purposes · Details adapted to respect confidentiality</p>
+    </section>
+
+    <section id="results" class="cs rv">
+      <span class="mono red">The results</span>
+      <h2>Output, <span class="h2g">verified</span></h2>
+      <p>The final concept turned MediaMICE into a more cohesive, magazine-style digital experience: editorial storytelling on one side, clear discovery and navigation on the other.</p>
+      <div class="cards k-out">
+        <div class="cd"><span class="mono red">Outcome 01</span><h3>Stronger editorial identity</h3><p>The visual direction gives MediaMICE a distinctive, magazine-like presence while keeping the content at the centre of the experience.</p></div>
+        <div class="cd"><span class="mono red">Outcome 02</span><h3>Improved content discovery</h3><p>A clearer hierarchy and structured navigation make it easier to browse news, magazines, conference coverage and specialty content.</p></div>
+        <div class="cd"><span class="mono red">Outcome 03</span><h3>One cohesive system</h3><p>Different content types now share a consistent visual system, so the platform reads as one publication rather than several.</p></div>
+        <div class="cd"><span class="mono red">Outcome 04</span><h3>Client alignment</h3><p>The final direction was approved by the client, translating their vision of MediaMICE into a modern digital magazine experience.</p></div>
+      </div>
+      <div class="mm-end">
+        <span class="mm-q" aria-hidden="true">“</span>
+        <p class="mm-h">A publisher's website should read.</p>
+        <p class="mm-t">The work was less about decoration than about structure: deciding what earns the centre of the page, what belongs in a category, and how a reader moves from a headline to an issue to an archive without losing their place. The result is a platform that carries MediaMICE's range of editorial content in one voice, and reads like the magazine it always was.</p>
+        <a class="mm-live" href="https://mediamice.com" target="_blank" rel="noopener">View live website <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </div>
-
-  <section data-screen-label="Case hero" style="position: relative; z-index: 2; scroll-snap-align: start; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 min(6vw, 92px) 16vh; max-width: 1400px; margin: 0 auto">
-    <div data-reveal="true" style="display: flex; flex-direction: column; gap: 20px">
-      <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="300px,14px">Product · Website · 2025</x-import>
-      <h1 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(40px, 7.4vmin, 116px); line-height: 1.0; letter-spacing: -.015em; color: var(--parchment); text-wrap: balance">MediaMICE — <span style="color: var(--gold)">Website Redesign</span></h1>
-      <p style="margin: 0; max-width: 58ch; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.66; color: var(--ash); text-wrap: pretty">Transforming MediaMICE into a cohesive digital magazine experience through thoughtful content structure, navigation, and visual storytelling.</p>
-    </div>
-    <div style="display: flex; align-items: center; gap: 10px; margin-top: 8vh">
-      <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash-dim)">Read the case</span>
-      <span style="width: 1px; height: 18px; background: linear-gradient(180deg, var(--gold-dim), transparent); animation: hint-drop 2.6s ease-in-out infinite"></span>
-    </div>
-  </section>
-
-  <section id="overview" data-screen-label="Cover" style="position: relative; z-index: 2; scroll-snap-align: start; height: 100vh; box-sizing: border-box; display: flex; align-items: center">
-    <div data-reveal="true" style="display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 5vh; width: 100%; height: 100%; box-sizing: border-box; max-width: 1400px; margin: 0 auto; padding: 7vh min(6vw, 92px)">
-      <div style="position: relative; min-height: 0; height: 100%; max-width: 100%; aspect-ratio: 16 / 8.4; justify-self: center; border: 1px solid var(--line-strong); background: radial-gradient(70% 90% at 50% 30%, rgba(var(--gold-rgb),.09), rgba(var(--ink-rgb),0) 72%), linear-gradient(180deg, var(--ink-raised), var(--ink)); overflow: hidden">
-        <img src="assets/mm/cover-wide.png" alt="MediaMICE website screens" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2.6vw, 32px)">
-        <sc-for list="{{ meta }}" as="m" hint-placeholder-count="3">
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(16px, 4.2vw, 25px); color: var(--gold)">{{ m.label }}</span>
-            <span style="font-size: clamp(11.5px, 3.1vw, 24px); font-weight: 600; white-space: nowrap; color: var(--parchment)">{{ m.value }}</span>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="brief" data-screen-label="The Brief" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 10vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-
-      <div data-reveal="true" style="display: flex; flex-wrap: wrap; gap: 40px 56px">
-        <div style="flex: 1 1 220px; max-width: 260px; display: flex; flex-direction: column; gap: 8px">
-          <span style="font-family: 'Libertinus Serif Display', serif; font-style: italic; font-size: 21px; color: var(--ash-dim)">Where the story began</span>
-        </div>
-        <div style="flex: 3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 34px">
-          <div style="display: flex; flex-direction: column; gap: 18px; max-width: 62ch">
-            <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 62px); line-height: 1.06; color: var(--parchment)">The <span style="font-style: italic; color: var(--gold)">Problem</span></h2>
-            <p style="margin: 0; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">MediaMICE publishes across a wide editorial landscape: news, magazines, conference coverage, and industry-specific reporting for the global eye care community. During the initial review of the existing website, we identified several challenges that made it difficult for users to navigate and discover that content.</p>
-          </div>
-          <div style="display: flex; flex-direction: column">
-            <sc-for list="{{ problems }}" as="p" hint-placeholder-count="2">
-              <div style="display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 16px 24px; padding: 30px 0; border-top: 1px solid var(--line); transition: background 250ms cubic-bezier(.4,0,.2,1)" style-hover="background: rgba(var(--gold-rgb),.04)">
-                <span style="font-family: 'Libertinus Serif Display', serif; font-size: 32px; line-height: .9; color: var(--gold-dim)">{{ p.num }}</span>
-                <div style="display: flex; flex-wrap: wrap; gap: 10px 36px">
-                  <span style="flex: 1 1 200px; max-width: 280px; font-family: 'Libertinus Serif Display', serif; font-size: clamp(22px, 2vw, 30px); line-height: 1.12; color: var(--parchment)">{{ p.title }}</span>
-                  <p style="flex: 2 1 320px; margin: 0; max-width: 56ch; font-size: 15px; line-height: 1.7; color: var(--ash); text-wrap: pretty">{{ p.body }}</p>
-                </div>
-              </div>
-            </sc-for>
-          </div>
-        </div>
-      </div>
-
-      <div data-reveal="true" style="display: flex; flex-wrap: wrap; gap: 40px 56px">
-        <div style="flex: 1 1 220px; max-width: 260px; display: flex; flex-direction: column; gap: 8px">
-          <span style="font-family: 'Libertinus Serif Display', serif; font-style: italic; font-size: 21px; color: var(--ash-dim)">What the client asked for</span>
-        </div>
-        <div style="flex: 3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-          <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 62px); line-height: 1.06; color: var(--parchment)">What They <span style="font-style: italic; color: var(--gold)">Wanted</span></h2>
-          <p style="margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">Create a clearer, more intuitive experience that helps readers discover content easily, and gives MediaMICE a stronger, more cohesive digital presence.</p>
-        </div>
-      </div>
-
-      <div data-reveal="true" style="display: flex; flex-wrap: wrap; gap: 40px 56px">
-        <div style="flex: 1 1 220px; max-width: 260px; display: flex; flex-direction: column; gap: 8px">
-          <span style="font-family: 'Libertinus Serif Display', serif; font-style: italic; font-size: 21px; color: var(--ash-dim)">My part in it</span>
-        </div>
-        <div style="flex: 3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-          <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 62px); line-height: 1.06; color: var(--parchment)">My <span style="font-style: italic; color: var(--gold)">Role</span></h2>
-          <p style="margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">Designing and refining the MediaMICE web experience, focused on UX structure, navigation, content discovery, and visual consistency. I collaborated with cross-functional stakeholders to translate business and content requirements into a clearer, more intuitive digital experience.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="discovery" data-screen-label="Discovery" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 7vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 18px; max-width: 62ch">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="300px,14px">Strategic Discovery</x-import>
-        <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(30px, 3.2vw, 54px); line-height: 1.06; color: var(--parchment)">Two directions, <span style="font-style: italic; color: var(--gold)">laid on the table</span>.</h2>
-        <p style="margin: 0; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">To establish the visual direction, we explored concepts that could balance the platform's content-heavy nature with its existing brand identity, then compared them with the client on readability, content focus, and visual character.</p>
-      </div>
-
-      <div style="display: flex; flex-wrap: wrap; gap: 48px">
-
-        <div data-reveal="true" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
-          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--gold-dim)">
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(26px, 2.4vw, 38px); line-height: 1.05; color: var(--gold)">01 · Minimalistic</span>
-            <span style="flex: none; padding: 6px 12px; border: 1px solid var(--gold); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-bright)">Selected</span>
-          </div>
-          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: var(--ash); text-wrap: pretty">A clean, focused approach that keeps articles and industry news at the centre of the experience, using subtle visual elements to give the platform personality.</p>
-          <div style="display: flex; flex-direction: column; gap: 8px">
-            <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-dim)">Key visual identities</span>
-            <sc-for list="{{ minTraits }}" as="t" hint-placeholder-count="4">
-              <span style="display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.6; color: var(--ash)"><span style="color: var(--gold-dim)">·</span><span>{{ t.label }}</span></span>
-            </sc-for>
-          </div>
-          <div style="border: 1px solid var(--line-strong); background: var(--ink)">
-            <img src="assets/mm/dir-min.jpg" alt="Minimalistic direction board for the MediaMICE homepage" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; opacity: .92; transition: opacity 300ms cubic-bezier(.4,0,.2,1)" style-hover="opacity: 1">
-          </div>
-        </div>
-
-        <div data-reveal="true" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
-          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong)">
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(26px, 2.4vw, 38px); line-height: 1.05; color: var(--ash)">02 · Neo Brutalism</span>
-            <span style="flex: none; padding: 6px 12px; border: 1px solid var(--line-strong); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash-dim)">Explored</span>
-          </div>
-          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: var(--ash); text-wrap: pretty">A bold, expressive direction combining raw layouts with playful graphic elements to give the platform a more distinctive and energetic personality.</p>
-          <div style="display: flex; flex-direction: column; gap: 8px">
-            <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-dim)">Key visual identities</span>
-            <sc-for list="{{ neoTraits }}" as="t" hint-placeholder-count="5">
-              <span style="display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.6; color: var(--ash)"><span style="color: var(--gold-dim)">·</span><span>{{ t.label }}</span></span>
-            </sc-for>
-          </div>
-          <div style="border: 1px solid var(--line-strong); background: var(--ink)">
-            <img src="assets/mm/dir-neo.jpg" alt="Neo brutalist direction board for the MediaMICE homepage" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; opacity: .92; transition: opacity 300ms cubic-bezier(.4,0,.2,1)" style-hover="opacity: 1">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="decision" data-screen-label="Decision" style="position: relative; z-index: 2; scroll-snap-align: start; min-height: 100vh; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
-    <div data-reveal="true" style="display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; max-width: 940px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="220px,14px">The Decision</x-import>
-      <h2 style="margin: 0; max-width: 30ch; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(30px, 4.4vmin, 68px); line-height: 1.06; color: var(--parchment); text-wrap: balance">The client chose <span style="font-style: italic; color: var(--gold)">restraint</span>.</h2>
-      <p style="margin: 0; max-width: 66ch; font-size: 17px; line-height: 1.7; color: var(--ash); text-wrap: pretty">Minimalistic aligned most closely with the goal of making MediaMICE feel like a digital magazine, while keeping readability and content discovery intact.</p>
-      <p style="margin: 0; max-width: 66ch; font-size: 16px; line-height: 1.72; color: var(--ash-dim); text-wrap: pretty">That direction became the foundation of the final visual language, and was refined across navigation, content sections, article layouts, and supporting components.</p>
-    </div>
-  </section>
-
-  <section id="solution" data-screen-label="The Solution" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 7vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 18px; max-width: 62ch">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="300px,14px">The Solution</x-import>
-        <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(30px, 3.2vw, 54px); line-height: 1.06; color: var(--parchment)">Turning a website into a <span style="font-style: italic; color: var(--gold)">magazine</span>.</h2>
-        <p style="margin: 0; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">The final design works on four fronts at once: how it reads, how it is structured, how it invites browsing, and how it reaches an international audience.</p>
-      </div>
-
-      <div data-reveal="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 56px 64px">
-
-        <div style="display: flex; flex-direction: column; gap: 18px">
-          <div style="display: flex; align-items: baseline; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line)">
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: 30px; line-height: 1; color: var(--gold-dim)">A</span>
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(21px, 1.8vw, 28px); line-height: 1.14; color: var(--gold)">Editorial Visual Language</span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 14px">
-            <p style="margin: 0; font-size: 15px; line-height: 1.68; color: var(--ash); text-wrap: pretty"><span style="color: var(--parchment); font-weight: 600">Content first.</span> A minimal visual language keeps articles, images, and headlines as the primary focus of the experience.</p>
-            <p style="margin: 0; font-size: 15px; line-height: 1.68; color: var(--ash); text-wrap: pretty"><span style="color: var(--parchment); font-weight: 600">Strong hierarchy.</span> Typography, spacing, and section dividers separate headlines, categories, and supporting content the way a print spread would.</p>
-            <p style="margin: 0; font-size: 15px; line-height: 1.68; color: var(--ash); text-wrap: pretty"><span style="color: var(--parchment); font-weight: 600">Selective accents.</span> MediaMICE's vibrant brand colours appear in small doses, enough for personality, never enough to compete with the story.</p>
-          </div>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 18px">
-          <div style="display: flex; align-items: baseline; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line)">
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: 30px; line-height: 1; color: var(--gold-dim)">B</span>
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(21px, 1.8vw, 28px); line-height: 1.14; color: var(--gold)">Structure &amp; Navigation</span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 14px">
-            <p style="margin: 0; font-size: 15px; line-height: 1.68; color: var(--ash); text-wrap: pretty"><span style="color: var(--parchment); font-weight: 600">Simplified navigation.</span> Major areas, news, subspecialties, conference coverage, magazines, were reorganised into a hierarchy users can hold in their head.</p>
-            <p style="margin: 0; font-size: 15px; line-height: 1.68; color: var(--ash); text-wrap: pretty"><span style="color: var(--parchment); font-weight: 600">Clear categories.</span> Content is grouped into recognisable sections, so readers identify what they want without navigating unnecessary layers.</p>
-            <p style="margin: 0; font-size: 15px; line-height: 1.68; color: var(--ash); text-wrap: pretty"><span style="color: var(--parchment); font-weight: 600">Improved discoverability.</span> Search and key navigation elements were given clearer placement for moving between content types.</p>
-          </div>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 18px">
-          <div style="display: flex; align-items: baseline; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line)">
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: 30px; line-height: 1; color: var(--gold-dim)">C</span>
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(21px, 1.8vw, 28px); line-height: 1.14; color: var(--gold)">The Magazine Experience</span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 14px">
-            <p style="margin: 0; font-size: 15px; line-height: 1.68; color: var(--ash); text-wrap: pretty"><span style="color: var(--parchment); font-weight: 600">An editorial homepage.</span> Instead of a corporate landing page, the layout leads with featured stories, headlines, imagery, and industry news.</p>
-            <p style="margin: 0; font-size: 15px; line-height: 1.68; color: var(--ash); text-wrap: pretty"><span style="color: var(--parchment); font-weight: 600">Visual storytelling.</span> Large imagery, prominent headlines, and structured blocks give important stories real weight on the page.</p>
-            <p style="margin: 0; font-size: 15px; line-height: 1.68; color: var(--ash); text-wrap: pretty"><span style="color: var(--parchment); font-weight: 600">Beyond articles.</span> News, magazines, conference coverage, and specialty content sit together in one cohesive editorial platform.</p>
-          </div>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 18px">
-          <div style="display: flex; align-items: baseline; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line)">
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: 30px; line-height: 1; color: var(--gold-dim)">D</span>
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(21px, 1.8vw, 28px); line-height: 1.14; color: var(--gold)">Reach &amp; Consistency</span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 14px">
-            <p style="margin: 0; font-size: 15px; line-height: 1.68; color: var(--ash); text-wrap: pretty"><span style="color: var(--parchment); font-weight: 600">Language switching.</span> A dedicated selector makes the platform accessible to an international readership.</p>
-            <p style="margin: 0; font-size: 15px; line-height: 1.68; color: var(--ash); text-wrap: pretty"><span style="color: var(--parchment); font-weight: 600">Consistent components.</span> Navigation, buttons, cards, and categories follow one visual system across the experience.</p>
-            <p style="margin: 0; font-size: 15px; line-height: 1.68; color: var(--ash); text-wrap: pretty"><span style="color: var(--parchment); font-weight: 600">Scalable design.</span> The system accommodates new kinds of editorial content without breaking hierarchy or tone.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="homepage" data-screen-label="Homepage" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 5vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="340px,14px">Selected Screens</x-import>
-      </div>
-      <div data-reveal="true" style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-end; width: 100%">
-        <div style="flex: 1 1 300px; max-width: 34ch; display: flex; flex-direction: column; gap: 12px">
-          <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .18em; color: var(--gold-dim)">01</span>
-          <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3vw, 50px); line-height: 1.06; color: var(--gold)">Homepage</h2>
-        </div>
-        <p style="flex: 2 1 460px; margin: 0; max-width: 66ch; font-size: 15px; line-height: 1.7; color: var(--ash); text-wrap: pretty">Designed as a magazine cover: the latest and most important stories sit at the centre of the interface, with the surrounding columns letting readers scan the news, discover topics, and move into the rest of the platform.</p>
-      </div>
-      <div data-reveal="true" style="width: 100%; padding: 22px; box-sizing: border-box; border: 1px solid var(--line-strong); background: linear-gradient(180deg, var(--ink-raised), var(--ink)); transition: border-color 300ms cubic-bezier(.4,0,.2,1), box-shadow 300ms cubic-bezier(.4,0,.2,1)" style-hover="border-color: var(--gold); box-shadow: 0 0 0 1px rgba(var(--gold-rgb),.28), 0 0 60px rgba(var(--gold-rgb),.16), 0 24px 90px rgba(0,0,0,.5)">
-        <img src="assets/mm/home-full.jpg" alt="MediaMICE homepage design" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; opacity: .92; transition: opacity 300ms cubic-bezier(.4,0,.2,1)" style-hover="opacity: 1">
-      </div>
-    </div>
-  </section>
-
-  <section id="magazines" data-screen-label="Magazines" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 5vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-end; width: 100%">
-        <div style="flex: 1 1 300px; max-width: 34ch; display: flex; flex-direction: column; gap: 12px">
-          <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .18em; color: var(--gold-dim)">02</span>
-          <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3vw, 50px); line-height: 1.06; color: var(--gold)">Magazines</h2>
-        </div>
-        <p style="flex: 2 1 460px; margin: 0; max-width: 66ch; font-size: 15px; line-height: 1.7; color: var(--ash); text-wrap: pretty">A dedicated hub for the latest issue and trending stories across publications. Prominent covers are paired with curated articles, so readers can explore a new issue or fall into a related story from the same page.</p>
-      </div>
-      <div data-reveal="true" style="width: 100%; padding: 22px; box-sizing: border-box; border: 1px solid var(--line-strong); background: linear-gradient(180deg, var(--ink-raised), var(--ink)); transition: border-color 300ms cubic-bezier(.4,0,.2,1), box-shadow 300ms cubic-bezier(.4,0,.2,1)" style-hover="border-color: var(--gold); box-shadow: 0 0 0 1px rgba(var(--gold-rgb),.28), 0 0 60px rgba(var(--gold-rgb),.16), 0 24px 90px rgba(0,0,0,.5)">
-        <img src="assets/mm/mag-full.jpg" alt="MediaMICE magazines hub design" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; opacity: .92; transition: opacity 300ms cubic-bezier(.4,0,.2,1)" style-hover="opacity: 1">
-      </div>
-    </div>
-  </section>
-
-  <section id="article" data-screen-label="Article" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 5vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-end; width: 100%">
-        <div style="flex: 1 1 300px; max-width: 34ch; display: flex; flex-direction: column; gap: 12px">
-          <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .18em; color: var(--gold-dim)">03</span>
-          <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3vw, 50px); line-height: 1.06; color: var(--gold)">Article Details</h2>
-        </div>
-        <p style="flex: 2 1 460px; margin: 0; max-width: 66ch; font-size: 15px; line-height: 1.7; color: var(--ash); text-wrap: pretty">A focused reading layout: category, contributors, publication details, and supporting imagery arranged in a clear editorial structure, an "At a Glance" summary up front, and a measured column width that keeps long-form medical writing readable.</p>
-      </div>
-      <div data-reveal="true" style="width: 100%; padding: 22px; box-sizing: border-box; border: 1px solid var(--line-strong); background: linear-gradient(180deg, var(--ink-raised), var(--ink)); transition: border-color 300ms cubic-bezier(.4,0,.2,1), box-shadow 300ms cubic-bezier(.4,0,.2,1)" style-hover="border-color: var(--gold); box-shadow: 0 0 0 1px rgba(var(--gold-rgb),.28), 0 0 60px rgba(var(--gold-rgb),.16), 0 24px 90px rgba(0,0,0,.5)">
-        <img src="assets/mm/article-full.jpg" alt="MediaMICE article detail page design" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; opacity: .92; transition: opacity 300ms cubic-bezier(.4,0,.2,1)" style-hover="opacity: 1">
-      </div>
-    </div>
-  </section>
-
-  <section id="publications" data-screen-label="Publications" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 5vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-end; width: 100%">
-        <div style="flex: 1 1 300px; max-width: 34ch; display: flex; flex-direction: column; gap: 12px">
-          <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .18em; color: var(--gold-dim)">04</span>
-          <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3vw, 50px); line-height: 1.06; color: var(--gold)">Publications</h2>
-        </div>
-        <p style="flex: 2 1 460px; margin: 0; max-width: 66ch; font-size: 15px; line-height: 1.7; color: var(--ash); text-wrap: pretty">The archive, made browsable. Featured publications lead the page, while show dailies and standalone supplements are organised into rows of covers, turning years of back issues into something a reader can flick through.</p>
-      </div>
-      <div data-reveal="true" style="width: 100%; padding: 22px; box-sizing: border-box; border: 1px solid var(--line-strong); background: linear-gradient(180deg, var(--ink-raised), var(--ink)); transition: border-color 300ms cubic-bezier(.4,0,.2,1), box-shadow 300ms cubic-bezier(.4,0,.2,1)" style-hover="border-color: var(--gold); box-shadow: 0 0 0 1px rgba(var(--gold-rgb),.28), 0 0 60px rgba(var(--gold-rgb),.16), 0 24px 90px rgba(0,0,0,.5)">
-        <img src="assets/mm/pub-full.jpg" alt="MediaMICE publications hub design" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; opacity: .92; transition: opacity 300ms cubic-bezier(.4,0,.2,1)" style-hover="opacity: 1">
-      </div>
-    </div>
-  </section>
-
-  <section id="result" data-screen-label="The Results" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 18px; max-width: 62ch">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="300px,14px">The Results</x-import>
-        <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 62px); line-height: 1.06; color: var(--parchment)">The <span style="font-style: italic; color: var(--gold)">Results</span></h2>
-        <p style="margin: 0; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">The final concept turned MediaMICE into a more cohesive, magazine-style digital experience, editorial storytelling on one side, clear discovery and navigation on the other.</p>
-      </div>
-
-      <div data-reveal="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1px; margin-top: 7vh">
-        <sc-for list="{{ results }}" as="r" hint-placeholder-count="4">
-          <div style="display: flex; flex-direction: column; gap: 12px; padding: 32px 30px; outline: 1px solid var(--line); transition: background 250ms cubic-bezier(.4,0,.2,1)" style-hover="background: rgba(var(--gold-rgb),.045)">
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: 30px; line-height: 1; color: var(--gold-dim)">{{ r.num }}</span>
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.12; color: var(--parchment)">{{ r.title }}</span>
-            <p style="margin: 0; max-width: 46ch; font-size: 15px; line-height: 1.66; color: var(--ash); text-wrap: pretty">{{ r.body }}</p>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section data-screen-label="Conclusion" style="position: relative; z-index: 2; scroll-snap-align: start; min-height: 100vh; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
-    <div data-reveal="true" style="display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; max-width: 900px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="200px,14px">Conclusion</x-import>
-      <h2 style="margin: 0; max-width: 34ch; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 58px); line-height: 1.06; color: var(--parchment); text-wrap: pretty">A publisher's website should <span style="font-style: italic; color: var(--gold)">read</span> like a publication.</h2>
-      <p style="margin: 0; max-width: 74ch; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">The work was less about decoration than about structure: deciding what earns the centre of the page, what belongs in a category, and how a reader moves from a headline to an issue to an archive without losing their place.</p>
-      <p style="margin: 0; max-width: 74ch; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">The result is a platform that carries MediaMICE's range of editorial content in one voice, and reads like the magazine it always was.</p>
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding-top: 6px">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Button" href="https://mediamice.com/" hint-size="160px,42px">Visit live website</x-import>
-      </div>
-      <p style="margin: 0; max-width: 62ch; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ash-dim)">Selected screens shown for portfolio purposes · Details adapted to respect confidentiality</p>
-    </div>
-  </section>
-
-  <section ref="{{ footRef }}" data-screen-label="Case footer" style="position: relative; z-index: 3; scroll-snap-align: start; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: linear-gradient(180deg, rgba(var(--ink-rgb),0) 0%, rgba(var(--ink-rgb),.35) 18%, rgba(var(--ink-rgb),.7) 42%, rgba(var(--ink-rgb),.92) 68%, var(--ink) 100%)">
-
-    <div style="position: relative; display: grid; grid-template-columns: {{ contactCols }}; align-items: end; gap: 48px 64px; padding: 18vh min(6vw, 92px) 9vh">
-      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px; max-width: 760px">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="280px,14px">Open to the next chapter</x-import>
-        <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(34px, 4.6vw, 84px); line-height: 1.02; letter-spacing: -.015em; color: var(--parchment); text-wrap: balance">Let&#8217;s draw <span style="font-style: italic; color: var(--gold)">the next card</span> together.</h2>
-        <p style="margin: 0; max-width: 52ch; font-size: 17px; line-height: 1.68; color: var(--ash); text-wrap: pretty">Available for full-time Product Design roles, looking for a team where research, systems and craft are treated as the same job.</p>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 6px">
-          <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Button" href="mailto:arfianarya@gmail.com" hint-size="140px,42px">Email me</x-import>
-          <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Button" variant="secondary" href="https://drive.google.com/drive/folders/1DG2bW8UIH0rnfBa0PBrw7l_vZZI6qqZW?usp=sharing" target="_blank" rel="noopener" hint-size="140px,42px">Download CV</x-import>
-        </div>
-      </div>
-      <nav aria-label="Elsewhere" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; justify-self: {{ contactLinksJustify }}">
-        <span style="padding-bottom: 8px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash-dim)">Elsewhere</span>
-        <a href="https://www.linkedin.com/in/arfianarya/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; font-family: 'Libertinus Serif Display', serif; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; color: var(--parchment); transition: color 250ms ease" style-hover="color: var(--gold-bright)">LinkedIn <span aria-hidden="true" style="font-size: .7em; color: var(--gold)">&#8599;</span></a>
-        <a href="https://www.behance.net/arfianarya8a40" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; font-family: 'Libertinus Serif Display', serif; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; color: var(--parchment); transition: color 250ms ease" style-hover="color: var(--gold-bright)">Behance <span aria-hidden="true" style="font-size: .7em; color: var(--gold)">&#8599;</span></a>
-      </nav>
-    </div>
-
-
-    <div style="position: relative">
-
-      <div aria-hidden="true" style="position: relative; height: calc(100vw / 5.25 * 1.02); overflow: hidden">
-        <div style="position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; padding: 0; font-family: 'Geist', system-ui, sans-serif; font-weight: 700; font-size: calc(100vw / 5.25); line-height: .9; letter-spacing: -.075em; transform: scaleY(1.38); transform-origin: 50% 0; text-transform: uppercase; color: #8C7B5E; white-space: nowrap">
-          <sc-for list="{{ footLetters }}" as="L" hint-placeholder-count="8">
-            <span style="display: inline-block; transform: translateY({{ L.y }}); transition: transform 1100ms cubic-bezier(.16,1,.3,1) {{ L.delay }}">{{ L.ch }}</span>
-          </sc-for>
-        </div>
-        <div style="position: absolute; inset: 0; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); -webkit-mask-image: linear-gradient(180deg, transparent 38%, #000 70%); mask-image: linear-gradient(180deg, transparent 38%, #000 70%); pointer-events: none"></div>
-        <div style="position: absolute; inset: 0; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(180deg, transparent 62%, #000 92%); mask-image: linear-gradient(180deg, transparent 62%, #000 92%); pointer-events: none"></div>
-        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--ink-rgb),0) 45%, rgba(var(--ink-rgb),.7) 100%); pointer-events: none"></div>
-      </div>
-
-
-      <div style="position: relative; z-index: 2; display: grid; grid-template-columns: {{ footCols }}; justify-items: {{ footJustify }}; text-align: {{ footAlign }}; align-items: center; gap: {{ footGap }}; padding: 16px min(6vw, 92px); border-top: 1px solid var(--line); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ash-dim)">
-        <span style="white-space: nowrap">&#169; 2026 Arfian Arya</span>
-        <span style="white-space: nowrap">Every step reveals something new</span>
-        <span style="justify-self: {{ footEnd }}; white-space: nowrap">Mataram, Indonesia</span>
-      </div>
-    </div>
-  </section>
-
-  <div style="position: fixed; inset: 0; background-image: url(assets/grain.svg); opacity: .05; mix-blend-mode: overlay; pointer-events: none; z-index: 20"></div>
 </div>
-
+<section class="nxs" aria-label="Next project">
+  <a class="wrap next" href="rsg.html">
+    <span class="nx-t"><span class="nx-e">Next project</span><span class="nx-nm">iuGO · RSG</span><span class="nx-m">Insurance · 2026</span><b>Insurance, simplified.</b><span class="nx-d">Turning a complex purchase and policy journey into clear, step-by-step flows, with dedicated experiences for stacked and non-stacked policies.</span></span>
+    <span class="nx-a" aria-hidden="true">↗</span>
+    <span class="nx-i"><img src="assets/thumbs/iugo.jpg" alt="" decoding="async" /></span>
+  </a>
+</section>
+</main>
+<footer class="wf" aria-label="Site footer">
+  <div class="wrap">
+    <div class="wf-top">
+      <div class="wf-intro"><span class="wf-ch">Chapter next · Open road</span><p class="wf-say">Open to the next chapter.<br/><span>Let’s walk the next path together.</span></p><div class="wf-cta"><a class="wf-b1" href="https://drive.google.com/drive/folders/1DG2bW8UIH0rnfBa0PBrw7l_vZZI6qqZW?usp=sharing" target="_blank" rel="noopener">Download CV</a></div></div>
+      <div class="wf-col"><h4>Elsewhere</h4><ul><li><a href="https://www.linkedin.com/in/arfianarya/" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://www.behance.net/arfianarya8a40" target="_blank" rel="noopener">Behance ↗</a></li><li></li></ul></div>
+    </div>
+  </div>
+  <div class="wf-stage" aria-hidden="true"><div class="wf-word wf-base">Wayfarer</div><div class="wf-word wf-fill">Wayfarer</div><span class="wf-walker"><svg viewBox="0 0 60 66"><rect x="5" y="30" width="15" height="22" rx="5" fill="#FFC7A3"></rect><rect x="8" y="36" width="9" height="6" rx="2" fill="#E89F74"></rect><path d="M17 34 Q30 26 43 34 L47 60 Q30 66 13 60 Z" fill="#D8CCFF"></path><ellipse class="f1" cx="23" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><ellipse class="f2" cx="37" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><line x1="50" y1="12" x2="53" y2="64" stroke="#C9A27A" stroke-width="3" stroke-linecap="round"></line><circle cx="50" cy="10" r="4.5" fill="#DDF58A"></circle><circle cx="51" cy="40" r="3.5" fill="#F4F4F4"></circle><path d="M36 14 Q48 2 52 14 Q46 13 42 18 Z" fill="#F4F4F4"></path><path d="M12 32 C12 9 48 9 48 32 C42 40 18 40 12 32 Z" fill="#F4F4F4"></path><ellipse cx="30" cy="28" rx="11" ry="8.5" fill="#151517"></ellipse><g class="wf-eyes"><circle cx="26" cy="28" r="2.6" fill="#BDEBF7"></circle><circle cx="34" cy="28" r="2.6" fill="#BDEBF7"></circle></g><path d="M17 37 Q30 44 43 37 L43 41 Q30 48 17 41 Z" fill="#DDF58A"></path><path d="M38 41 L42 51 L36 49 Z" fill="#DDF58A"></path></svg></span></div>
+  <div class="wrap wf-bar"><span>© 2026 Wayfarer</span><span class="wf-tag">Every step reveals something new</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;wordmark&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;LOGO&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8000}}'>
 class Component extends DCLogic {
-  state = { menu: false, mobile: typeof window !== "undefined" && (window.innerWidth < 760 || (window.innerWidth < 1200 && window.innerHeight >= window.innerWidth * 0.9)), phone: typeof window !== "undefined" && window.innerWidth < 760, tablet: typeof window !== "undefined" && window.innerWidth >= 760 && window.innerWidth < 1200 && window.innerHeight >= window.innerWidth * 0.9, scrolled: false, railFits: false, page: 0, gutter: 0 };
-
-  fireflies = Array.from({ length: 18 }, (_, i) => {
-    const near = i % 3 === 0;
-    const s = near ? 3 + Math.random() * 2 : 1.2 + Math.random() * 1.5;
-    return {
-      left: (5 + Math.random() * 90).toFixed(1) + '%',
-      top: (12 + Math.random() * 76).toFixed(1) + '%',
-      size: s.toFixed(1) + 'px',
-      blur: (near ? 0.3 : 0.9 + Math.random()).toFixed(1) + 'px',
-      halo: (s * 2.6).toFixed(1) + 'px',
-      haloWide: (s * 6).toFixed(1) + 'px',
-      peak: near ? 1 : (0.4 + Math.random() * 0.35).toFixed(2),
-      dur: (2.8 + Math.random() * 4.5).toFixed(1) + 's',
-      pathDur: (14 + Math.random() * 16).toFixed(1) + 's',
-      delay: (-Math.random() * 9).toFixed(1) + 's',
-    };
-  });
-
-  pageNames = ['Opening', 'Cover', 'The Brief', 'Discovery', 'Decision', 'The Solution', 'Homepage', 'Magazines', 'Article', 'Publications', 'Results', 'Conclusion', 'Contact'];
-
-  footRef = React.createRef();
-
-  readTheme() {
-    try { return localStorage.getItem('wayfarer-theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; }
+  constructor(props) {
+    super(props);
+    this.state = { d: 0, p: 0, fr: 0 };
+    this.onScroll = this.onScroll.bind(this);
+    this.P = [
+      ['Homepage', 'mediamice.com', 'Designed as a magazine cover: the latest and most important stories sit at the centre of the interface, with the surrounding columns letting readers scan the news, discover topics, and move into the rest of the platform.'],
+      ['Magazines', 'mediamice.com/magazines', 'A dedicated hub for the latest issue and trending stories across publications. Prominent covers are paired with curated articles, so readers can explore a new issue or fall into a related story from the same page.'],
+      ['Article details', 'mediamice.com/article', 'A focused reading layout: category, contributors, publication details and supporting imagery in a clear editorial structure, an "At a Glance" summary up front, and a measured column width that keeps long-form medical writing readable.'],
+      ['Publications', 'mediamice.com/publications', 'The archive, made browsable. Featured publications lead the page, while show dailies and standalone supplements are organised into rows of covers, turning years of back issues into something a reader can flick through.']
+    ];
   }
-
-  applyTheme(t, animate) {
-    const el = document.documentElement;
-    if (animate) {
-      el.classList.add('theme-anim');
-      clearTimeout(this.themeT);
-      this.themeT = setTimeout(() => el.classList.remove('theme-anim'), 600);
-    }
-    if (t === 'light') el.setAttribute('data-theme', 'light'); else el.removeAttribute('data-theme');
-    try { localStorage.setItem('wayfarer-theme', t); } catch (e) {}
-    if (this.state.theme !== t) this.setState({ theme: t });
+  componentDidMount() { try { document.addEventListener('click', this.mnClose = function (e) { var t = document.getElementById('mn-t'); if (t && t.checked && e.target.closest && e.target.closest('.mn-p a')) t.checked = false; }); } catch (e) {}  try { window.addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll(); this.lbSetup(); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('scroll', this.onScroll); this.lbTeardown(); } catch (e) {} }
+  lbImgs() { return Array.prototype.filter.call(document.querySelectorAll('.cb img'), function (i) { return !i.closest('.cmp') && !i.closest('.nx-i') && i.offsetParent !== null; }); }
+  lbSetup() {
+    var self = this;
+    this.lbClick = function (e) { var t = e.target; var tmb = t && t.closest ? t.closest('.toc-m') : null; if (tmb) { var cbx = tmb.closest('.cb'); cbx.classList.toggle('toc-open'); tmb.setAttribute('aria-expanded', cbx.classList.contains('toc-open') ? 'true' : 'false'); return; } if (t && t.closest && t.closest('.toc a')) { var cby = t.closest('.cb'); if (cby) cby.classList.remove('toc-open'); var tmx = document.querySelector('.toc-m'); if (tmx) tmx.setAttribute('aria-expanded', 'false'); } if (!t || t.tagName !== 'IMG' || !t.closest('.cb') || t.closest('.cmp') || t.closest('.nx-i')) return; e.preventDefault(); self.lbOpen(t); };
+    this.lbKey = function (e) { if (!self.lb) return; if (e.key === 'Escape') self.lbClose(); else if (e.key === 'ArrowRight') self.lbStep(1); else if (e.key === 'ArrowLeft') self.lbStep(-1); };
+    document.addEventListener('click', this.lbClick); document.addEventListener('keydown', this.lbKey);
   }
-
-  componentDidMount() {
-    this.applyTheme(this.readTheme(), false);
-    const footEl = this.footRef.current;
-    if (footEl && typeof IntersectionObserver !== 'undefined') {
-      this.footIO = new IntersectionObserver((es) => {
-        if (es.some((e) => e.isIntersecting)) { this.setState({ footIn: true }); this.footIO.disconnect(); }
-      }, { threshold: 0.2 });
-      this.footIO.observe(footEl);
-    } else this.setState({ footIn: true });
-    this.onMq = () => { const w = window.innerWidth, h = window.innerHeight; const phone = w < 760, tablet = !phone && w < 1200 && h >= w * 0.9, m = phone || tablet; if (m !== this.state.mobile || phone !== this.state.phone || tablet !== this.state.tablet) this.setState({ mobile: m, phone, tablet }); };
-    window.addEventListener('resize', this.onMq);
-    this.onMq();
-    this.reveals = Array.from(document.querySelectorAll('[data-reveal]'));
-    const vh = window.innerHeight || 800;
-    this.reveals.forEach((el) => {
-      if (el.getBoundingClientRect().top > vh * 0.9) {
-        el.dataset.hidden = '1';
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-      }
-      el.style.transition = 'opacity 700ms cubic-bezier(.16,1,.3,1), transform 700ms cubic-bezier(.16,1,.3,1)';
-    });
-    const show = (el) => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; };
-    this.io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.intersectionRatio > 0.06) { show(e.target); this.io.unobserve(e.target); }
-      });
-    }, { threshold: [0, 0.06, 0.2] });
-    this.reveals.forEach((el) => this.io.observe(el));
-    this.revealFallback = setInterval(() => {
-      const h = window.innerHeight || 800;
-      this.reveals.forEach((el) => {
-        if (el.dataset.hidden && el.getBoundingClientRect().top < h * 0.92) { delete el.dataset.hidden; show(el); }
-      });
-    }, 400);
-    this.pages = Array.from(document.querySelectorAll('section[data-screen-label]'));
-
-    this.onKey = (e) => {
-      const t = e.target;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); this.page(1); }
-      if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); this.page(-1); }
-    };
-    window.addEventListener('keydown', this.onKey);
-    this.onScroll = () => {
-      if (this.frame) return;
-      this.frame = requestAnimationFrame(() => { this.frame = null; this.tick(); });
-    };
-    window.addEventListener('scroll', this.onScroll, { passive: true });
-    window.addEventListener('resize', this.onScroll);
-    this.tick();
+  lbTeardown() { document.removeEventListener('click', this.lbClick); document.removeEventListener('keydown', this.lbKey); this.lbClose(); }
+  lbOpen(img) {
+    var self = this; this.lbClose(); this.lbList = this.lbImgs(); this.lbI = Math.max(0, this.lbList.indexOf(img));
+    var d = document.createElement('div'); d.className = 'lbx'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Image viewer');
+    d.innerHTML = '<div class="lbx-top"><span class="lbx-c"></span><span class="lbx-cap"></span><button type="button" class="lbx-x" aria-label="Close">×</button></div><div class="lbx-stage"><img class="lbx-img" alt="" /></div><button type="button" class="lbx-n p" aria-label="Previous image">←</button><button type="button" class="lbx-n n" aria-label="Next image">→</button><p class="lbx-h">Click outside, press Esc to close · ← → to browse</p>';
+    d.addEventListener('click', function (e) { var c = e.target.className || ''; if (c.indexOf('lbx-n p') > -1) self.lbStep(-1); else if (c.indexOf('lbx-n n') > -1) self.lbStep(1); else if (c === 'lbx' || c === 'lbx-stage' || c.indexOf('lbx-x') > -1) self.lbClose(); else if (c === 'lbx-img') d.classList.toggle('zm'); });
+    document.body.appendChild(d); this.lb = d; this.lbPrev = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    this.lbShow(); requestAnimationFrame(function () { d.classList.add('on'); }); try { d.querySelector('.lbx-x').focus(); } catch (e) {}
   }
+  lbShow() { if (!this.lb) return; var im = this.lbList[this.lbI], n = this.lbList.length, el = this.lb.querySelector('.lbx-img'); el.classList.remove('in'); void el.offsetWidth; el.src = im.currentSrc || im.src; el.alt = im.alt || ''; el.classList.add('in'); this.lb.classList.remove('zm'); this.lb.querySelector('.lbx-cap').textContent = im.alt || ''; this.lb.querySelector('.lbx-c').textContent = (this.lbI + 1) + ' / ' + n; this.lb.classList.toggle('one', n < 2); }
+  lbStep(k) { if (!this.lbList || !this.lbList.length) return; this.lbI = (this.lbI + k + this.lbList.length) % this.lbList.length; this.lbShow(); }
+  lbClose() { if (!this.lb) return; var d = this.lb; this.lb = null; document.body.style.overflow = this.lbPrev || ''; d.classList.remove('on'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 250); }
 
-  componentWillUnmount() {
-    if (this.footIO) this.footIO.disconnect();
-    window.removeEventListener('resize', this.onMq);
-    window.removeEventListener('scroll', this.onScroll);
-    window.removeEventListener('resize', this.onScroll);
-    window.removeEventListener('keydown', this.onKey);
-    if (this.io) this.io.disconnect();
-    clearInterval(this.revealFallback);
-    if (this.frame) cancelAnimationFrame(this.frame);
-  }
-
-  pageTo(i) {
-    const pages = this.pages || [];
-    if (!pages[i]) return;
-    const top = pages[i].getBoundingClientRect().top + (window.scrollY || 0);
-    window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: 'smooth' });
-    this.setState({ page: i });
-  }
-
-  page(dir) {
-    const pages = this.pages || [];
-    if (!pages.length) return;
-    this.pageTo(Math.min(pages.length - 1, Math.max(0, (this.state.page || 0) + dir)));
-  }
-
-  tick() {
-    const y = window.scrollY || 0;
-    const scrolled = y > 60;
-    const vw = window.innerWidth;
-    const gutter = Math.max(0, (vw - 1400) / 2) + Math.min(vw * 0.06, 92);
-    const railFits = vw > 620;
-    if (railFits !== this.state.railFits || Math.abs((this.state.gutter || 0) - gutter) > 1) this.setState({ railFits, gutter });
-    let page = this.state.page || 0;
-    if (this.pages && this.pages.length) {
-      const mid = window.innerHeight * 0.42;
-      let found = 0;
-      this.pages.forEach((el, i) => { if (el.getBoundingClientRect().top <= mid) found = i; });
-      page = found;
-    }
-    if (scrolled !== this.state.scrolled || page !== this.state.page) this.setState({ scrolled, page });
-  }
-
+  onScroll() { var sd = window.scrollY > 10; if (sd !== !!this.state.solid) this.setState({ solid: sd }); var ls = document.querySelectorAll('.toc a'), cur = 0, secs = [], pr = 0; ls.forEach(function (a, i) { var t = document.getElementById(a.getAttribute('href').slice(1)); secs.push(t); if (t && t.getBoundingClientRect().top < 200) cur = i; }); ls.forEach(function (a, i) { var t = secs[i], p = i < cur ? 1 : 0; if (i === cur && t) { var r = t.getBoundingClientRect(); p = Math.min(1, Math.max(0, (200 - r.top) / Math.max(1, r.height))); pr = p; } a.classList.toggle('on', i === cur); a.classList.toggle('done', i < cur); a.style.setProperty('--p', p.toFixed(3)); }); var tc = document.querySelector('.toc'); if (tc && ls.length) { tc.style.setProperty('--tp', ((cur + pr) / ls.length).toFixed(3)); var tmc = document.querySelector('.tm-c'); if (tmc && ls[cur]) { var ttx = ls[cur].querySelector('.tt'); tmc.textContent = ttx ? ttx.textContent : ''; var tmm = document.querySelector('.toc-m'); if (tmm) tmm.style.setProperty('--tp', ((cur + pr) / ls.length).toFixed(3)); } var c = tc.querySelector('.toc-c'); if (c) c.textContent = (cur < 9 ? '0' : '') + (cur + 1) + ' / ' + (ls.length < 10 ? '0' : '') + ls.length; } if (!this.prog) return; var de = document.documentElement, max = Math.max(1, de.scrollHeight - window.innerHeight); this.prog.style.width = Math.min(100, window.scrollY / max * 100) + '%'; }
   renderVals() {
-    const { scrolled } = this.state;
-    const compact = (this.state.gutter || 0) <= 62;
-    const roomForLabel = (this.state.gutter || 0) > 200;
+    var self = this, S = this.state, pg = this.P[S.p];
     return {
-      wordmark: this.props.wordmark ?? 'LOGO',
-      mob: !!this.state.mobile,
-      toggleMenu: () => this.setState({ menu: !this.state.menu }),
-      closeMenu: () => { if (this.state.menu) this.setState({ menu: false }); },
-      burgerDisplay: this.state.phone ? 'flex' : 'none',
-      burgerTop: this.state.phone ? (this.state.menu ? 'translateY(7px) rotate(45deg)' : 'none') : 'none',
-      burgerBot: this.state.phone ? (this.state.menu ? 'translateY(-7px) rotate(-45deg)' : 'none') : 'none',
-      burgerMidOp: this.state.phone ? (this.state.menu ? 0 : 1) : 1,
-      navLinksDisplay: this.state.phone ? (this.state.menu ? 'flex' : 'none') : 'flex',
-      navDir: this.state.phone ? 'column' : 'row',
-      navAlign: this.state.phone ? 'flex-start' : 'center',
-      navGap: this.state.phone ? '2px' : 'min(36px, 5.6vw)',
-      navItemW: this.state.phone ? '100%' : 'auto',
-      navItemMinH: this.state.phone ? '44px' : 'auto',
-      navItemAlign: this.state.phone ? 'stretch' : 'center',
-      goHome: () => { window.location.href = 'index.html'; },
-      goProjects: () => { window.location.href = 'projects.html'; },
-      goAbout: () => { window.location.href = 'about.html'; },
-      navMenuPos: this.state.phone ? 'absolute' : 'static',
-      navMenuTop: this.state.phone ? '100%' : 'auto',
-      navMenuSide: this.state.phone ? '0' : 'auto',
-      navMenuPad: this.state.phone ? '22px min(6vw, 92px) 26px' : '0',
-      toggleTheme: () => this.applyTheme(this.state.theme === 'light' ? 'dark' : 'light', true),
-      themeLabel: this.state.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme',
-      themeText: this.state.theme === 'light' ? 'Dark mode' : 'Light mode',
-      themeTextDisp: this.state.phone ? 'inline' : 'none',
-      themeBtnPad: this.state.phone ? '14px 16px' : '10px',
-      sunDisp: this.state.theme === 'light' ? 'none' : 'block',
-      moonDisp: this.state.theme === 'light' ? 'block' : 'none',
-      contactCols: this.state.mobile ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) auto',
-      contactLinksJustify: this.state.mobile ? 'start' : 'end',
-      footLetters: 'WAYFARER'.split('').map((ch, i) => ({ ch, y: this.state.footIn ? '0%' : '105%', delay: (i * 70) + 'ms' })),
-      footRef: this.footRef,
-      navMenuBg: this.state.phone ? 'var(--ink)' : 'transparent',
-      navMenuLine: this.state.phone ? '1px solid var(--line)' : 'none',
-      navMenuBlur: 'none',
-      navBlur: this.state.phone ? 'none' : 'blur(10px)',
-      footCols: this.state.mobile ? 'minmax(0, 1fr)' : '1fr auto 1fr',
-      footJustify: this.state.mobile ? 'center' : 'stretch',
-      footAlign: this.state.mobile ? 'center' : 'left',
-      footEnd: this.state.mobile ? 'center' : 'flex-end',
-      footStart: this.state.mobile ? 'center' : 'flex-start',
-      footGap: this.state.mobile ? '12px' : '14px 40px',
-      footWrap: this.state.mobile ? 'normal' : 'nowrap',
-      trueVal: true,
-      fireflies: this.fireflies,
-      navVeil: this.state.mobile ? '.9' : (scrolled ? '.86' : '0'),
-      navLine: this.state.mobile ? '.16' : (scrolled ? '.16' : '0'),
-      railOp: this.state.railFits ? 1 : 0,
-      railDisplay: this.state.railFits ? 'flex' : 'none',
-      railRight: (this.state.gutter || 0) > 62 ? 'min(3vw, 30px)' : '8px',
-      pageNav: this.pageNames.map((label, i) => {
-        const on = i === (this.state.page || 0);
-        return {
-          label,
-          num: String(i + 1).padStart(2, '0'),
-          color: on ? 'var(--gold)' : 'var(--ash-dim)',
-          tick: compact ? (on ? '20px' : '9px') : (on ? '30px' : '12px'),
-          numDisplay: compact ? 'none' : 'inline',
-          numOp: on ? 1 : 0.5,
-          labelOp: on && roomForLabel ? 1 : 0,
-          labelX: on ? '0px' : '8px',
-          go: () => this.pageTo(i),
-        };
-      }),
-      meta: [
-        { label: 'Client', value: 'MediaMICE' },
-        { label: 'Year', value: '2025' },
-        { label: 'Role', value: 'UI/UX Designer' },
-      ],
-      problems: [
-        { num: 'I', title: 'Complex content structure', body: 'MediaMICE carries news, magazines, conference coverage, and industry-specific topics. The existing structure made it hard to see how those sections related to one another, each felt like a separate site.' },
-        { num: 'II', title: 'Unclear navigation', body: 'The navigation held many categories and content types but lacked a clear hierarchy, so readers could not quickly get to the content they came for.' },
-      ],
-      roleTags: [
-        { label: 'UX structure' },
-        { label: 'Navigation' },
-        { label: 'Content discovery' },
-        { label: 'Visual consistency' },
-      ],
-      minTraits: [
-        { label: 'Simple lines to divide sections and organise content' },
-        { label: 'Minimal treatment for interactive elements' },
-        { label: 'Curved graphic accents for a touch of movement' },
-        { label: 'Brand gradients used sparingly, as highlights' },
-        { label: 'Considered use of colour to guide the eye' },
-      ],
-      neoTraits: [
-        { label: 'Bold typography and unconventional layouts' },
-        { label: 'Pseudo-shadows and colourful drop shadows for depth' },
-        { label: 'Vibrant gradients and saturated colour usage' },
-        { label: 'Curved graphic elements to create movement' },
-        { label: 'Playful doodles to bring personality into the interface' },
-      ],
-      results: [
-        { num: 'I', title: 'Stronger editorial identity', body: 'The visual direction gives MediaMICE a distinctive, magazine-like presence while keeping the content at the centre of the experience.' },
-        { num: 'II', title: 'Improved content discovery', body: 'A clearer hierarchy and structured navigation make it easier to browse news, magazines, conference coverage, and specialty content.' },
-        { num: 'III', title: 'One cohesive system', body: 'Different content types now share a consistent visual system, so the platform reads as one publication rather than several.' },
-        { num: 'IV', title: 'Client alignment', body: 'The final direction was approved by the client, translating their vision of MediaMICE into a modern digital magazine experience.' },
-      ],
+      hdCls: this.state.solid ? 'hd s' : 'hd',
+      fi0: S.fr === 0 ? 'fr-i on' : 'fr-i', fs0: S.fr === 0 ? 'true' : 'false', fg0: function () { self.setState({ fr: self.state.fr === 0 ? -1 : 0 }); }, fi1: S.fr === 1 ? 'fr-i on' : 'fr-i', fs1: S.fr === 1 ? 'true' : 'false', fg1: function () { self.setState({ fr: self.state.fr === 1 ? -1 : 1 }); }, fi2: S.fr === 2 ? 'fr-i on' : 'fr-i', fs2: S.fr === 2 ? 'true' : 'false', fg2: function () { self.setState({ fr: self.state.fr === 2 ? -1 : 2 }); }, fi3: S.fr === 3 ? 'fr-i on' : 'fr-i', fs3: S.fr === 3 ? 'true' : 'false', fg3: function () { self.setState({ fr: self.state.fr === 3 ? -1 : 3 }); }, 
+      setProg: function (el) { self.prog = el; },
+      setBrw: function (el) { self.brw = el; },
+      d0Cls: S.d === 0 ? 'on r' : '', d1Cls: S.d === 1 ? 'on' : '', d0Pr: S.d === 0 ? 'true' : 'false', d1Pr: S.d === 1 ? 'true' : 'false',
+      pickD0: function () { self.setState({ d: 0 }); }, pickD1: function () { self.setState({ d: 1 }); },
+      isMin: S.d === 0, isNeo: S.d === 1,
+      pages: this.P.map(function (x, i) { var on = i === S.p; return { label: x[0], short: ({ 'Homepage': 'Home', 'Article details': 'Article' })[x[0]] || x[0], cls: on ? 'on r' : '', pr: on ? 'true' : 'false', go: function () { self.setState({ p: i }); if (self.brw) self.brw.scrollTop = 0; } }; }),
+      k0: S.p === 0, k1: S.p === 1, k2: S.p === 2, k3: S.p === 3,
+      pg: { n: '0' + (S.p + 1), label: pg[0], url: pg[1], desc: pg[2], al: pg[0] + ' full-length design, scrollable' }
     };
   }
 }
-
 </script>
 </body>
 </html>

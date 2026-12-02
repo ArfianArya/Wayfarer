@@ -1,350 +1,194 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>Projects — Arfian Arya</title>
+<meta name="description" content="Client case studies from insurance, property, clinical SaaS and media, plus product explorations and side projects from Behance.">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="alternate icon" href="favicon.ico" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0A0A0A" />
+<style>x-dc{display:contents}x-dc:not(.ready){visibility:hidden}</style>
+<script src="wf-runtime.js" defer></script>
+<link rel="stylesheet" href="case.css">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/fonts.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/colors.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/typography.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/spacing.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/motion.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/effects.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/base.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/styles.css">
-<link rel="stylesheet" href="theme.css">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script src="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/_ds_bundle.js"></script>
-<script src="night.js"></script>
-<script src="image-slot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Gochi+Hand&amp;display=swap" />
 <style>
-  @keyframes night-fog { 0% { transform: translate3d(-5%,0,0) } 100% { transform: translate3d(5%,0,0) } }
-  :root { --ash: #D8D0C0; --ash-dim: #A39B8B; }
-  html, body { margin: 0; padding: 0; background: var(--ink); }
-  html { scroll-behavior: smooth; }
-  a { color: var(--ash); text-decoration: none; }
-  a:hover { color: var(--gold-bright); }
-  @keyframes twinkle { 0%, 100% { opacity: .28 } 50% { opacity: .62 } }
-  @keyframes firefly-glow { 0%, 100% { opacity: .06; transform: scale(.75) } 38% { opacity: 1; transform: scale(1.18) } 64% { opacity: .3; transform: scale(.92) } }
-  @keyframes firefly-path { 0% { transform: translate3d(0,0,0) } 30% { transform: translate3d(22px,-16px,0) } 60% { transform: translate3d(-14px,-30px,0) } 100% { transform: translate3d(9px,-46px,0) } }
-  @keyframes forest-breathe { 0%, 100% { transform: scale(1.02) translate3d(0,0,0) } 50% { transform: scale(1.06) translate3d(-14px,8px,0) } }
-  @media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important } }
+body{margin:0}
+.jr{position:relative;margin-top:30px}
+.jr-t{position:absolute;left:28px;right:28px;top:28px;height:2px;background:var(--ln2)}
+.jr-b{position:absolute;left:0;top:0;height:100%;background:var(--red);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.jr-n{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.st{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.st .c{width:56px;height:56px;display:grid;place-items:center;border:1px solid var(--ln2);background:var(--bg);font-family:var(--mono);font-size:13px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .3s,color .3s,border-color .3s}
+.st:hover .c{border-color:var(--red)}
+.st.done .c{border-color:var(--red);color:var(--red)}
+.st.on .c{background:var(--red);border-color:var(--red);color:#fff}
+.st .l{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mut);max-width:110px}
+.st.on .l{color:var(--tx)}
+.st:focus-visible .c{outline:2px solid var(--tx);outline-offset:3px}
+.jp{margin-top:28px;padding:26px 28px;background:var(--p1);border:1px solid var(--ln)}
+.jp h3{font-family:var(--disp);font-weight:700;font-size:24px;margin:8px 0 10px}
+.jp p{margin:0 0 14px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.vs div{padding:14px 16px;border:1px dashed var(--ln2)}
+.vs b{display:block;font-weight:600}
+@media (max-width:700px){.jr-t,.st .l{display:none}.st .c{width:44px;height:44px}.vs{grid-template-columns:minmax(0,1fr)}}
+.lg .wf-mk{width:28px !important;height:28px !important;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.lg .wf-mk-eyes{transform-origin:15px 16.6px;animation:lgblink 4.2s infinite}
+@keyframes lgblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}
+.lg:hover .wf-mk{transform:rotate(-10deg) translateY(-1px)}
+.lg .wf-wm{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.035em}
+.lg .wf-wm i{font-style:normal;color:#DDF58A}
+.hd.s .lg .wf-wm i,.pg .hd .lg .wf-wm i{color:#5B3FD9}
+</style>
+<style>
+.t-pl{--acc:#5B3FD9;--acc2:#E9E4FF}
+.pl-hero{background:#0A0A0A;color:#fff;padding:clamp(70px,9vw,130px) 0 clamp(56px,6vw,90px);position:relative;overflow:hidden}
+.pl-hero::after{content:"";position:absolute;right:-160px;top:-180px;width:520px;height:520px;border-radius:50%;background:conic-gradient(#BDEBF7,#D8CCFF,#DDF58A,#FFC7A3,#BDEBF7);filter:blur(100px);opacity:.22;pointer-events:none}
+.pl-hero .wrap{position:relative;z-index:1}
+.pl-lb{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.pl-hero h1{margin:16px 0 0;max-width:900px;font-family:var(--disp);font-weight:650;font-size:clamp(40px,6vw,84px) !important;line-height:1 !important;letter-spacing:-.035em}
+.pl-hero h1 span{color:#8A8A8A}
+.pl-hero p{margin:22px 0 0;max-width:560px;font-size:16px !important;line-height:1.65;color:rgba(255,255,255,.72)}
+.pl-stats{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,72px);margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.pl-stats b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(34px,3.6vw,48px);letter-spacing:-.04em;line-height:1}
+.pl-stats span{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.pl-body{padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(60px,7vw,110px)}
+.pl-f{position:sticky;top:62px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
+.pl-f button{all:unset;cursor:pointer;font-family:var(--body,Inter),system-ui,sans-serif !important;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:#F4F3EF;font-size:13.5px;font-weight:600;transition:background .25s,color .25s,transform .25s}
+.pl-f button span{font-family:var(--mono);font-size:10.5px;opacity:.6}
+.pl-f button:hover{transform:translateY(-2px)}
+.pl-f button.on{background:#111;color:#fff}
+.pl-f button:focus-visible{outline:2px solid #5B3FD9;outline-offset:2px}
+.pl-sec{margin-top:clamp(28px,3vw,44px)}
+.pl-sec h2 strong{font-weight:inherit}.pl-sec h2 em{font-style:normal;color:#8A8A8A}
+.pl-sec h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin:0 0 20px;font-family:var(--disp);font-weight:650;font-size:clamp(24px,2.4vw,32px) !important;letter-spacing:-.02em}
+.pl-sec h2 span{font-family:var(--body,Inter),system-ui,sans-serif !important;font-weight:400;font-size:16px !important;line-height:1.65;letter-spacing:0;text-transform:none;color:#5E5E5E;max-width:420px}
+.pl-cases,.pl-grid{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.pl-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pl-cases li,.pl-grid li{display:flex}
+.pl-cases li.hid,.pl-grid li.hid{display:none}
+.pl-case{display:flex;flex-direction:column;width:100%;border-radius:22px;overflow:hidden;background:#F7F6F2;color:#111;text-decoration:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pl-case:hover{transform:translateY(-6px);color:#111}
+.pl-ci{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--cc)}
+.pl-ci img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.pl-case:hover .pl-ci img{transform:scale(1.04)}
+.pl-cb{display:flex;flex-direction:column;gap:8px;padding:24px 26px 26px}
+.pl-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#6B6B6B}
+.pl-cb b{font-family:var(--disp);font-weight:700;font-size:28px;letter-spacing:-.025em;line-height:1.05}
+.pl-cb em{font-style:normal;font-family:var(--disp);font-weight:600;font-size:18px;color:var(--cc)}
+.pl-d{font-size:14px;line-height:1.6;color:#5E5E5E}
+.pl-go{margin-top:6px;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.pl-go i{font-style:normal;transition:transform .3s}
+.pl-case:hover .pl-go i{transform:translateX(4px)}
+.pl-case:focus-visible,.pl-t:focus-visible{outline:2px solid #5B3FD9;outline-offset:3px}
+.pl-t{display:flex;flex-direction:column;width:100%;border-radius:18px;overflow:hidden;background:#F7F6F2;color:#111;text-decoration:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pl-t:hover{transform:translateY(-5px);color:#111}
+.pl-cv{position:relative;display:grid;place-items:center;aspect-ratio:404/316;overflow:hidden;background:var(--bc)}
+.pl-t.c0{--bc:#BDEBF7}.pl-t.c1{--bc:#D8CCFF}.pl-t.c2{--bc:#DDF58A}.pl-t.c3{--bc:#FFC7A3}.pl-t.c4{--bc:#ECEAE4}
+.pl-cv::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(17,17,17,.12) 1.2px,transparent 1.4px);background-size:14px 14px}
+.pl-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pl-dv{position:relative;display:grid;gap:5px;padding:16px 10px 10px;background:#fff;border-radius:10px;box-shadow:0 14px 30px -14px rgba(17,17,17,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pl-dv i{display:block;height:8px;border-radius:3px;background:#EDECE7}
+.pl-dv i:nth-child(1){height:24px;background:var(--bc);filter:saturate(1.3) brightness(.92)}
+.pl-dv i:nth-child(3){width:70%}.pl-dv i:nth-child(5){width:45%;background:#111}
+.pl-dv::before{content:"";position:absolute;left:8px;top:6px;width:22px;height:4px;background:radial-gradient(circle at 2px 2px,#111 1.6px,transparent 2px) 0 0/8px 4px repeat-x}
+.t-web .pl-dv{width:62%;grid-template-columns:1fr 1fr}.t-web .pl-dv i:nth-child(1){grid-column:1/-1}
+.t-mobile .pl-dv{width:30%;aspect-ratio:9/17;border-radius:16px;padding-top:20px;align-content:start}
+.t-mobile .pl-dv::before{left:50%;top:7px;width:28%;height:5px;margin-left:-14%;border-radius:4px;background:#111}
+.t-product .pl-dv{width:66%;grid-template-columns:22% 1fr 1fr}
+.t-product .pl-dv i:nth-child(1){grid-row:1/4;height:auto;background:#111}
+.t-product .pl-dv i:nth-child(2){grid-column:2/4;height:22px;background:var(--bc);filter:saturate(1.3) brightness(.92)}
+.pl-t:hover .pl-dv{transform:translateY(-6px) rotate(-3deg) scale(1.04)}
+.pl-cta{position:absolute;right:12px;bottom:12px;padding:7px 12px;border-radius:999px;background:#111;color:#fff;font-size:11.5px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.pl-t:hover .pl-cta,.pl-t:focus-visible .pl-cta{opacity:1;transform:none}
+.pl-m{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px}
+.pl-m small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#6B6B6B}
+.pl-m b{font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:-.02em}
+.pl-m > span{font-size:13px;color:#5E5E5E}
+@media (max-width:1100px){.pl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.pl-cases{grid-template-columns:minmax(0,1fr)}.pl-grid{grid-template-columns:minmax(0,1fr);gap:14px}.pl-f{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pl-f button{flex:none;font-size:12.5px;padding:0 12px}.pl-m{padding:12px}.pl-m b{font-size:15.5px}.pl-cta{display:none}.pl-cb{padding:20px}}
 </style>
 </helmet>
 
-<div style="position: relative; width: 100%; background: var(--ink); font-family: Geist, system-ui, sans-serif; overflow-x: hidden">
-
-  <div style="position: fixed; inset: 0; z-index: 0; pointer-events: none">
-    <div style="position: absolute; inset: -8%; background-image: url(assets/forest.jpg); background-size: cover; background-position: 50% 40%; filter: brightness(.58) contrast(1.06); animation: forest-breathe 46s ease-in-out infinite"></div>
-    <div style="position: absolute; inset: 0; background: radial-gradient(70% 54% at 50% 40%, rgba(var(--ink-rgb),.46), rgba(var(--ink-rgb),.9) 78%), linear-gradient(180deg, rgba(var(--ink-rgb),.76), rgba(var(--ink-rgb),.5) 30%, rgba(var(--ink-rgb),.94))"></div>
-    <div data-night-depth="true" style="position: absolute; inset: 0; background: var(--ink); opacity: 0"></div>
-    <div data-night-fog="true" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0; will-change: opacity">
-      <div style="position: absolute; left: -30%; width: 160%; top: 52%; height: 42%; background: radial-gradient(30% 46% at 24% 50%, rgba(150,124,88,.06), rgba(150,124,88,0) 70%), radial-gradient(34% 40% at 66% 58%, rgba(150,124,88,.05), rgba(150,124,88,0) 70%), radial-gradient(24% 44% at 92% 46%, rgba(150,124,88,.055), rgba(150,124,88,0) 70%); animation: night-fog 80s ease-in-out infinite alternate"></div>
-      <div style="position: absolute; left: -30%; width: 160%; top: 8%; height: 36%; background: radial-gradient(28% 44% at 36% 50%, rgba(130,106,74,.045), rgba(130,106,74,0) 70%), radial-gradient(30% 40% at 78% 40%, rgba(130,106,74,.04), rgba(130,106,74,0) 70%); animation: night-fog 110s ease-in-out infinite alternate-reverse"></div>
-      <div style="position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, rgba(var(--ink-rgb),.35) 30%, rgba(var(--ink-rgb),.8) 100%)"></div>
-    </div>
-    <div style="position: absolute; inset: -14%; background: radial-gradient(44% 32% at 42% 26%, rgba(214,178,120,.10), rgba(214,178,120,0) 70%)"></div>
-    <sc-for list="{{ fireflies }}" as="f" hint-placeholder-count="12">
-      <div style="position: absolute; left: {{ f.left }}; top: {{ f.top }}; animation: firefly-path {{ f.pathDur }} ease-in-out infinite alternate; animation-delay: {{ f.delay }}">
-        <div style="width: {{ f.size }}; height: {{ f.size }}; border-radius: 50%; background: #F2DCAF; filter: blur({{ f.blur }}); box-shadow: 0 0 {{ f.halo }} rgba(227,192,138,.8), 0 0 {{ f.haloWide }} rgba(var(--gold-rgb),.4); opacity: {{ f.peak }}; animation: firefly-glow {{ f.dur }} ease-in-out infinite; animation-delay: {{ f.delay }}"></div>
-      </div>
-    </sc-for>
-    <div style="position: absolute; top: 14%; left: 12%; width: 1px; height: 1px; border-radius: 50%; background: #FFF6D6; opacity: .5; animation: twinkle 6s ease-in-out infinite; box-shadow: 0 0 0 .5px rgba(255,246,214,.6), 24vw 5vh 0 0 #FFF6D6, 44vw -2vh 0 0 rgba(255,246,214,.7), 61vw 9vh 0 0 #FFF6D6, 72vw 3vh 0 0 rgba(255,246,214,.55), 14vw 28vh 0 0 rgba(255,246,214,.7), 36vw 40vh 0 0 #FFF6D6, 50vw 22vh 0 0 rgba(255,246,214,.5), 66vw 46vh 0 0 rgba(255,246,214,.8), 79vw 32vh 0 0 #FFF6D6, 6vw 54vh 0 0 rgba(255,246,214,.6), 30vw 65vh 0 0 rgba(255,246,214,.75), 55vw 60vh 0 0 #FFF6D6, 74vw 70vh 0 0 rgba(255,246,214,.5), 20vw 76vh 0 0 rgba(255,246,214,.65), 46vw 82vh 0 0 #FFF6D6"></div>
+<div class="pg t-pl" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="{{ hdCls }}">
+  <input type="checkbox" id="mn-t" class="mn-t" aria-label="Menu" aria-controls="mn-p" />
+  <div class="wrap hd-in">
+    <a class="lg" href="index.html" aria-label="Wayfarer, home"><svg class="wf-mk" viewBox="0 0 30 30" aria-hidden="true"><path d="M19.5 7.2 Q26.5 1.8 27.6 9.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4.5 19.5 C4.5 5.5 25.5 5.5 25.5 19.5 C21.8 25.4 8.2 25.4 4.5 19.5 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><g class="wf-mk-eyes"><circle cx="12.3" cy="16.6" r="2" fill="currentColor"/><circle cx="17.7" cy="16.6" r="2" fill="currentColor"/></g><path d="M7.5 25.6 Q15 29.4 22.5 25.6" fill="none" stroke="#5B3FD9" stroke-width="2.6" stroke-linecap="round"/></svg><span class="wf-wm">Wayfarer<i>.</i></span></a>
+    <nav aria-label="Primary"><ul class="nv"><li><a href="index.html">Home</a></li><li><a class="cur" href="projects.html" aria-current="page">Project</a></li><li><a href="about.html">Profile</a></li></ul></nav>
+    <div class="hd-b"><a class="cta lt" href="mailto:arfianarya@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div>
+    <label class="mn-b" for="mn-t" aria-label="Open menu"><i></i><i></i></label>
   </div>
+  <span class="prog" ref="{{ setProg }}" aria-hidden="true"></span>
+  <div class="mn-p" id="mn-p"><ul><li><a href="index.html"><span>01</span>Home<em aria-hidden="true">↗</em></a></li><li><a class="cur" href="projects.html"><span>02</span>Project<em aria-hidden="true">↗</em></a></li><li><a href="about.html"><span>03</span>Profile<em aria-hidden="true">↗</em></a></li></ul><div class="mn-f"><a href="mailto:arfianarya@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div></div><label class="mn-x" for="mn-t" aria-hidden="true"></label>
+</header>
 
-  <div style="position: fixed; top: 0; left: 0; right: 0; z-index: 12; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px min(6vw, 92px); background: rgba(var(--ink-rgb),{{ navVeil }}); backdrop-filter: {{ navBlur }}; border-bottom: 1px solid rgba(var(--gold-rgb),{{ navLine }}); transition: background 400ms ease, border-color 400ms ease">
-    <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: var(--parchment)" style-hover="color: var(--gold-bright)">
-      <img src="assets/wordmark.png" alt="Wayfarer" decoding="async" style="display: block; height: clamp(22px, 6vw, 30px); width: auto">
-    </a>
-    <button type="button" onClick="{{ toggleMenu }}" aria-label="Menu" style="display: {{ burgerDisplay }}; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -10px; padding: 0; background: none; border: 0; cursor: pointer">
-      <span style="display: block; width: 22px; height: 1px; background: var(--gold); transform: {{ burgerTop }}; transition: transform 300ms cubic-bezier(.4,0,.2,1)"></span>
-      <span style="display: block; width: 22px; height: 1px; background: var(--gold); opacity: {{ burgerMidOp }}; transition: opacity 180ms ease"></span>
-      <span style="display: block; width: 22px; height: 1px; background: var(--gold); transform: {{ burgerBot }}; transition: transform 300ms cubic-bezier(.4,0,.2,1)"></span>
-    </button>
-    <div onClick="{{ closeMenu }}" style="display: {{ navLinksDisplay }}; flex-direction: {{ navDir }}; align-items: {{ navAlign }}; gap: {{ navGap }}; position: {{ navMenuPos }}; top: {{ navMenuTop }}; left: {{ navMenuSide }}; right: {{ navMenuSide }}; padding: {{ navMenuPad }}; background: {{ navMenuBg }}; border-bottom: {{ navMenuLine }}; backdrop-filter: {{ navMenuBlur }}">
-      <div data-nav-item="true" onClick="{{ goHome }}" style="display: flex; align-items: {{ navItemAlign }}; cursor: pointer; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.NavLink" href="index.html" hint-size="60px,18px">Home</x-import>
-      </div>
-      <div data-nav-item="true" onClick="{{ goProjects }}" style="display: flex; align-items: {{ navItemAlign }}; cursor: pointer; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.NavLink" href="projects.html" active="{{ trueVal }}" hint-size="70px,18px">Projects</x-import>
-      </div>
-      <div data-nav-item="true" onClick="{{ goAbout }}" style="display: flex; align-items: {{ navItemAlign }}; cursor: pointer; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.NavLink" href="about.html" hint-size="80px,18px">About Me</x-import>
-      </div>
-      <div style="display: flex; align-items: {{ navItemAlign }}; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <button type="button" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="display: flex; align-items: center; gap: 12px; width: {{ navItemW }}; padding: {{ themeBtnPad }}; background: none; border: 0; font: 600 14px/1.2 var(--font-body); letter-spacing: .02em; color: var(--parchment); cursor: pointer; transition: color 150ms ease" style-hover="color: var(--gold-bright)">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="display: {{ sunDisp }}; flex: none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: {{ moonDisp }}; flex: none"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
-          <span style="display: {{ themeTextDisp }}">{{ themeText }}</span>
-        </button>
-      </div>
+<main id="main">
+<section class="pl-hero" aria-labelledby="pl-title">
+  <div class="wrap">
+    <span class="pl-lb">Project archive</span>
+    <h1 id="pl-title">Everything I've designed, <span>in one place.</span></h1>
+    <p>Client case studies from insurance, property, clinical SaaS and media, plus product explorations and side projects from Behance.</p>
+  </div>
+</section>
+<section class="wrap pl-body" aria-label="Projects">
+  <div class="pl-f" role="group" aria-label="Filter projects">
+    <sc-for list="{{ fl }}" as="c" hint-placeholder-count="2"><button type="button" class="{{ c.cls }}" aria-pressed="{{ c.pr }}" onClick="{{ c.go }}">{{ c.label }}<span>{{ c.n }}</span></button></sc-for>
+  </div>
+  <sc-if value="{{ v.showCases }}" hint-placeholder-val="{{ true }}"><div class="pl-sec"><h2><strong>Case <em>studies</em></strong><span>Client work, written up end to end</span></h2><ul class="pl-cases"><li class="{{ v.c0 }}"><a class="pl-case" href="rsg.html" style="--cc: #FF6A1A"><span class="pl-ci"><img src="assets/thumbs/iugo.jpg" alt="iuGO project screens" decoding="async" /></span><span class="pl-cb"><span class="pl-k">CASE STUDY · INSURANCE · RSG · 2026</span><b>iuGO</b><em>Insurance, simplified.</em><span class="pl-d">Turning a complex purchase and policy journey into clear, step-by-step flows, with dedicated experiences for stacked and non-stacked policies.</span><span class="pl-go">Read the case study <i aria-hidden="true">→</i></span></span></a></li><li class="{{ v.c1 }}"><a class="pl-case" href="vetit.html" style="--cc: #4A2FC8"><span class="pl-ci"><img src="assets/thumbs/vetit.jpg" alt="VetIT project screens" decoding="async" /></span><span class="pl-cb"><span class="pl-k">CASE STUDY · CLINICAL SAAS · UX AUDIT · 2026</span><b>VetIT</b><em>Thirty out of thirty.</em><span class="pl-d">A four-lens UX audit of a veterinary practice platform, turned into a redesign concept every tested user preferred.</span><span class="pl-go">Read the case study <i aria-hidden="true">→</i></span></span></a></li><li class="{{ v.c2 }}"><a class="pl-case" href="gamuda.html" style="--cc: #D62F52"><span class="pl-ci"><img src="assets/thumbs/gamuda.jpg" alt="Gamuda Land project screens" decoding="async" /></span><span class="pl-cb"><span class="pl-k">CASE STUDY · PROPERTY · 2025 – 2026</span><b>Gamuda Land</b><em>Three apps, one ecosystem.</em><span class="pl-d">A resident app, an admin platform and a guard app designed to work as one, so an action in one reaches the others.</span><span class="pl-go">Read the case study <i aria-hidden="true">→</i></span></span></a></li><li class="{{ v.c3 }}"><a class="pl-case" href="mediamice.html" style="--cc: #0F8A62"><span class="pl-ci"><img src="assets/thumbs/mm.jpg" alt="MediaMICE project screens" decoding="async" /></span><span class="pl-cb"><span class="pl-k">CASE STUDY · MEDIA · WEBSITE · 2025</span><b>MediaMICE</b><em>From news feed to magazine.</em><span class="pl-d">A sprawling eye-care news platform restructured into one cohesive digital magazine, approved by the client.</span><span class="pl-go">Read the case study <i aria-hidden="true">→</i></span></span></a></li></ul></div></sc-if>
+  <sc-if value="{{ v.showMore }}" hint-placeholder-val="{{ true }}"><div class="pl-sec"><h2><strong>Behance <em>explorations</em></strong><span>Side projects · opens in a new tab</span></h2><ul class="pl-grid"><li class="{{ v.b0 }}"><a class="pl-t t-mobile c0" href="https://www.behance.net/gallery/258951143/Orbitree-Family-Tree-App" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/258951143.jpg" alt="Orbitree cover" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>MOBILE APP</small><b>Orbitree</b><span>Family tree app</span></span></a></li><li class="{{ v.b1 }}"><a class="pl-t t-web c1" href="https://www.behance.net/gallery/258229525/Jatropha-Camera-E-commerce-Website-UI-Design" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/258229525.jpg" alt="Jatropha cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>WEB</small><b>Jatropha</b><span>Camera e-commerce website</span></span></a></li><li class="{{ v.b2 }}"><a class="pl-t t-web c2" href="https://www.behance.net/gallery/215552793/Personal-Portfolio-Website-Design" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/215552793.jpg" alt="Personal Portfolio cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>WEB</small><b>Personal Portfolio</b><span>Portfolio website design</span></span></a></li><li class="{{ v.b3 }}"><a class="pl-t t-product c3" href="https://www.behance.net/gallery/210556403/Improving-Sengkuyung-a-UIUX-Design-Strategy-Case" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/210556403.jpg" alt="Sengkuyung cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>PRODUCT · UX</small><b>Sengkuyung</b><span>UI/UX design strategy case</span></span></a></li><li class="{{ v.b4 }}"><a class="pl-t t-mobile c4" href="https://www.behance.net/gallery/202720783/Connect-Messanger-App" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/202720783.jpg" alt="Connect. cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>MOBILE APP</small><b>Connect.</b><span>Messenger app</span></span></a></li><li class="{{ v.b5 }}"><a class="pl-t t-mobile c0" href="https://www.behance.net/gallery/202695135/REBIVILLION-Streaming-App" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/202695135.jpg" alt="REBIVILLION cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>MOBILE APP</small><b>REBIVILLION</b><span>Streaming app</span></span></a></li><li class="{{ v.b6 }}"><a class="pl-t t-product c1" href="https://www.behance.net/gallery/193583771/AVAULT-Warehouse-Mangement-System" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/193583771.jpg" alt="AVAULT cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>PRODUCT · UX</small><b>AVAULT</b><span>Warehouse management system</span></span></a></li><li class="{{ v.b7 }}"><a class="pl-t t-mobile c2" href="https://www.behance.net/gallery/179705567/BOOKMADE-Bookmark-App" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/179705567.jpg" alt="BOOKMADE cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>MOBILE APP</small><b>BOOKMADE</b><span>Bookmark app</span></span></a></li><li class="{{ v.b8 }}"><a class="pl-t t-mobile c3" href="https://www.behance.net/gallery/174904479/EUNOIA-Music-Player-App" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/174904479.jpg" alt="EUNOIA cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>MOBILE APP</small><b>EUNOIA</b><span>Music player app</span></span></a></li><li class="{{ v.b9 }}"><a class="pl-t t-web c4" href="https://www.behance.net/gallery/170939011/Design-Studio-Website-Landing-Page" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/170939011.jpg" alt="Design Studio cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>WEB</small><b>Design Studio</b><span>Website landing page</span></span></a></li><li class="{{ v.b10 }}"><a class="pl-t t-web c0" href="https://www.behance.net/gallery/166878621/Fitness-Website-Landing-Page" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/166878621.jpg" alt="Fitness cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>WEB</small><b>Fitness</b><span>Website landing page</span></span></a></li><li class="{{ v.b11 }}"><a class="pl-t t-web c1" href="https://www.behance.net/gallery/165106533/DotA-2-Website-Landing-Page-Redesign" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/165106533.jpg" alt="DotA 2 cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>WEB</small><b>DotA 2</b><span>Landing page redesign</span></span></a></li><li class="{{ v.b12 }}"><a class="pl-t t-web c2" href="https://www.behance.net/gallery/161391439/ORION-IT-Company-Landing-Page" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/161391439.jpg" alt="ORION cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>WEB</small><b>ORION</b><span>IT company landing page</span></span></a></li><li class="{{ v.b13 }}"><a class="pl-t t-web c3" href="https://www.behance.net/gallery/150803305/Big-Wind-Pet-Supplies-Landing-Page-Web-Design" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/150803305.jpg" alt="Big Wind cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>WEB</small><b>Big Wind</b><span>Pet supplies landing page</span></span></a></li><li class="{{ v.b14 }}"><a class="pl-t t-mobile c4" href="https://www.behance.net/gallery/150306359/Job-Finder-App-Mobile-App-Showcase" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/150306359.jpg" alt="Job Finder cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>MOBILE APP</small><b>Job Finder</b><span>Mobile app showcase</span></span></a></li><li class="{{ v.b15 }}"><a class="pl-t t-mobile c0" href="https://www.behance.net/gallery/150197981/Quest-Productivity-App" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/150197981.jpg" alt="Quest cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>MOBILE APP</small><b>Quest</b><span>Productivity app</span></span></a></li><li class="{{ v.b16 }}"><a class="pl-t t-mobile c1" href="https://www.behance.net/gallery/149248193/Cuciin-Laundry-App" target="_blank" rel="noopener"><span class="pl-cv"><img src="assets/behance/149248193.jpg" alt="Cuci.in cover" loading="lazy" decoding="async" /><span class="pl-cta">View on Behance ↗</span></span><span class="pl-m"><small>MOBILE APP</small><b>Cuci.in</b><span>Laundry app</span></span></a></li></ul></div></sc-if>
+</section>
+</main>
+<footer class="wf" aria-label="Site footer">
+  <div class="wrap">
+    <div class="wf-top">
+      <div class="wf-intro"><span class="wf-ch">Chapter next · Open road</span><p class="wf-say">Open to the next chapter.<br/><span>Let’s walk the next path together.</span></p><div class="wf-cta"><a class="wf-b1" href="https://drive.google.com/drive/folders/1DG2bW8UIH0rnfBa0PBrw7l_vZZI6qqZW?usp=sharing" target="_blank" rel="noopener">Download CV</a></div></div>
+      <div class="wf-col"><h4>Elsewhere</h4><ul><li><a href="https://www.linkedin.com/in/arfianarya/" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://www.behance.net/arfianarya8a40" target="_blank" rel="noopener">Behance ↗</a></li><li></li></ul></div>
     </div>
   </div>
-
-  <section data-screen-label="Projects header" style="position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 62vh; box-sizing: border-box; max-width: 1400px; margin: 0 auto; padding: 26vh min(6vw, 92px) 8vh">
-    <div data-reveal="true" style="display: flex; flex-direction: column; gap: 20px">
-      <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="320px,14px">The full deck</x-import>
-      <h1 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(44px, 8vmin, 124px); line-height: 1.0; letter-spacing: -.015em; color: var(--parchment)">Selected <span style="font-style: italic; color: var(--gold)">work</span></h1>
-      <p style="margin: 0; max-width: 56ch; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.66; color: var(--ash); text-wrap: pretty">Product design, UX audits, and editorial platforms. Four projects, each one a chapter with its own problem, its own constraints, and its own way of being read.</p>
-    </div>
-  </section>
-
-  <section data-screen-label="Projects index" style="position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding: 0 min(6vw, 92px) 14vh">
-    <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
-      <a href="{{ p.href }}" data-reveal="true" style="display: grid; grid-template-columns: {{ rowCols }}; align-items: center; gap: {{ rowGap }}; padding: {{ rowPad }}; border-bottom: {{ p.rule }}; color: var(--ash); transition: background 300ms cubic-bezier(.4,0,.2,1)" style-hover="background: rgba(var(--gold-rgb),.045)">
-        <div style="display: flex; flex-direction: column; gap: 13px; min-width: 0">
-          <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ash-dim)">
-            <span>{{ p.kind }}</span>
-            <span>· {{ p.medium }}</span>
-            <span>· {{ p.year }}</span>
-          </div>
-          <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(26px, 3.4vmin, 46px); line-height: 1.06; color: var(--parchment)">{{ p.name }} — <span style="font-style: italic; color: var(--gold)">{{ p.tagline }}</span></h2>
-          <p style="margin: 0; max-width: 48ch; font-size: 15px; line-height: 1.66; color: var(--ash); text-wrap: pretty">{{ p.body }}</p>
-          <div style="display: flex; padding-top: 8px">
-            <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Button" variant="secondary" disabled="{{ p.ctaDisabled }}" hint-size="150px,42px">{{ p.cta }}</x-import>
-          </div>
-        </div>
-        <div style="position: relative; aspect-ratio: 16 / 11; min-width: 0; overflow: hidden; border: 1px solid var(--line-strong); background: linear-gradient(180deg, var(--ink-raised), var(--ink)); transition: border-color 300ms cubic-bezier(.4,0,.2,1), box-shadow 300ms cubic-bezier(.4,0,.2,1)" style-hover="border-color: var(--gold); box-shadow: 0 0 0 1px rgba(var(--gold-rgb),.22), 0 0 46px rgba(var(--gold-rgb),.14)">
-          <sc-if value="{{ p.hasCover }}" hint-placeholder-val="{{ true }}">
-            <img src="{{ p.cover }}" alt="{{ p.name }} cover" loading="lazy" decoding="async" style="display: {{ p.imgDisplay }}; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: .88; transition: opacity 400ms cubic-bezier(.4,0,.2,1), transform 600ms cubic-bezier(.16,1,.3,1)" style-hover="opacity: 1; transform: scale(1.03)">
-          </sc-if>
-          <span style="position: absolute; inset: 0; display: {{ p.placeholderDisplay }}; align-items: center; justify-content: center; gap: 10px; background: radial-gradient(70% 90% at 50% 30%, rgba(var(--gold-rgb),.09), rgba(var(--ink-rgb),0) 72%); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash-dim)">Not available</span>
-        </div>
-      </a>
-    </sc-for>
-  </section>
-
-  <section ref="{{ footRef }}" data-screen-label="Contact" style="position: relative; z-index: 3; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: linear-gradient(180deg, rgba(var(--ink-rgb),0) 0%, rgba(var(--ink-rgb),.35) 18%, rgba(var(--ink-rgb),.7) 42%, rgba(var(--ink-rgb),.92) 68%, var(--ink) 100%)">
-
-    <div style="position: relative; display: grid; grid-template-columns: {{ contactCols }}; align-items: end; gap: 48px 64px; padding: 18vh min(6vw, 92px) 9vh">
-      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px; max-width: 760px">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="280px,14px">Open to the next chapter</x-import>
-        <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(34px, 4.6vw, 84px); line-height: 1.02; letter-spacing: -.015em; color: var(--parchment); text-wrap: balance">Let&#8217;s draw <span style="font-style: italic; color: var(--gold)">the next card</span> together.</h2>
-        <p style="margin: 0; max-width: 52ch; font-size: 17px; line-height: 1.68; color: var(--ash); text-wrap: pretty">Available for full-time Product Design roles, looking for a team where research, systems and craft are treated as the same job.</p>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 6px">
-          <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Button" href="mailto:arfianarya@gmail.com" hint-size="140px,42px">Email me</x-import>
-          <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Button" variant="secondary" href="https://drive.google.com/drive/folders/1DG2bW8UIH0rnfBa0PBrw7l_vZZI6qqZW?usp=sharing" target="_blank" rel="noopener" hint-size="140px,42px">Download CV</x-import>
-        </div>
-      </div>
-      <nav aria-label="Elsewhere" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; justify-self: {{ contactLinksJustify }}">
-        <span style="padding-bottom: 8px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash-dim)">Elsewhere</span>
-        <a href="https://www.linkedin.com/in/arfianarya/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; font-family: 'Libertinus Serif Display', serif; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; color: var(--parchment); transition: color 250ms ease" style-hover="color: var(--gold-bright)">LinkedIn <span aria-hidden="true" style="font-size: .7em; color: var(--gold)">&#8599;</span></a>
-        <a href="https://www.behance.net/arfianarya8a40" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; font-family: 'Libertinus Serif Display', serif; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; color: var(--parchment); transition: color 250ms ease" style-hover="color: var(--gold-bright)">Behance <span aria-hidden="true" style="font-size: .7em; color: var(--gold)">&#8599;</span></a>
-      </nav>
-    </div>
-
-
-    <div style="position: relative">
-
-      <div aria-hidden="true" style="position: relative; height: calc(100vw / 5.25 * 1.02); overflow: hidden">
-        <div style="position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; padding: 0; font-family: 'Geist', system-ui, sans-serif; font-weight: 700; font-size: calc(100vw / 5.25); line-height: .9; letter-spacing: -.075em; transform: scaleY(1.38); transform-origin: 50% 0; text-transform: uppercase; color: #8C7B5E; white-space: nowrap">
-          <sc-for list="{{ footLetters }}" as="L" hint-placeholder-count="8">
-            <span style="display: inline-block; transform: translateY({{ L.y }}); transition: transform 1100ms cubic-bezier(.16,1,.3,1) {{ L.delay }}">{{ L.ch }}</span>
-          </sc-for>
-        </div>
-        <div style="position: absolute; inset: 0; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); -webkit-mask-image: linear-gradient(180deg, transparent 38%, #000 70%); mask-image: linear-gradient(180deg, transparent 38%, #000 70%); pointer-events: none"></div>
-        <div style="position: absolute; inset: 0; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(180deg, transparent 62%, #000 92%); mask-image: linear-gradient(180deg, transparent 62%, #000 92%); pointer-events: none"></div>
-        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--ink-rgb),0) 45%, rgba(var(--ink-rgb),.7) 100%); pointer-events: none"></div>
-      </div>
-
-
-      <div style="position: relative; z-index: 2; display: grid; grid-template-columns: {{ footCols }}; justify-items: {{ footJustify }}; text-align: {{ footAlign }}; align-items: center; gap: {{ footGap }}; padding: 16px min(6vw, 92px); border-top: 1px solid var(--line); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ash-dim)">
-        <span style="white-space: nowrap">&#169; 2026 Arfian Arya</span>
-        <span style="white-space: nowrap">Every step reveals something new</span>
-        <span style="justify-self: {{ footEnd }}; white-space: nowrap">Mataram, Indonesia</span>
-      </div>
-    </div>
-  </section>
-
-  <div style="position: fixed; inset: 0; background-image: url(assets/grain.svg); opacity: .05; mix-blend-mode: overlay; pointer-events: none; z-index: 20"></div>
+  <div class="wf-stage" aria-hidden="true"><div class="wf-word wf-base">Wayfarer</div><div class="wf-word wf-fill">Wayfarer</div><span class="wf-walker"><svg viewBox="0 0 60 66"><rect x="5" y="30" width="15" height="22" rx="5" fill="#FFC7A3"></rect><rect x="8" y="36" width="9" height="6" rx="2" fill="#E89F74"></rect><path d="M17 34 Q30 26 43 34 L47 60 Q30 66 13 60 Z" fill="#D8CCFF"></path><ellipse class="f1" cx="23" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><ellipse class="f2" cx="37" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><line x1="50" y1="12" x2="53" y2="64" stroke="#C9A27A" stroke-width="3" stroke-linecap="round"></line><circle cx="50" cy="10" r="4.5" fill="#DDF58A"></circle><circle cx="51" cy="40" r="3.5" fill="#F4F4F4"></circle><path d="M36 14 Q48 2 52 14 Q46 13 42 18 Z" fill="#F4F4F4"></path><path d="M12 32 C12 9 48 9 48 32 C42 40 18 40 12 32 Z" fill="#F4F4F4"></path><ellipse cx="30" cy="28" rx="11" ry="8.5" fill="#151517"></ellipse><g class="wf-eyes"><circle cx="26" cy="28" r="2.6" fill="#BDEBF7"></circle><circle cx="34" cy="28" r="2.6" fill="#BDEBF7"></circle></g><path d="M17 37 Q30 44 43 37 L43 41 Q30 48 17 41 Z" fill="#DDF58A"></path><path d="M38 41 L42 51 L36 49 Z" fill="#DDF58A"></path></svg></span></div>
+  <div class="wrap wf-bar"><span>© 2026 Wayfarer</span><span class="wf-tag">Every step reveals something new</span><a href="#top">Back to top ↑</a></div>
+</footer>
 </div>
-
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;wordmark&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;LOGO&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
 class Component extends DCLogic {
-  state = { menu: false, mobile: typeof window !== "undefined" && (window.innerWidth < 760 || (window.innerWidth < 1200 && window.innerHeight >= window.innerWidth * 0.9)), phone: typeof window !== "undefined" && window.innerWidth < 760, tablet: typeof window !== "undefined" && window.innerWidth >= 760 && window.innerWidth < 1200 && window.innerHeight >= window.innerWidth * 0.9, scrolled: false };
-
-  fireflies = Array.from({ length: 18 }, (_, i) => {
-    const near = i % 3 === 0;
-    const s = near ? 3 + Math.random() * 2 : 1.2 + Math.random() * 1.5;
-    return {
-      left: (5 + Math.random() * 90).toFixed(1) + '%',
-      top: (12 + Math.random() * 76).toFixed(1) + '%',
-      size: s.toFixed(1) + 'px',
-      blur: (near ? 0.3 : 0.9 + Math.random()).toFixed(1) + 'px',
-      halo: (s * 2.6).toFixed(1) + 'px',
-      haloWide: (s * 6).toFixed(1) + 'px',
-      peak: near ? 1 : (0.4 + Math.random() * 0.35).toFixed(2),
-      dur: (2.8 + Math.random() * 4.5).toFixed(1) + 's',
-      pathDur: (14 + Math.random() * 16).toFixed(1) + 's',
-      delay: (-Math.random() * 9).toFixed(1) + 's',
-    };
-  });
-
-  footRef = React.createRef();
-
-  readTheme() {
-    try { return localStorage.getItem('wayfarer-theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; }
+  constructor(props) {
+    super(props);
+    this.state = { f: 'case' };
+    this.onScroll = this.onScroll.bind(this);
+    this.CASES = ["iuGO", "VetIT", "Gamuda Land", "MediaMICE"];
+    this.BH = [["Orbitree", "mobile"], ["Jatropha", "web"], ["Personal Portfolio", "web"], ["Sengkuyung", "product"], ["Connect.", "mobile"], ["REBIVILLION", "mobile"], ["AVAULT", "product"], ["BOOKMADE", "mobile"], ["EUNOIA", "mobile"], ["Design Studio", "web"], ["Fitness", "web"], ["DotA 2", "web"], ["ORION", "web"], ["Big Wind", "web"], ["Job Finder", "mobile"], ["Quest", "mobile"], ["Cuci.in", "mobile"]];
   }
-
-  applyTheme(t, animate) {
-    const el = document.documentElement;
-    if (animate) {
-      el.classList.add('theme-anim');
-      clearTimeout(this.themeT);
-      this.themeT = setTimeout(() => el.classList.remove('theme-anim'), 600);
-    }
-    if (t === 'light') el.setAttribute('data-theme', 'light'); else el.removeAttribute('data-theme');
-    try { localStorage.setItem('wayfarer-theme', t); } catch (e) {}
-    if (this.state.theme !== t) this.setState({ theme: t });
-  }
-
-  componentDidMount() {
-    this.applyTheme(this.readTheme(), false);
-    const footEl = this.footRef.current;
-    if (footEl && typeof IntersectionObserver !== 'undefined') {
-      this.footIO = new IntersectionObserver((es) => {
-        if (es.some((e) => e.isIntersecting)) { this.setState({ footIn: true }); this.footIO.disconnect(); }
-      }, { threshold: 0.2 });
-      this.footIO.observe(footEl);
-    } else this.setState({ footIn: true });
-    this.onMq = () => { const w = window.innerWidth, h = window.innerHeight; const phone = w < 760, tablet = !phone && w < 1200 && h >= w * 0.9, m = phone || tablet; if (m !== this.state.mobile || phone !== this.state.phone || tablet !== this.state.tablet) this.setState({ mobile: m, phone, tablet }); };
-    window.addEventListener('resize', this.onMq);
-    this.onMq();
-    this.reveals = Array.from(document.querySelectorAll('[data-reveal]'));
-    const vh = window.innerHeight || 800;
-    this.reveals.forEach((el) => {
-      if (el.getBoundingClientRect().top > vh * 0.9) {
-        el.dataset.hidden = '1';
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-      }
-      el.style.transition = 'opacity 700ms cubic-bezier(.16,1,.3,1), transform 700ms cubic-bezier(.16,1,.3,1)';
-    });
-    const show = (el) => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; };
-    this.io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.intersectionRatio > 0.06) { show(e.target); this.io.unobserve(e.target); }
-      });
-    }, { threshold: [0, 0.06, 0.2] });
-    this.reveals.forEach((el) => this.io.observe(el));
-    this.revealFallback = setInterval(() => {
-      const h = window.innerHeight || 800;
-      this.reveals.forEach((el) => {
-        if (el.dataset.hidden && el.getBoundingClientRect().top < h * 0.92) { delete el.dataset.hidden; show(el); }
-      });
-    }, 400);
-
-    this.onScroll = () => {
-      const scrolled = (window.scrollY || 0) > 60;
-      if (scrolled !== this.state.scrolled) this.setState({ scrolled });
-    };
-    window.addEventListener('scroll', this.onScroll, { passive: true });
-    this.onScroll();
-  }
-
-  componentWillUnmount() {
-    if (this.footIO) this.footIO.disconnect();
-    window.removeEventListener('resize', this.onMq);
-    window.removeEventListener('scroll', this.onScroll);
-    if (this.io) this.io.disconnect();
-    clearInterval(this.revealFallback);
-  }
-
+  componentDidMount() { try { if (/behance/i.test(window.location.hash || '')) this.setState({ f: 'bh' }); } catch (e) {} try { document.addEventListener('click', this.mnClose = function (e) { var t = document.getElementById('mn-t'); if (t && t.checked && e.target.closest && e.target.closest('.mn-p a')) t.checked = false; }); } catch (e) {} try { window.addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll(); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('scroll', this.onScroll); document.removeEventListener('click', this.mnClose); } catch (e) {} }
+  onScroll() { var sd = window.scrollY > 10; if (sd !== !!this.state.solid) this.setState({ solid: sd }); }
   renderVals() {
-    const { scrolled } = this.state;
+    var self = this, S = this.state, f = S.f, v = {};
+    v.showCases = f === 'case';
+    v.showMore = f === 'bh';
+    this.CASES.forEach(function (c, i) { v['c' + i] = ''; });
+    this.BH.forEach(function (b, i) { v['b' + i] = ''; });
+    var cnt = function (k) { return self.BH.filter(function (b) { return b[1] === k; }).length; };
+    var F = [['case', 'Case studies', this.CASES.length], ['bh', 'Behance', this.BH.length]];
     return {
-      wordmark: this.props.wordmark ?? 'LOGO',
-      rowCols: this.state.mobile ? 'minmax(0, 1fr)' : 'minmax(0, 0.82fr) minmax(0, 1.18fr)',
-      rowGap: this.state.tablet ? '26px' : this.state.mobile ? '22px' : '28px 44px',
-      rowPad: this.state.tablet ? '52px 0' : this.state.mobile ? '34px 0' : '44px min(3vw, 34px)',
-      mob: !!this.state.mobile,
-      toggleMenu: () => this.setState({ menu: !this.state.menu }),
-      closeMenu: () => { if (this.state.menu) this.setState({ menu: false }); },
-      burgerDisplay: this.state.phone ? 'flex' : 'none',
-      burgerTop: this.state.phone ? (this.state.menu ? 'translateY(7px) rotate(45deg)' : 'none') : 'none',
-      burgerBot: this.state.phone ? (this.state.menu ? 'translateY(-7px) rotate(-45deg)' : 'none') : 'none',
-      burgerMidOp: this.state.phone ? (this.state.menu ? 0 : 1) : 1,
-      navLinksDisplay: this.state.phone ? (this.state.menu ? 'flex' : 'none') : 'flex',
-      navDir: this.state.phone ? 'column' : 'row',
-      navAlign: this.state.phone ? 'flex-start' : 'center',
-      navGap: this.state.phone ? '2px' : 'min(36px, 5.6vw)',
-      navItemW: this.state.phone ? '100%' : 'auto',
-      navItemMinH: this.state.phone ? '44px' : 'auto',
-      navItemAlign: this.state.phone ? 'stretch' : 'center',
-      goHome: () => { window.location.href = 'index.html'; },
-      goProjects: () => { window.location.href = 'projects.html'; },
-      goAbout: () => { window.location.href = 'about.html'; },
-      navMenuPos: this.state.phone ? 'absolute' : 'static',
-      navMenuTop: this.state.phone ? '100%' : 'auto',
-      navMenuSide: this.state.phone ? '0' : 'auto',
-      navMenuPad: this.state.phone ? '22px min(6vw, 92px) 26px' : '0',
-      toggleTheme: () => this.applyTheme(this.state.theme === 'light' ? 'dark' : 'light', true),
-      themeLabel: this.state.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme',
-      themeText: this.state.theme === 'light' ? 'Dark mode' : 'Light mode',
-      themeTextDisp: this.state.phone ? 'inline' : 'none',
-      themeBtnPad: this.state.phone ? '14px 16px' : '10px',
-      sunDisp: this.state.theme === 'light' ? 'none' : 'block',
-      moonDisp: this.state.theme === 'light' ? 'block' : 'none',
-      contactCols: this.state.mobile ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) auto',
-      contactLinksJustify: this.state.mobile ? 'start' : 'end',
-      footLetters: 'WAYFARER'.split('').map((ch, i) => ({ ch, y: this.state.footIn ? '0%' : '105%', delay: (i * 70) + 'ms' })),
-      footRef: this.footRef,
-      navMenuBg: this.state.phone ? 'var(--ink)' : 'transparent',
-      navMenuLine: this.state.phone ? '1px solid var(--line)' : 'none',
-      navMenuBlur: 'none',
-      navBlur: this.state.phone ? 'none' : 'blur(10px)',
-      footCols: this.state.mobile ? 'minmax(0, 1fr)' : '1fr auto 1fr',
-      footJustify: this.state.mobile ? 'center' : 'stretch',
-      footAlign: this.state.mobile ? 'center' : 'left',
-      footEnd: this.state.mobile ? 'center' : 'flex-end',
-      footStart: this.state.mobile ? 'center' : 'flex-start',
-      footGap: this.state.mobile ? '12px' : '14px 40px',
-      footWrap: this.state.mobile ? 'normal' : 'nowrap',
-      trueVal: true,
-      fireflies: this.fireflies,
-      navVeil: this.state.mobile ? '.9' : (scrolled ? '.86' : '0'),
-      navLine: this.state.mobile ? '.16' : (scrolled ? '.16' : '0'),
-      projects: [
-        {
-          num: 'I', kind: 'Product', medium: 'Web & Mobile', year: '2026',
-          name: 'RSG', tagline: 'Simplifying the Insurance Journey',
-          body: 'Transforming a complex insurance journey into a clearer, more intuitive experience, from choosing a plan to managing protection.',
-          href: 'rsg.html', cta: 'Read the case', ctaColor: 'var(--gold)',
-          cover: 'assets/rsg/cover.png', rule: '1px solid var(--line)', hasCover: true, imgDisplay: 'block', placeholderDisplay: 'none',
-        },
-        {
-          num: 'II', kind: 'UX Audit', medium: 'SaaS Platform', year: '2026',
-          name: 'VetIT', tagline: 'Uncovering a Better Experience',
-          body: 'A focused UX audit uncovering usability and accessibility issues across the VetIT experience, with practical recommendations for a clearer, more efficient system.',
-          href: 'vetit.html', cta: 'Read the case', ctaColor: 'var(--gold)',
-          cover: 'assets/vetit/cover.png', rule: '1px solid var(--line)', hasCover: true, imgDisplay: 'block', placeholderDisplay: 'none',
-        },
-        {
-          num: 'III', kind: 'Product', medium: 'App & Admin', year: '2025',
-          name: 'Gamuda Land', tagline: 'Designing a Connected Resident Experience',
-          body: 'A resident app and management console designed to keep a township, its services, and the people who run it in one connected experience.',
-          href: 'gamuda.html', cta: 'Read the case', ctaColor: 'var(--gold)', ctaDisabled: false,
-          cover: 'assets/gamuda/thumb.jpg', rule: '1px solid var(--line)', hasCover: true, imgDisplay: 'block', placeholderDisplay: 'none',
-        },
-        {
-          num: 'IV', kind: 'Product', medium: 'Website', year: '2025',
-          name: 'MediaMICE', tagline: 'Website Redesign',
-          body: 'Transforming MediaMICE into a cohesive digital magazine experience through thoughtful content structure, navigation, and visual storytelling.',
-          href: 'mediamice.html', cta: 'Read the case', ctaColor: 'var(--gold)',
-          cover: 'assets/mm/cover.png', rule: 'none', hasCover: true, imgDisplay: 'block', placeholderDisplay: 'none',
-        },
-      ],
+      hdCls: S.solid ? 'hd s' : 'hd',
+      setProg: function (el) { self.prog = el; },
+      v: v,
+      fl: F.map(function (x) { var on = f === x[0]; return { label: x[1], n: x[2], cls: on ? 'on' : '', pr: on ? 'true' : 'false', go: function () { self.setState({ f: x[0] }); } }; })
     };
   }
 }
-
 </script>
 </body>
 </html>

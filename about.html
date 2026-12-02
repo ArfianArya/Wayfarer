@@ -1,617 +1,661 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>Profile — Arfian Arya</title>
+<meta name="description" content="Arfian Arya is a UI/UX and product designer: background, experience, process and toolkit.">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="alternate icon" href="favicon.ico" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0A0A0A" />
+<style>x-dc{display:contents}x-dc:not(.ready){visibility:hidden}</style>
+<script src="wf-runtime.js" defer></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/fonts.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/colors.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/typography.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/spacing.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/motion.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/effects.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/base.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/styles.css">
-<link rel="stylesheet" href="theme.css">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script src="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/_ds_bundle.js"></script>
-<script src="night.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Gochi+Hand&amp;display=swap" />
 <style>
-  @keyframes night-fog { 0% { transform: translate3d(-5%,0,0) } 100% { transform: translate3d(5%,0,0) } }
-  :root { --ash: #D8D0C0; --ash-dim: #A39B8B; }
-  html, body { margin: 0; padding: 0; background: var(--ink); }
-  html { scroll-behavior: smooth; }
-  a { color: var(--ash); text-decoration: none; }
-  a:hover { color: var(--gold-bright); }
-  @keyframes twinkle { 0%, 100% { opacity: .28 } 50% { opacity: .62 } }
-  @keyframes firefly-glow { 0%, 100% { opacity: .06; transform: scale(.75) } 38% { opacity: 1; transform: scale(1.18) } 64% { opacity: .3; transform: scale(.92) } }
-  @keyframes firefly-path { 0% { transform: translate3d(0,0,0) } 30% { transform: translate3d(22px,-16px,0) } 60% { transform: translate3d(-14px,-30px,0) } 100% { transform: translate3d(9px,-46px,0) } }
-  @keyframes forest-breathe { 0%, 100% { transform: scale(1.02) translate3d(0,0,0) } 50% { transform: scale(1.06) translate3d(-14px,8px,0) } }
-  @keyframes card-float { 0%, 100% { transform: translate3d(0,0,0) rotate(0deg) } 50% { transform: translate3d(0,-13px,0) rotate(.35deg) } }
-  @keyframes sheen-sweep { 0% { transform: translateX(-160%) rotate(8deg) } 55%, 100% { transform: translateX(190%) rotate(8deg) } }
-  @keyframes mote-orbit { 0%, 100% { transform: translate3d(0,0,0) scale(.9); opacity: .18 } 45% { transform: translate3d(14px,-22px,0) scale(1.1); opacity: .85 } 75% { transform: translate3d(-10px,-34px,0) scale(.95); opacity: .4 } }
-  @keyframes hint-drop { 0%, 100% { transform: translateY(0); opacity: .5 } 50% { transform: translateY(6px); opacity: 1 } }
-  @media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important } }
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFFFFF;color:#111111;-webkit-font-smoothing:antialiased;overflow-x:clip}
+*{box-sizing:border-box}
+a{color:#111111}a:hover{color:#5B3FD9}
+::selection{background:#D8CCFF;color:#111111}
+:focus-visible{outline:2px solid #5B3FD9;outline-offset:3px}
+.mc{--ink:#111111;--mut:#5E5E5E;--ln:rgba(17,17,17,.1);--warm:#F6F6F3;--cyan:#BDEBF7;--purp:#D8CCFF;--lime:#DDF58A;--violet:#5B3FD9;
+  --disp:'Inter Tight',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--hand:'Gochi Hand',cursive;--gut:clamp(18px,3.4vw,48px);
+  font-family:var(--body);color:var(--ink);background:#fff;overflow-x:clip}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--gut)}
+.lb{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6B6B6B}
+.lb::before{content:"";width:7px;height:7px;background:currentColor}
+.dk .lb{color:rgba(255,255,255,.68)}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;z-index:300}
+.skip:focus{left:16px}
+.h2{margin:14px 0 0;font-family:var(--disp);font-weight:640;font-size:clamp(34px,3.6vw,54px);line-height:1.02;letter-spacing:-.024em}
+.h2 .g{color:#8A8A8A}
+@supports (animation-timeline: view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+.hd{position:sticky;top:0;z-index:100;transition:background .35s,color .35s;color:#fff;background:#0A0A0A}
+.hd.s{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--ln)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:62px}
+.lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:var(--disp);font-weight:600;font-size:19px;letter-spacing:-.02em}
+.lg:hover{color:inherit}
+.lg svg{width:22px;height:22px}
+.nv{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.nv a{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:999px;text-decoration:none;color:inherit;font-size:13px;font-weight:500;opacity:.86;transition:background .25s,opacity .25s}
+.nv a:hover{opacity:1;background:rgba(127,127,127,.16);color:inherit}
+.nv a.cur{opacity:1;background:rgba(127,127,127,.2)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;background:#fff;color:var(--ink);transition:transform .3s}
+.hd.s .cta{background:var(--ink);color:#fff}
+.cta:hover{transform:translateY(-2px);color:var(--ink)}
+.hd.s .cta:hover{color:#fff}
+.seg{display:flex;height:4px}
+.seg i{display:block;height:100%;animation:breathe 7s ease-in-out infinite}
+.seg i:nth-child(1){flex:1.2;background:var(--cyan)}.seg i:nth-child(2){flex:.8;background:#fff}.seg i:nth-child(3){flex:1;background:var(--cyan);animation-delay:-2s}.seg i:nth-child(4){flex:.9;background:var(--violet);animation-delay:-4s}.seg i:nth-child(5){flex:1.6;background:transparent}.seg i:nth-child(6){flex:.9;background:var(--cyan);animation-delay:-1s}.seg i:nth-child(7){flex:.6;background:var(--purp);animation-delay:-3s}
+.hd.s .seg i:nth-child(2){background:#111}
+@keyframes breathe{50%{flex-grow:1.6}}
+
+/* hero */
+.ph{background:#0A0A0A;color:#fff;padding-block:clamp(60px,7vw,110px) clamp(56px,6vw,90px);position:relative;overflow:hidden}
+.ph::after{content:"";position:absolute;right:-10%;top:-30%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(91,63,217,.35),rgba(91,63,217,0) 65%);pointer-events:none}
+.ph-g{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,80px);align-items:end}
+.ph h1{margin:18px 0 0;font-family:var(--disp);font-weight:400;font-size:clamp(52px,7vw,104px);line-height:.95;letter-spacing:-.03em}
+.ph .full{display:block;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.6)}
+.ph p.i{margin:28px 0 0;max-width:620px;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:rgba(255,255,255,.82)}
+.note{display:inline-block;margin-top:18px;font-family:var(--hand);font-size:22px;color:var(--cyan);transform:rotate(-3deg)}
+.ph-g{align-items:center}
+.pf{position:relative;margin:0;justify-self:center;width:min(100%,280px);perspective:1000px}
+.pf-in{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#1A1210;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pf-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(1.05) contrast(1.04);animation:pfin 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pfin{from{clip-path:inset(100% 0 0 0);transform:scale(1.08)}to{clip-path:inset(0);transform:none}}
+.pf-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px;mix-blend-mode:overlay;pointer-events:none}
+.pf-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:40px 18px 16px;background:linear-gradient(180deg,rgba(10,10,10,0),rgba(10,10,10,.8));font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.85)}
+.chip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:10px;background:#fff;color:#111;font-family:var(--disp);font-weight:600;font-size:13px;white-space:nowrap;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);animation:fl2 5s ease-in-out infinite}
+.chip i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px}
+.chip.c1{left:-40px;top:12%}
+.chip.c2{right:-36px;top:62%;animation-delay:-2.5s}
+@keyframes fl2{50%{transform:translateY(-8px)}}
+.pf-note{position:absolute;z-index:8;pointer-events:none;left:-78px;bottom:6%;font-family:var(--hand);font-size:22px;color:var(--cyan);transform:rotate(-6deg)}
+.facts{margin-top:34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden}
+.facts div{padding:20px;border-right:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:8px}
+.facts div:nth-child(2n){border-right:0}
+.facts div:nth-last-child(-n+2){border-bottom:0}
+.facts small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.facts b{font-family:var(--disp);font-weight:600;font-size:18px;line-height:1.25}
+.facts .on{display:inline-flex;align-items:center;gap:8px}
+.facts .on i{width:8px;height:8px;border-radius:50%;background:#7CE38B;box-shadow:0 0 0 0 rgba(124,227,139,.6);animation:ping 1.8s infinite}
+@keyframes ping{to{box-shadow:0 0 0 10px rgba(124,227,139,0)}}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.obtn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 18px;border:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:background .3s,color .3s}
+.obtn:hover{background:#fff;color:#0A0A0A}
+.obtn2{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 18px;color:rgba(255,255,255,.82);text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid transparent;transition:color .3s,border-color .3s}
+.obtn2:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+
+/* journey */
+.sec{padding-block:clamp(80px,9vw,130px)}
+.top2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:end}
+.top2 p{margin:0;font-size:16px;line-height:1.65;color:var(--mut)}
+.tl{list-style:none;margin:clamp(40px,4.5vw,60px) 0 0;padding:0;border-top:0}
+.tl li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr) minmax(0,5fr);gap:24px;padding:26px 14px;border-bottom:1px solid var(--ln);border-radius:10px;transition:background .3s,padding .4s cubic-bezier(.2,.8,.2,1)}
+.tl li:last-child{border-bottom:0}
+.tl li:hover{background:#F4F2FB;padding-left:22px}
+.tl .y{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:#6B6B6B;padding-top:6px}
+.tl b{display:block;font-family:var(--disp);font-weight:640;font-size:22px;letter-spacing:-.01em}
+.tl .r{display:block;margin-top:4px;font-size:14px;color:var(--mut)}
+.tl p{margin:0;font-size:15px;line-height:1.6;color:#333}
+.tl .tag{display:inline-block;margin:10px 6px 0 0;padding:4px 9px;border-radius:999px;background:#F1F0EC;font-size:12px}
+
+/* background tabs */
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-top:36px;border-radius:999px;background:#F1F0EC}
+.tabs button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;color:#5E5E5E;transition:background .3s,color .3s}
+.tabs button:hover{color:#111}
+.tabs button.on{background:#111;color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.tabs .ct{font-family:var(--mono);font-size:11px;font-weight:400;opacity:.7}
+.tl.tp{margin-top:28px}
+.tp{animation:tpin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes tpin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.ce{display:flex;flex-direction:column;gap:14px;padding:22px;border:1px solid var(--ln);border-radius:14px;background:#fff;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.ce:hover{transform:translateY(-4px);border-color:rgba(17,17,17,.25)}
+.ce .is{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B6B6B}
+.ce .is i{width:8px;height:8px;border-radius:50%}
+.ce b{font-family:var(--disp);font-weight:640;font-size:19px;line-height:1.25;letter-spacing:-.01em}
+@media (max-width:900px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.certs{grid-template-columns:minmax(0,1fr)}}
+
+/* quest map */
+.q-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.q-ctl{display:flex;gap:8px}
+.qb{all:unset;cursor:pointer;min-width:48px;height:48px;padding:0 4px;box-sizing:border-box;display:grid;place-items:center;border-radius:14px;border:1.5px solid rgba(255,255,255,.25);color:#fff;font-size:17px;transition:background .25s,color .25s,transform .25s}
+.qb.wide{padding:0 18px;font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+.qb:hover{background:#fff;color:#111;transform:translateY(-2px)}
+.qb:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.map{position:relative;height:240px;margin-top:clamp(40px,5vw,70px)}
+.map > svg{position:absolute;left:0;top:0;width:100%;height:220px;overflow:visible}
+.mp-b{fill:none;stroke:rgba(255,255,255,.18);stroke-width:3;stroke-dasharray:1.2 1.4;vector-effect:non-scaling-stroke}
+.mp-l{fill:none;stroke:var(--cyan);stroke-width:4;stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1);vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px rgba(189,235,247,.7))}
+.nd{all:unset;cursor:pointer;position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2}
+.nd-c{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-family:var(--mono);font-size:14px;font-weight:500;color:#111;background:#2A2A2E;color:rgba(255,255,255,.7);border:2px solid rgba(255,255,255,.18);transform:rotate(-6deg);transition:background .4s,color .4s,transform .5s cubic-bezier(.3,1.5,.5,1),box-shadow .4s}
+.nd-c{line-height:1}
+.nd-l{position:absolute;top:66px;white-space:nowrap;font-family:var(--disp);font-weight:600;font-size:16px;color:rgba(255,255,255,.6);transition:color .3s}
+.nd:hover .nd-c{transform:rotate(0deg) scale(1.12)}
+.nd.done .nd-c{color:#111;border-color:transparent}
+.nd.c0.done .nd-c,.nd.c0.on .nd-c{background:#BDEBF7}.nd.c1.done .nd-c,.nd.c1.on .nd-c{background:#D8CCFF}.nd.c2.done .nd-c,.nd.c2.on .nd-c{background:#DDF58A}.nd.c3.done .nd-c,.nd.c3.on .nd-c{background:#FFC7A3}.nd.c4.done .nd-c,.nd.c4.on .nd-c{background:#F7B6CF}
+.nd.on .nd-c{color:#111;border-color:#fff;transform:rotate(6deg) scale(1.18);box-shadow:0 0 0 6px rgba(255,255,255,.08),0 0 30px rgba(189,235,247,.35)}
+.nd.on .nd-l{color:#fff}
+.nd:focus-visible .nd-c{outline:2px solid #fff;outline-offset:4px}
+.bot{position:absolute;z-index:3;width:54px;height:60px;transform:translate(-50%,calc(-100% - 34px));transition:left .9s cubic-bezier(.45,-0.35,.3,1.35),top .9s cubic-bezier(.45,-0.35,.3,1.35);pointer-events:none}
+.bot svg{width:100%;height:100%;display:block;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.bot .eyes{transform-origin:30px 28px;animation:blink 4s infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.qcard{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,60px);align-items:center;margin-top:30px;padding:clamp(22px,3vw,36px);border-radius:22px;background:#1B1B1E;border:1px solid rgba(255,255,255,.1)}
+.lvl{display:inline-block;padding:6px 10px;border-radius:8px;background:var(--lime);color:#111;font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+.qn{display:block;margin-top:14px;font-family:var(--disp);font-weight:700;font-size:clamp(40px,4.6vw,68px);line-height:.95;letter-spacing:-.03em;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.85) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+.qc-r p{margin:0 0 18px;font-size:18px;line-height:1.6;color:rgba(255,255,255,.85)}
+.xp{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:rgba(255,255,255,.7)}
+.xp i{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.xp i b{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#BDEBF7,#D8CCFF,#DDF58A);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.loot{display:inline-block;margin-top:16px;padding:8px 12px;border-radius:10px;border:1.5px dashed rgba(255,255,255,.3);font-size:13px;color:#fff}
+.qnote{margin:22px 0 0;font-size:14px;color:rgba(255,255,255,.6)}
+@media (max-width:760px){.map{height:auto;display:flex;justify-content:space-between;gap:6px}.map > svg,.bot{display:none}.nd{position:static;transform:none}.nd-l{position:static;font-size:12px}.nd-c{width:44px;height:44px}.qcard{grid-template-columns:1fr}.bx.k0,.bx.k1,.bx.k2,.bx.k3{grid-column:span 12}.bx{min-height:0}}
+
+/* backpack */
+.shuf{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:#111;color:#fff;font-size:14px;font-weight:600;box-shadow:4px 4px 0 var(--violet);transition:transform .25s,box-shadow .25s}
+.shuf:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--violet)}
+.shuf:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--violet)}
+.shuf:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4vw,56px)}
+.bx{position:relative;overflow:hidden;border-radius:24px;padding:clamp(22px,2.4vw,32px);min-height:300px;border:2px solid #111;display:flex;flex-direction:column;gap:10px}
+.bx.k0{grid-column:span 5;background:#BDEBF7}.bx.k1{grid-column:span 7;background:#D8CCFF}.bx.k2{grid-column:span 7;background:#DDF58A}.bx.k3{grid-column:span 5;background:#FFC7A3}
+.bx-n{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#111}
+.bx-t{font-family:var(--disp);font-weight:700;font-size:clamp(30px,3vw,44px);line-height:1;letter-spacing:-.03em;position:relative;z-index:2}
+.bx-sh{position:absolute;right:-30px;top:-30px;width:170px;height:170px;opacity:.9;animation:spin 24s linear infinite;pointer-events:none}
+.bx-sh svg{width:100%;height:100%;fill:none;stroke:#111;stroke-width:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sks{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px 10px;margin-top:auto;padding-top:26px}
+.sk{display:inline-block;padding:10px 16px;border-radius:999px;background:#fff;color:#111;border:2px solid #111;font-size:15px;font-weight:600;box-shadow:3px 3px 0 #111;cursor:default;transition:rotate .5s cubic-bezier(.3,1.6,.5,1),transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.sk.dk2{background:#111;color:#fff;box-shadow:3px 3px 0 rgba(17,17,17,.35)}
+.sk.sq{border-radius:10px}
+.sk:hover{rotate:0deg !important;transform:translateY(-4px) scale(1.08);box-shadow:5px 7px 0 #111}
+
+/* process dark */
+.dk{background:#111111;color:#fff}
+.pbox{margin-top:clamp(36px,4vw,56px);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:clamp(20px,2.6vw,34px)}
+.ptrack{position:relative;height:1px;background:rgba(255,255,255,.2);margin:14px 6px 0}
+.ptrack i{position:absolute;left:0;top:0;height:1px;background:var(--cyan);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:-8px}
+.pb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;padding:0 6px 6px}
+.pb .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:#111;transition:background .3s,border-color .3s,transform .3s}
+.pb.done .dot{background:rgba(189,235,247,.5);border-color:var(--cyan)}
+.pb.on .dot{background:var(--cyan);border-color:var(--cyan);transform:scale(1.25)}
+.pb .m{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,.6);margin-top:12px}
+.pb b{font-family:var(--disp);font-weight:600;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em}
+.pb:not(.on) b{color:rgba(255,255,255,.75)}
+.pb .d{font-size:14px;line-height:1.55;color:rgba(255,255,255,.72)}
+.pb:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:8px}
+.pnote{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.7)}
+.pnote button{all:unset;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#fff;min-height:32px}
+.pnote button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* toolkit */
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4vw,56px)}
+.kit > div{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.kit > div:hover{transform:translateY(-5px)}
+.kit .ic{width:40px;height:40px;border-radius:8px}
+.kit b{font-family:var(--disp);font-weight:640;font-size:19px}
+.kit ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.kit li{padding:5px 10px;border-radius:999px;background:#F1F0EC;font-size:13px}
+.warm{background:var(--warm)}
+
+/* cta */
+.end{text-align:center}
+.end p{margin:16px auto 26px;max-width:540px;font-size:16px;line-height:1.6;color:var(--mut)}
+.cb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dbtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:8px;background:#111;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:background .3s,transform .3s}
+.dbtn:hover{color:#fff;background:#333;transform:translateY(-2px)}
+.lbtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:8px;background:#fff;color:#111;border:1px solid var(--ln);text-decoration:none;font-size:14px;font-weight:600}
+.ft{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:28px;border-top:1px solid var(--ln);font-size:13px;color:var(--mut)}
+.ft a{color:inherit}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.seg i,.facts .on i,.chip,.pf-in img{animation:none !important}}
+@media (max-width:1100px){.nv{display:none}.ph-g,.top2{grid-template-columns:minmax(0,1fr)}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.pf{justify-self:start;order:-1;width:min(60%,220px)}.pf-note{display:none}.chip.c1{left:-10px}.chip.c2{right:-10px}}
+@media (max-width:760px){
+  .tl li{grid-template-columns:minmax(0,1fr);gap:8px}
+  .pg{grid-template-columns:minmax(0,1fr);gap:22px}
+  .ptrack{display:none}
+  .pb{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 12px}
+  .pb .m,.pb b,.pb .d{grid-column:2}
+  .pb .m{margin-top:0}
+  .kit{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts div{border-right:0 !important;border-bottom:1px solid rgba(255,255,255,.14) !important}
+  .facts div:last-child{border-bottom:0 !important}
+}
+/* wayfarer footer (shared) */
+.wf{color:#fff;padding-block:clamp(56px,7vw,96px) 0;overflow:hidden;background:#0D0C0A}
+.wf-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr);gap:32px;align-items:end}
+.wf-ch{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#DDF58A}
+.wf-say{margin:14px 0 0;font-family:var(--disp);font-weight:640;font-size:clamp(30px,3.2vw,46px);line-height:1.04;letter-spacing:-.025em}
+.wf-say span{color:#8A8A8A}
+.wf-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.wf-b1,.wf-b2{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;transition:transform .25s,background .25s,color .25s}
+.wf-b1{background:#DDF58A;color:#111}.wf-b2{border:1.5px solid rgba(255,255,255,.3);color:#fff}
+.wf-b1:hover,.wf-b2:hover{transform:translateY(-2px)}.wf-b2:hover{background:#fff;color:#111}
+.wf-col h4{margin:6px 0 16px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.wf-top > .wf-col{justify-self:end;text-align:right}
+.wf-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.wf-col a{color:#fff;text-decoration:none;font-size:15px;background:linear-gradient(#DDF58A,#DDF58A) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.wf-col a:hover{background-size:100% 2px}
+.wf a:focus-visible{outline:2px solid #BDEBF7;outline-offset:3px;border-radius:4px}
+.wf-walker{position:absolute;z-index:3;bottom:9%;left:0;width:clamp(56px,6vw,90px);aspect-ratio:60/66;animation:wfwalk 16s linear infinite}
+.wf-walker svg{width:100%;height:100%;display:block;animation:wfstep .5s ease-in-out infinite}
+.wf-walker .f1{animation:wffoot .5s ease-in-out infinite}.wf-walker .f2{animation:wffoot .5s ease-in-out infinite reverse}
+.wf-walker .wf-eyes{transform-origin:30px 28px;animation:blink 4s infinite}
+@keyframes wfwalk{0%{left:0;transform:scaleX(1)}46%{left:calc(100% - clamp(56px,6vw,90px));transform:scaleX(1)}50%{left:calc(100% - clamp(56px,6vw,90px));transform:scaleX(-1)}96%{left:0;transform:scaleX(-1)}100%{left:0;transform:scaleX(1)}}
+@keyframes wffill{0%{clip-path:inset(0 100% 0 0)}46%,50%{clip-path:inset(0 0 0 0)}96%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes wfstep{50%{transform:translateY(-4px) rotate(-2deg)}}
+@keyframes wffoot{50%{transform:translateY(-2px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.wf-stage{position:relative;margin-top:clamp(70px,9vw,130px)}
+.wf-word{position:relative;margin:0;padding-inline:1vw;font-family:var(--disp);font-weight:800;font-size:18.6vw;line-height:.8;letter-spacing:-.045em;text-transform:uppercase;text-align:center;white-space:nowrap;color:transparent;background:linear-gradient(90deg,#BDEBF7,#D8CCFF 35%,#DDF58A 68%,#FFC7A3);-webkit-background-clip:text;background-clip:text;transform:scaleY(1.3);transform-origin:50% 100%;opacity:.9;-webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.15));mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.15));user-select:none}
+.wf-base{opacity:.12;filter:grayscale(1)}
+.wf-fill{position:absolute;left:0;right:0;bottom:0;animation:wffill 16s linear infinite}
+.wf-bar{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:20px;border-top:1px solid rgba(255,255,255,.1);font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.wf-bar a{color:inherit;text-decoration:none}.wf-bar a:hover{color:#fff}
+.wf-tag{color:rgba(255,255,255,.7)}
+@media (max-width:560px){.wf-top{grid-template-columns:minmax(0,1fr)}.wf-top > .wf-col{justify-self:start;text-align:left}.wf-col ul{align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.wf-walker,.wf-walker svg,.wf-walker .f1,.wf-walker .f2{animation:none}.wf-walker{left:45%}.wf-fill{animation:none}}
+.lg .wf-mk{width:28px !important;height:28px !important;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.lg .wf-mk-eyes{transform-origin:15px 16.6px;animation:lgblink 4.2s infinite}
+@keyframes lgblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}
+.lg:hover .wf-mk{transform:rotate(-10deg) translateY(-1px)}
+.lg .wf-wm{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.035em}
+.lg .wf-wm i{font-style:normal;color:#DDF58A}
+.hd.s .lg .wf-wm i,.pg .hd .lg .wf-wm i{color:#5B3FD9}
+
+
+/* header buttons — match case pages */
+.hd-b{display:flex;gap:10px}
+.hd-b .cta{border:1px solid transparent;transition:transform .3s,background .25s,color .25s,border-color .25s}
+.hd .hd-b .cta.lt{background:#fff;color:#111;border-color:#fff}
+.hd .hd-b .cta:not(.lt){background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.hd .hd-b .cta:not(.lt):hover{border-color:#fff;color:#fff}
+.hd.s .hd-b .cta.lt{background:#111;color:#fff;border-color:#111}
+.hd.s .hd-b .cta.lt:hover{background:#333;color:#fff}
+.hd.s .hd-b .cta:not(.lt){background:#fff;color:#111;border-color:rgba(17,17,17,.18)}
+.hd.s .hd-b .cta:not(.lt):hover{color:#111;border-color:#111}
+
+/* header stripe — Wayfarer palette */
+.hd .seg i:nth-child(1),.hd.s .seg i:nth-child(1){background:#BDEBF7}
+.hd .seg i:nth-child(2),.hd.s .seg i:nth-child(2){background:#D8CCFF}
+.hd .seg i:nth-child(3),.hd.s .seg i:nth-child(3){background:#DDF58A}
+.hd .seg i:nth-child(4),.hd.s .seg i:nth-child(4){background:#FFC7A3}
+.hd .seg i:nth-child(5),.hd.s .seg i:nth-child(5){background:#BDEBF7}
+.hd .seg i:nth-child(6),.hd.s .seg i:nth-child(6){background:#D8CCFF}
+.hd .seg i:nth-child(7),.hd.s .seg i:nth-child(7){background:#DDF58A}
+
+/* profile photo — centred & larger on smaller screens */
+@media (max-width:1100px){.pf{justify-self:center !important;width:min(82%,320px) !important;margin-inline:auto}}
+
+/* photo card — Wayfarer cover, click to reveal */
+.pc{all:unset;box-sizing:border-box;position:absolute;inset:0;z-index:3;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:inherit;overflow:hidden;clip-path:circle(150% at 50% 44%);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.pc.gone{clip-path:circle(0% at 50% 44%);pointer-events:none}
+.pc-bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 30%,#2A2547 0%,#16141F 55%,#0E0D13 100%)}
+.pc-bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px}
+.pc-bg::after{content:"";position:absolute;left:50%;top:44%;width:70%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(from 0deg,#BDEBF7,#D8CCFF,#DDF58A,#FFC7A3,#BDEBF7);filter:blur(42px);opacity:.38;animation:pcspin 9s linear infinite}
+.pc-fig{position:relative;width:46%;aspect-ratio:60/66;animation:pcbob 2.4s ease-in-out infinite;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pc-fig svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.pc-eyes{transform-origin:30px 28px;animation:blink 4s infinite}
+.pc:hover .pc-fig{transform:scale(1.06) rotate(-3deg)}
+.pc-say{position:relative;font-family:var(--hand);font-size:20px;line-height:1.15;color:#BDEBF7;text-align:center;transform:rotate(-3deg)}
+.pc-tap{position:relative;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;color:#111;font-size:12.5px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .3s}
+.pc:hover .pc-tap{transform:translateY(-2px)}
+.pc:focus-visible{outline:2px solid #BDEBF7;outline-offset:-4px}
+.pf-back{all:unset;box-sizing:border-box;position:absolute;right:12px;top:12px;z-index:4;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#111;font-size:16px;cursor:pointer;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .3s .5s,transform .3s .5s}
+.pf-back.on{opacity:1;transform:none;pointer-events:auto}
+.pf-back:focus-visible{outline:2px solid #BDEBF7;outline-offset:2px}
+@keyframes pcbob{50%{translate:0 -7px}}
+@keyframes pcspin{to{rotate:360deg}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.pc{transition:none}.pc-fig,.pc-bg::after,.pc-eyes{animation:none}}
+
+/* background tabs — single row on mobile */
+@media (max-width:700px){
+  .tabs{display:flex;flex-wrap:nowrap;width:100%;box-sizing:border-box}
+  .tabs button{flex:1 1 auto;min-width:0;justify-content:center;gap:4px;padding:0 8px;font-size:12.5px;min-height:40px;white-space:nowrap}
+  .tabs .ct{font-size:10px}
+}
+@media (max-width:370px){.tabs .ct{display:none}}
+
+/* toolkit bento — stack on mobile */
+@media (max-width:760px){
+  .bento{grid-template-columns:minmax(0,1fr);gap:14px}
+  .bento .bx.k0,.bento .bx.k1,.bento .bx.k2,.bento .bx.k3{grid-column:1 / -1;min-height:0}
+  .bx-t{font-size:32px}
+  .bx-sh{width:120px;height:120px;right:-24px;top:-24px}
+  .sk{font-size:14px;padding:9px 14px}
+}
+
+/* why work with me (moved from homepage) */
+.pc-top{display:grid;grid-template-columns:minmax(0,7fr) auto;gap:30px;align-items:end}
+.pcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4vw,56px)}
+.pcs > div{background:#fff;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--ln);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pcs > div:hover{transform:translateY(-5px)}
+.pcw .pcs > div{background:#F7F6F2;border-color:transparent}
+.pcs .ic{width:40px;height:40px;border-radius:8px;display:grid;place-items:center}
+.pcs .ic svg{width:20px;height:20px;stroke:#111;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pcs b{font-family:var(--disp);font-weight:640;font-size:18px;line-height:1.25}
+.pcs p{margin:0;font-size:14px;line-height:1.6;color:var(--mut)}
+@media (max-width:1100px){.pcs{grid-template-columns:repeat(2,minmax(0,1fr))}.pc-top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.pcs{grid-template-columns:minmax(0,1fr)}}
+
+/* profile intro */
+.ph-av{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.8)}
+.ph-av i{width:8px;height:8px;border-radius:50%;background:#7CE38B;box-shadow:0 0 0 0 rgba(124,227,139,.6);animation:ping 1.8s infinite}
+.ph-hi{display:block;margin-top:26px;font-family:var(--hand);font-size:26px;color:#DDF58A;transform:rotate(-3deg);transform-origin:0 50%}
+.ph h1{margin-top:22px !important}
+.ph-gr{background:linear-gradient(90deg,#BDEBF7,#D8CCFF,#DDF58A,#FFC7A3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% 100%;animation:phgr 6s ease-in-out infinite alternate}
+.ph-rot{margin:22px 0 0;font-family:var(--disp);font-weight:600;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em;color:#fff}
+.ph-w{display:inline-block;color:#DDF58A}
+.ph-w.w0{animation:phw0 .55s cubic-bezier(.2,.8,.2,1)}.ph-w.w1{animation:phw1 .55s cubic-bezier(.2,.8,.2,1);color:#BDEBF7}
+.ph-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:30px;max-width:620px;border-top:1px solid rgba(255,255,255,.14)}
+.ph-st div{padding:18px 16px 0 0}
+.ph-st b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(34px,3.4vw,48px);letter-spacing:-.04em;line-height:1}
+.ph-st div:first-child b{color:#DDF58A}
+.ph-st span{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);line-height:1.5}
+.ph .hbtns{margin-top:30px}
+@keyframes phgr{to{background-position:100% 0}}
+@keyframes phw0{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes phw1{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media (max-width:560px){.ph-st b{font-size:30px}.ph-st span{font-size:9.5px}}
+@media (prefers-reduced-motion:reduce){.ph-gr,.ph-w{animation:none}}
+
+/* about — how I got here */
+.ab-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,100px);align-items:start}
+.ab-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.ab-tags span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:#F4F3EF;font-size:13.5px;font-weight:600}
+.ab-tags i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px}
+.ab-tx p{margin:0 0 18px;font-size:17px;line-height:1.75;color:#3A3A3A}
+.ab-tx p.ab-end{margin:26px 0 0;padding-left:18px;border-left:3px solid #DDF58A;font-family:var(--disp);font-weight:600;font-size:clamp(20px,1.8vw,24px);line-height:1.35;letter-spacing:-.01em;color:#111}
+@media (max-width:900px){.ab-g{grid-template-columns:minmax(0,1fr)}.ab-tx p{font-size:16px}}
+/* mobile menu */
+.mn-t{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+.mn-b{display:none;position:relative;width:44px;height:44px;border-radius:999px;background:#111;color:#fff;cursor:pointer;align-items:center;justify-content:center;flex:none;transition:transform .3s,background .3s}
+.hd:not(.s) .mn-b.dk{background:#fff;color:#111}
+.mn-b i{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.mn-b i:nth-child(1){transform:translateY(-4px)}.mn-b i:nth-child(2){transform:translateY(4px);right:19px}
+.mn-t:checked ~ .hd-in .mn-b i:nth-child(1),.mn-t:checked ~ .mn-b i:nth-child(1){transform:rotate(45deg)}
+.mn-t:checked ~ .hd-in .mn-b i:nth-child(2),.mn-t:checked ~ .mn-b i:nth-child(2){transform:rotate(-45deg);right:14px}
+.mn-t:focus-visible ~ .hd-in .mn-b{outline:2px solid #5B3FD9;outline-offset:3px}
+.mn-p{position:absolute;left:12px;right:12px;top:calc(100% + 8px);z-index:101;background:#fff;color:#111;border-radius:24px;padding:10px 10px 12px;box-shadow:0 24px 60px rgba(17,17,17,.22),0 0 0 1px rgba(17,17,17,.06);opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);transform-origin:top right;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.mn-t:checked ~ .mn-p{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.mn-p ul{list-style:none;margin:0;padding:0}
+.mn-p li a{display:flex;align-items:center;gap:14px;padding:14px 14px;border-radius:16px;text-decoration:none;color:#111;font-size:22px;font-weight:700;letter-spacing:-.02em;transition:background .2s}
+.mn-p li a span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;font-weight:500;letter-spacing:.1em;color:#8A8A85;min-width:20px}
+.mn-p li a em{margin-left:auto;font-style:normal;font-size:16px;opacity:.35;transition:transform .25s,opacity .25s}
+.mn-p li a:hover{background:#F4F3EF}.mn-p li a:hover em{opacity:1;transform:translate(2px,-2px)}
+.mn-p li a.cur{background:#F4F3EF}.mn-p li a.cur span{color:#5B3FD9}.mn-p li a.cur em{opacity:1;color:#5B3FD9}
+.mn-f{display:flex;gap:8px;margin-top:8px;padding:12px 4px 0;border-top:1px solid rgba(17,17,17,.08)}
+.mn-f a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:999px;font-size:13.5px;font-weight:600;text-decoration:none;background:#111;color:#fff}
+.mn-f a.o{background:#fff;color:#111;box-shadow:inset 0 0 0 1px rgba(17,17,17,.16)}
+.mn-x{position:fixed;inset:0;top:62px;z-index:99;background:rgba(10,10,10,.35);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;cursor:default}
+.mn-t:checked ~ .mn-x{opacity:1;visibility:visible;transition:opacity .25s}
+@media (max-width:1100px){.mn-b{display:inline-flex}.hd .nv{display:none}}
+@media (max-width:1100px){.hd-in > .cta,.hd-b{display:none !important}}
+@media (min-width:1101px){.mn-p,.mn-x{display:none}}
 </style>
 </helmet>
 
-<div style="position: relative; width: 100%; background: var(--ink); font-family: Geist, system-ui, sans-serif; overflow-x: hidden">
-
-  <div style="position: fixed; inset: 0; z-index: 0; pointer-events: none">
-    <div style="position: absolute; inset: -8%; background-image: url(assets/forest.jpg); background-size: cover; background-position: 50% 42%; filter: brightness(.56) contrast(1.06); animation: forest-breathe 46s ease-in-out infinite"></div>
-    <div style="position: absolute; inset: 0; background: radial-gradient(68% 52% at 50% 38%, rgba(var(--ink-rgb),.46), rgba(var(--ink-rgb),.9) 78%), linear-gradient(180deg, rgba(var(--ink-rgb),.78), rgba(var(--ink-rgb),.5) 30%, rgba(var(--ink-rgb),.94))"></div>
-    <div data-night-depth="true" style="position: absolute; inset: 0; background: var(--ink); opacity: 0"></div>
-    <div data-night-fog="true" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0; will-change: opacity">
-      <div style="position: absolute; left: -30%; width: 160%; top: 52%; height: 42%; background: radial-gradient(30% 46% at 24% 50%, rgba(150,124,88,.06), rgba(150,124,88,0) 70%), radial-gradient(34% 40% at 66% 58%, rgba(150,124,88,.05), rgba(150,124,88,0) 70%), radial-gradient(24% 44% at 92% 46%, rgba(150,124,88,.055), rgba(150,124,88,0) 70%); animation: night-fog 80s ease-in-out infinite alternate"></div>
-      <div style="position: absolute; left: -30%; width: 160%; top: 8%; height: 36%; background: radial-gradient(28% 44% at 36% 50%, rgba(130,106,74,.045), rgba(130,106,74,0) 70%), radial-gradient(30% 40% at 78% 40%, rgba(130,106,74,.04), rgba(130,106,74,0) 70%); animation: night-fog 110s ease-in-out infinite alternate-reverse"></div>
-      <div style="position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, rgba(var(--ink-rgb),.35) 30%, rgba(var(--ink-rgb),.8) 100%)"></div>
-    </div>
-    <div style="position: absolute; inset: -14%; background: radial-gradient(42% 30% at 62% 24%, rgba(214,178,120,.10), rgba(214,178,120,0) 70%)"></div>
-    <sc-for list="{{ fireflies }}" as="f" hint-placeholder-count="12">
-      <div style="position: absolute; left: {{ f.left }}; top: {{ f.top }}; animation: firefly-path {{ f.pathDur }} ease-in-out infinite alternate; animation-delay: {{ f.delay }}">
-        <div style="width: {{ f.size }}; height: {{ f.size }}; border-radius: 50%; background: #F2DCAF; filter: blur({{ f.blur }}); box-shadow: 0 0 {{ f.halo }} rgba(227,192,138,.8), 0 0 {{ f.haloWide }} rgba(var(--gold-rgb),.4); opacity: {{ f.peak }}; animation: firefly-glow {{ f.dur }} ease-in-out infinite; animation-delay: {{ f.delay }}"></div>
-      </div>
-    </sc-for>
-    <div style="position: absolute; top: 14%; left: 12%; width: 1px; height: 1px; border-radius: 50%; background: #FFF6D6; opacity: .5; animation: twinkle 6s ease-in-out infinite; box-shadow: 0 0 0 .5px rgba(255,246,214,.6), 24vw 5vh 0 0 #FFF6D6, 44vw -2vh 0 0 rgba(255,246,214,.7), 61vw 9vh 0 0 #FFF6D6, 72vw 3vh 0 0 rgba(255,246,214,.55), 14vw 28vh 0 0 rgba(255,246,214,.7), 36vw 40vh 0 0 #FFF6D6, 50vw 22vh 0 0 rgba(255,246,214,.5), 66vw 46vh 0 0 rgba(255,246,214,.8), 79vw 32vh 0 0 #FFF6D6, 6vw 54vh 0 0 rgba(255,246,214,.6), 30vw 65vh 0 0 rgba(255,246,214,.75), 55vw 60vh 0 0 #FFF6D6, 74vw 70vh 0 0 rgba(255,246,214,.5), 20vw 76vh 0 0 rgba(255,246,214,.65), 46vw 82vh 0 0 #FFF6D6"></div>
+<div class="mc" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="{{ hdCls }}">
+  <input type="checkbox" id="mn-t" class="mn-t" aria-label="Menu" aria-controls="mn-p" />
+  <div class="wrap hd-in">
+    <a class="lg" href="index.html" aria-label="Wayfarer, home"><svg class="wf-mk" viewBox="0 0 30 30" aria-hidden="true"><path d="M19.5 7.2 Q26.5 1.8 27.6 9.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4.5 19.5 C4.5 5.5 25.5 5.5 25.5 19.5 C21.8 25.4 8.2 25.4 4.5 19.5 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><g class="wf-mk-eyes"><circle cx="12.3" cy="16.6" r="2" fill="currentColor"/><circle cx="17.7" cy="16.6" r="2" fill="currentColor"/></g><path d="M7.5 25.6 Q15 29.4 22.5 25.6" fill="none" stroke="#5B3FD9" stroke-width="2.6" stroke-linecap="round"/></svg><span class="wf-wm">Wayfarer<i>.</i></span></a>
+    <nav aria-label="Primary"><ul class="nv"><li><a href="index.html">Home</a></li><li><a href="projects.html">Project</a></li><li><a class="cur" href="#top" aria-current="page">Profile</a></li></ul></nav>
+    <div class="hd-b"><a class="cta lt" href="mailto:arfianarya@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div>
+    <label class="mn-b dk" for="mn-t" aria-label="Open menu"><i></i><i></i></label>
   </div>
+  <div class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="mn-p" id="mn-p"><ul><li><a href="index.html"><span>01</span>Home<em aria-hidden="true">↗</em></a></li><li><a href="projects.html"><span>02</span>Project<em aria-hidden="true">↗</em></a></li><li><a class="cur" href="#top"><span>03</span>Profile<em aria-hidden="true">↗</em></a></li></ul><div class="mn-f"><a href="mailto:arfianarya@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div></div><label class="mn-x" for="mn-t" aria-hidden="true"></label>
+</header>
 
-  <div style="position: fixed; top: 0; left: 0; right: 0; z-index: 12; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px min(6vw, 92px); background: rgba(var(--ink-rgb),{{ navVeil }}); backdrop-filter: {{ navBlur }}; border-bottom: 1px solid rgba(var(--gold-rgb),{{ navLine }}); transition: background 400ms ease, border-color 400ms ease">
-    <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: var(--parchment)" style-hover="color: var(--gold-bright)">
-      <img src="assets/wordmark.png" alt="Wayfarer" decoding="async" style="display: block; height: clamp(22px, 6vw, 30px); width: auto">
-    </a>
-    <button type="button" onClick="{{ toggleMenu }}" aria-label="Menu" style="display: {{ burgerDisplay }}; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -10px; padding: 0; background: none; border: 0; cursor: pointer">
-      <span style="display: block; width: 22px; height: 1px; background: var(--gold); transform: {{ burgerTop }}; transition: transform 300ms cubic-bezier(.4,0,.2,1)"></span>
-      <span style="display: block; width: 22px; height: 1px; background: var(--gold); opacity: {{ burgerMidOp }}; transition: opacity 180ms ease"></span>
-      <span style="display: block; width: 22px; height: 1px; background: var(--gold); transform: {{ burgerBot }}; transition: transform 300ms cubic-bezier(.4,0,.2,1)"></span>
-    </button>
-    <div onClick="{{ closeMenu }}" style="display: {{ navLinksDisplay }}; flex-direction: {{ navDir }}; align-items: {{ navAlign }}; gap: {{ navGap }}; position: {{ navMenuPos }}; top: {{ navMenuTop }}; left: {{ navMenuSide }}; right: {{ navMenuSide }}; padding: {{ navMenuPad }}; background: {{ navMenuBg }}; border-bottom: {{ navMenuLine }}; backdrop-filter: {{ navMenuBlur }}">
-      <div data-nav-item="true" onClick="{{ goHome }}" style="display: flex; align-items: {{ navItemAlign }}; cursor: pointer; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.NavLink" href="index.html" hint-size="60px,18px">Home</x-import>
+<main id="main">
+<section class="ph" ref="{{ setHero }}" aria-labelledby="p-name">
+  <div class="wrap ph-g">
+    <div>
+      <span class="ph-av"><i aria-hidden="true"></i>Available now · Remote or on-site</span>
+      <h1 id="p-name">Arfian <span class="ph-gr">Arya</span></h1>
+      <span class="full">UI/UX &amp; Product Designer · <b style="color: #DDF58A; font-weight: 500">2+ years of experience</b></span>
+      <span class="note">Nice to meet you!</span>
+      <div class="hbtns">
+        <a class="obtn" href="https://drive.google.com/drive/folders/1DG2bW8UIH0rnfBa0PBrw7l_vZZI6qqZW?usp=sharing" target="_blank" rel="noopener">Download CV ↓</a>
+        <a class="obtn2" href="https://www.linkedin.com/in/arfianarya/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="obtn2" href="https://www.behance.net/arfianarya8a40" target="_blank" rel="noopener">Behance ↗</a>
       </div>
-      <div data-nav-item="true" onClick="{{ goProjects }}" style="display: flex; align-items: {{ navItemAlign }}; cursor: pointer; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.NavLink" href="projects.html" hint-size="70px,18px">Projects</x-import>
+    </div>
+    <figure class="pf" onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}">
+      <span class="pf-in" ref="{{ setPf }}">
+        <img src="assets/arfian.jpg" alt="Portrait of Arfian Arya in a tweed suit and glasses, seated in a red-velvet cinema seat" decoding="async" />
+        <span class="pf-grid" aria-hidden="true"></span>
+        <span class="pf-cap" aria-hidden="true"><span>ARFIAN ARYA</span><span>MATARAM · UTC+8</span></span>
+        <button type="button" class="{{ pcCls }}" onClick="{{ reveal }}" aria-label="{{ pcLbl }}"><span class="pc-bg" aria-hidden="true"></span><span class="pc-fig"><svg viewBox="0 0 60 66" aria-hidden="true"><rect x="5" y="30" width="15" height="22" rx="5" fill="#FFC7A3"></rect><rect x="8" y="36" width="9" height="6" rx="2" fill="#E89F74"></rect><path d="M17 34 Q30 26 43 34 L47 60 Q30 66 13 60 Z" fill="#D8CCFF"></path><ellipse cx="23" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><ellipse cx="37" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><line x1="50" y1="12" x2="53" y2="64" stroke="#C9A27A" stroke-width="3" stroke-linecap="round"></line><circle cx="50" cy="10" r="4.5" fill="#DDF58A"></circle><circle cx="51" cy="40" r="3.5" fill="#F4F4F4"></circle><path d="M36 14 Q48 2 52 14 Q46 13 42 18 Z" fill="#F4F4F4"></path><path d="M12 32 C12 9 48 9 48 32 C42 40 18 40 12 32 Z" fill="#F4F4F4"></path><ellipse cx="30" cy="28" rx="11" ry="8.5" fill="#151517"></ellipse><g class="pc-eyes"><circle cx="26" cy="28" r="2.6" fill="#BDEBF7"></circle><circle cx="34" cy="28" r="2.6" fill="#BDEBF7"></circle></g><path d="M17 37 Q30 44 43 37 L43 41 Q30 48 17 41 Z" fill="#DDF58A"></path><path d="M38 41 L42 51 L36 49 Z" fill="#DDF58A"></path></svg></span><span class="pc-say" aria-hidden="true">Psst… the person behind<br/>the hood?</span><span class="pc-tap" aria-hidden="true">Tap to reveal ✦</span></button>
+        <button type="button" class="{{ pbCls }}" onClick="{{ reveal }}" aria-label="Hide photo again">↺</button>
+      </span>
+      <span class="pf-note" aria-hidden="true">that's me ↙</span>
+    </figure>
+  </div>
+</section>
+
+<!-- about -->
+<section id="about" class="wrap sec ab" aria-labelledby="ab-title">
+  <div class="ab-g">
+    <div>
+      <span class="lb">How I got here</span>
+      <h2 class="h2" id="ab-title">The road here was never <span class="g">a straight line.</span></h2>
+      <div class="ab-tags" aria-label="Outside of design">
+        <span><i style="background: #BDEBF7">🎬</i>Movies</span>
+        <span><i style="background: #D8CCFF">🎮</i>Games</span>
+        <span><i style="background: #DDF58A">🎧</i>Music</span>
+        <span><i style="background: #FFC7A3">🧭</i>Traveling</span>
       </div>
-      <div data-nav-item="true" onClick="{{ goAbout }}" style="display: flex; align-items: {{ navItemAlign }}; cursor: pointer; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.NavLink" href="about.html" active="{{ trueVal }}" hint-size="80px,18px">About Me</x-import>
-      </div>
-      <div style="display: flex; align-items: {{ navItemAlign }}; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <button type="button" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="display: flex; align-items: center; gap: 12px; width: {{ navItemW }}; padding: {{ themeBtnPad }}; background: none; border: 0; font: 600 14px/1.2 var(--font-body); letter-spacing: .02em; color: var(--parchment); cursor: pointer; transition: color 150ms ease" style-hover="color: var(--gold-bright)">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="display: {{ sunDisp }}; flex: none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: {{ moonDisp }}; flex: none"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
-          <span style="display: {{ themeTextDisp }}">{{ themeText }}</span>
-        </button>
-      </div>
+    </div>
+    <div class="ab-tx">
+      <p>I’m Arfian Arya, a UI/UX Designer who enjoys turning complex problems into simple, meaningful experiences. My curiosity led me to design, and I’ve been exploring the field since college, growing through internships, real-world projects, and plenty of self-driven learning.</p>
+      <p>I enjoy understanding why people do what they do, finding the story behind a problem, and turning those insights into thoughtful digital experiences. When I’m not designing, I’m usually watching movies, playing games, listening to music, and traveling.</p>
+      <p class="ab-end">Curious by nature, always learning, and always looking for the next path to explore.</p>
     </div>
   </div>
+</section>
 
-  <section data-screen-label="About opening" style="position: relative; z-index: 2; min-height: 100vh; box-sizing: border-box; display: flex; align-items: flex-end; padding: 22vh min(6vw, 92px) 12vh">
-    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 40px; width: 100%; max-width: 1400px; margin: 0 auto">
-      <div data-reveal="true" style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 22px">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="320px,14px">Behind the work</x-import>
-        <h1 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(38px, 7vmin, 104px); line-height: 1.02; letter-spacing: -.015em; color: var(--parchment)">Most of design happens<br><span style="font-style: italic; color: var(--gold)">before</span> anyone sees it.</h1>
-        <p style="margin: 0; max-width: 62ch; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.68; color: var(--ash); text-wrap: pretty">Behind every interface is a process of research, exploration, and iteration.</p>
-        <div style="display: flex; align-items: center; gap: 10px; padding-top: 10px">
-          <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash-dim)">Follow the path</span>
-          <span style="width: 1px; height: 18px; background: linear-gradient(180deg, var(--gold-dim), transparent); animation: hint-drop 2.6s ease-in-out infinite"></span>
-        </div>
-      </div>
+<section id="journey" class="wrap sec" aria-labelledby="j-title">
+  <div class="top2">
+    <div><span class="lb">Background</span><h2 class="h2 rv" id="j-title">{{ jt.a }} <span class="g">{{ jt.b }}</span></h2></div>
+    <p class="rv">{{ jt.p }}</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Background">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" class="{{ t.cls }}" aria-selected="{{ t.sel }}" onClick="{{ t.go }}">{{ t.label }}<span class="ct">{{ t.n }}</span></button></sc-for>
+  </div>
+  <sc-if value="{{ isExp }}" hint-placeholder-val="{{ true }}">
+  <ol class="tl tp" role="tabpanel" aria-label="Experience">
+    <li class="rv"><span class="y">APR 2025 — AUG 2026</span><span><b>Madison Technologies</b><span class="r">UI/UX Designer · Vietnam (Remote)</span><span class="r">Junior UI/UX Designer, Apr – Jun 2025</span></span><p>Designed a mobile super-app for property residents and homeowners across multiple countries, plus admin platforms that simplified data management. Built and maintained a UI component library, and presented concepts to internal teams and clients.</p></li>
+    <li class="rv"><span class="y">SEP 2023 — MAR 2025</span><span><b>Syailendra Raya Group</b><span class="r">Quality Control Officer</span></span><p>Designed media promotions for ongoing real estate projects, and produced and organised 100+ client-facing documents for more consistent, accessible documentation.</p></li>
+    <li class="rv"><span class="y">JUN 2023 — SEP 2023</span><span><b>Syailendra Raya Group</b><span class="r">Creative Designer</span></span><p>Designed online and offline marketing materials for two real estate projects totalling 100+ houses, keeping one cohesive brand presence.</p></li>
+    <li class="rv"><span class="y">APR 2023 — MAY 2023</span><span><b>FundEx × Rakamin Academy</b><span class="r">UI/UX Designer · Virtual Internship</span></span><p>Designed mockups and a landing page for FundEx, balancing a professional tone with a youthful voice for a 20–30 audience, with clearer navigation and layout.</p></li>
+    <li class="rv"><span class="y">SEP 2022 — DEC 2022</span><span><b>Sekawan Media</b><span class="r">UI/UX Designer</span></span><p>Designed UI for 3+ client websites through to launch, built reusable components and design systems, and presented concepts to operations managers and stakeholders.</p></li>
+    <li class="rv"><span class="y">SEP 2022 — OCT 2022</span><span><b>Niagahoster × Rakamin Academy</b><span class="r">UI/UX Designer · Virtual Internship</span></span><p>Redesigned the Niagahoster checkout page using Design Thinking. Usability testing with the SEQ method showed a 100% task completion rate and an above-average satisfaction score of 6.5.</p></li>
+    <li class="rv"><span class="y">JUN 2021 — AUG 2021</span><span><b>BIGIO</b><span class="r">Software Engineer</span></span><p>Helped deliver the GAKESLAB mobile app in Flutter, fixing feature bugs, and designed web pages for internal projects on a one-week deadline.</p></li>
+  </ol>
+  </sc-if>
+  <sc-if value="{{ isEdu }}" hint-placeholder-val="{{ false }}">
+  <ol class="tl tp" role="tabpanel" aria-label="Education">
+    <li class="rv"><span class="y">FEB 2018 — JUL 2022</span><span><b>Brawijaya University</b><span class="r">Informatics Engineering</span></span><p>Coursework in Application &amp; Game Product Design and User Experience Design. Undergraduate project: the UX design of a mobile online therapy app for adolescents, using the Human-Centered Design method, published in J-PTIIK.</p></li>
+    <li class="rv"><span class="y">NOV 2021 — DEC 2021</span><span><b>Study Box</b><span class="r">UI/UX Designer Student</span></span><p>Redesigned the DOKU app in a team of three using Design Thinking, and tested it with Maze.</p></li>
+    <li class="rv"><span class="y">FEB 2019 — DEC 2020</span><span><b>Raion Community</b><span class="r">Game Designer &amp; External Division</span></span><p>Developed game narratives and gameplay concepts for two finished games published on itch.io, and represented the community at 5+ academic events.</p></li>
+  </ol>
+  </sc-if>
+  <sc-if value="{{ isCert }}" hint-placeholder-val="{{ false }}">
+  <div class="certs tp" role="tabpanel" aria-label="Certifications">
+    <div class="ce"><span class="is"><i style="background: #2F6BFF"></i>Coursera</span><b>Foundations of User Experience (UX) Design</b></div>
+    <div class="ce"><span class="is"><i style="background: #2F6BFF"></i>Coursera</span><b>Start the UX Design Process: Empathize, Define, and Ideate</b></div>
+    <div class="ce"><span class="is"><i style="background: #2F6BFF"></i>Coursera</span><b>Creating Low-Fidelity Wireframes and Prototypes</b></div>
+    <div class="ce"><span class="is"><i style="background: #8B6CFF"></i>Createcrack</span><b>UI Class for Mobile Application</b></div>
+    <div class="ce"><span class="is"><i style="background: #8B6CFF"></i>Createcrack</span><b>User Experience Design and User Interface Design Fundamentals</b></div>
+    <div class="ce"><span class="is"><i style="background: #9BC93A"></i>KursusUX</span><b>UI Design Basic</b></div>
+    <div class="ce"><span class="is"><i style="background: #9BC93A"></i>KursusUX</span><b>UX Design Process</b></div>
+  </div>
+  </sc-if>
+</section>
 
-      <div data-reveal="true" style="flex: 0 1 320px; display: flex; flex-direction: column; align-items: center; gap: 16px; width: min(100%, 320px)">
-        <div style="position: relative; width: 100%; aspect-ratio: 902 / 1352; perspective: 1500px">
-
-          <div style="position: absolute; inset: -12% -26%; pointer-events: none">
-            <sc-for list="{{ motes }}" as="m" hint-placeholder-count="10">
-              <div style="position: absolute; left: {{ m.left }}; top: {{ m.top }}; width: {{ m.size }}; height: {{ m.size }}; border-radius: 50%; background: #F2DCAF; box-shadow: 0 0 {{ m.halo }} rgba(227,192,138,.75); animation: mote-orbit {{ m.dur }} ease-in-out infinite; animation-delay: {{ m.delay }}"></div>
-            </sc-for>
-          </div>
-
-          <div ref="{{ tiltRef }}" style="position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; transition: transform 620ms cubic-bezier(.16,1,.3,1)">
-            <div style="position: absolute; inset: 0; transform-style: preserve-3d; animation: card-float 9.5s ease-in-out infinite">
-              <div role="button" tabindex="0" aria-label="Flip the card" onClick="{{ onFlip }}" onKeyDown="{{ onFlipKey }}" style="position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY({{ flipDeg }}); transition: transform 900ms cubic-bezier(.22,1,.28,1); cursor: pointer; outline: none">
-
-                <div style="position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden">
-                  <img src="assets/about-tarot.png" alt="Arfian Arya, drawn as a tarot plate" decoding="async" fetchpriority="high" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: .96">
-                  <div ref="{{ shineRef }}" style="position: absolute; inset: 0; background: radial-gradient(42% 30% at 50% 32%, rgba(255,246,214,.12), rgba(255,246,214,0) 72%); mix-blend-mode: screen; pointer-events: none"></div>
-                  <div style="position: absolute; top: -30%; bottom: -30%; left: 0; width: 26%; background: linear-gradient(90deg, rgba(255,246,214,0), rgba(255,246,214,.11), rgba(255,246,214,0)); animation: sheen-sweep 11s ease-in-out infinite; pointer-events: none"></div>
-                </div>
-
-                <div style="position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(180deg)">
-                  <img src="assets/about-real.png" alt="Arfian Arya" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: .96">
-                  <div style="position: absolute; inset: 0; background: radial-gradient(46% 34% at 50% 30%, rgba(227,192,138,.10), rgba(227,192,138,0) 74%); mix-blend-mode: screen; pointer-events: none"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <button type="button" onClick="{{ onFlip }}" style="display: flex; align-items: center; gap: 9px; background: none; border: 0; padding: 2px 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash-dim); cursor: pointer; transition: color 250ms cubic-bezier(.4,0,.2,1)" style-hover="color: var(--gold-bright)">
-          <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Sparkle" size="{{ sparkleSize }}" hint-size="9px,9px"></x-import>
-          <span style="color: inherit">{{ flipHint }}</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section data-screen-label="Origin" style="position: relative; z-index: 2">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 72px; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 14px">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="240px,14px">How I got here</x-import>
-        <h2 style="margin: 0; max-width: 18ch; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3.2vw, 54px); line-height: 1.06; color: var(--parchment)">The road here was never a <span style="font-style: italic; color: var(--gold)">straight line</span>.</h2>
-      </div>
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 18px; max-width: 60ch">
-        <p style="margin: 0; font-size: 16px; line-height: 1.74; color: var(--ash); text-wrap: pretty">I&rsquo;m Arfian Arya, a UI/UX Designer who enjoys turning complex problems into simple, meaningful experiences. My curiosity led me to design, and I&rsquo;ve been exploring the field since college, growing through internships, real-world projects, and plenty of self-driven learning.</p>
-        <p style="margin: 0; font-size: 16px; line-height: 1.74; color: var(--ash); text-wrap: pretty">I enjoy understanding why people do what they do, finding the story behind a problem, and turning those insights into thoughtful digital experiences. When I&rsquo;m not designing, I&rsquo;m usually watching movies, playing games, listening to music, and traveling.</p>
-        <p style="margin: 0; font-size: 16px; line-height: 1.74; color: var(--ash); text-wrap: pretty">Curious by nature, always learning, and always looking for the next path to explore.</p>
+<section id="process" class="dk sec" aria-labelledby="w-title">
+  <div class="wrap">
+    <div class="q-top">
+      <div><span class="lb">How I work</span><h2 class="h2 rv" id="w-title">Every project is a quest.<br/><span style="color: #8A8A8A">Five levels to ship it.</span></h2></div>
+      <div class="q-ctl">
+        <button type="button" class="qb" aria-label="Previous level" onClick="{{ prevStep }}">←</button>
+        <button type="button" class="qb wide" onClick="{{ toggleAuto }}">{{ autoLbl }}</button>
+        <button type="button" class="qb" aria-label="Next level" onClick="{{ nextStep }}">→</button>
       </div>
     </div>
-  </section>
-
-  <section data-screen-label="The path" style="position: relative; z-index: 2">
-    <div style="max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 14px; max-width: 52ch; padding-bottom: 7vh">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="240px,14px">The path so far</x-import>
-        <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3.2vw, 54px); line-height: 1.06; color: var(--parchment)">Where the road has <span style="font-style: italic; color: var(--gold)">taken me</span>.</h2>
-      </div>
-
-      <div data-reveal="true" style="position: relative; padding-left: 40px">
-        <div style="position: absolute; left: 3px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, rgba(var(--gold-rgb),0), rgba(var(--gold-rgb),.42) 12%, rgba(var(--gold-rgb),.42) 88%, rgba(var(--gold-rgb),0))"></div>
-        <sc-for list="{{ waypoints }}" as="w" hint-placeholder-count="5">
-          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 44px; padding: 30px min(3vw, 34px); border-bottom: {{ w.rule }}; transition: background 250ms cubic-bezier(.4,0,.2,1)" style-hover="background: rgba(var(--gold-rgb),.04)">
-            <span style="position: absolute; left: -41px; top: 42px; width: 7px; height: 7px; border: 1px solid var(--gold); background: var(--ink); transform: rotate(45deg)"></span>
-            <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px">
-              <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dim)">{{ w.period }}</span>
-              <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.12; color: var(--parchment)">{{ w.role }}</span>
-              <span style="font-size: 14px; color: var(--ash-dim)">{{ w.company }}</span>
-            </div>
-            <p style="flex: 1 1 320px; margin: 0; max-width: 52ch; font-size: 15px; line-height: 1.7; color: var(--ash); text-wrap: pretty">{{ w.body }}</p>
-          </div>
-        </sc-for>
+    <div class="map rv">
+      <svg viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path class="mp-b" d="M80 160 C 180 160, 190 60, 290 60 S 400 150, 500 150 S 610 50, 710 50 S 820 140, 920 140" pathLength="100"></path><path class="mp-l" d="M80 160 C 180 160, 190 60, 290 60 S 400 150, 500 150 S 610 50, 710 50 S 820 140, 920 140" pathLength="100" style="stroke-dashoffset: {{ lit }}"></path></svg>
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><button type="button" class="{{ s.cls }}" style="{{ s.pos }}" aria-pressed="{{ s.pr }}" aria-label="{{ s.al }}" onClick="{{ s.go }}"><span class="nd-c">{{ s.n }}</span><span class="nd-l">{{ s.t }}</span></button></sc-for>
+      <span class="bot" style="{{ botPos }}" aria-hidden="true"><svg viewBox="0 0 60 66"><rect x="5" y="30" width="15" height="22" rx="5" fill="#FFC7A3"></rect><rect x="8" y="36" width="9" height="6" rx="2" fill="#E89F74"></rect><path d="M17 34 Q30 26 43 34 L47 60 Q30 66 13 60 Z" fill="#D8CCFF"></path><ellipse cx="23" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><ellipse cx="37" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><line x1="50" y1="12" x2="53" y2="64" stroke="#C9A27A" stroke-width="3" stroke-linecap="round"></line><circle cx="50" cy="10" r="4.5" fill="#DDF58A"></circle><circle cx="51" cy="40" r="3.5" fill="#F4F4F4"></circle><path d="M36 14 Q48 2 52 14 Q46 13 42 18 Z" fill="#F4F4F4"></path><path d="M12 32 C12 9 48 9 48 32 C42 40 18 40 12 32 Z" fill="#F4F4F4"></path><ellipse cx="30" cy="28" rx="11" ry="8.5" fill="#151517"></ellipse><g class="eyes"><circle cx="26" cy="28" r="2.6" fill="#BDEBF7"></circle><circle cx="34" cy="28" r="2.6" fill="#BDEBF7"></circle></g><path d="M17 37 Q30 44 43 37 L43 41 Q30 48 17 41 Z" fill="#DDF58A"></path><path d="M38 41 L42 51 L36 49 Z" fill="#DDF58A"></path></svg></span>
+    </div>
+    <div class="qcard" aria-live="polite">
+      <div class="qc-l"><span class="lvl">LEVEL {{ cur.n }} / 05</span><b class="qn">{{ cur.t }}</b></div>
+      <div class="qc-r">
+        <p>{{ cur.d }}</p>
+        <div class="xp"><span>XP</span><i><b style="width: {{ xp }}"></b></i><span>{{ xpLbl }}</span></div>
+        <span class="loot">Loot unlocked · {{ cur.loot }}</span>
       </div>
     </div>
-  </section>
+    <p class="qnote">Research, design and handoff run side by side with BA, PM and engineering, not in a hand-off chain.</p>
+  </div>
+</section>
 
-  <section data-screen-label="Philosophy" style="position: relative; z-index: 2">
-    <div style="max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 48px; padding-bottom: 7vh">
-        <div style="display: flex; flex-direction: column; gap: 14px; max-width: 56ch">
-          <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="240px,14px">How I work</x-import>
-          <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3.2vw, 54px); line-height: 1.06; color: var(--parchment)">Four habits that <span style="font-style: italic; color: var(--gold)">survived</span> every project.</h2>
-        </div>
-        <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash-dim)">Draw a card</span>
-      </div>
-
-      <div data-reveal="true" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 1px; background: var(--line); border: 1px solid var(--line)">
-
-        <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 1px; background: var(--line)">
-          <sc-for list="{{ tenets }}" as="t" hint-placeholder-count="4">
-            <div onMouseEnter="{{ t.enter }}" onClick="{{ t.enter }}" style="position: relative; flex: 1 1 0; display: flex; align-items: center; gap: 18px; min-height: 92px; padding: 22px min(3vw, 34px); background: {{ t.rowBg }}; cursor: pointer; transition: background 300ms cubic-bezier(.4,0,.2,1)">
-              <span style="position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: {{ t.spine }}; transition: background 300ms ease"></span>
-              <span style="flex: none; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .14em; color: {{ t.numColor }}; transition: color 300ms ease">{{ t.num }}</span>
-              <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(21px, 1.9vw, 30px); line-height: 1.1; color: {{ t.titleColor }}; transition: color 300ms ease">{{ t.title }}</span>
-              <span style="margin-left: auto; width: 7px; height: 7px; border: 1px solid var(--gold); background: {{ t.dot }}; transform: rotate(45deg); box-shadow: {{ t.glow }}; transition: background 300ms ease, box-shadow 300ms ease"></span>
-            </div>
-          </sc-for>
-        </div>
-
-        <div style="flex: 1 1 420px; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 22px; min-height: 400px; padding: 48px min(4vw, 52px); background: radial-gradient(80% 70% at 76% 22%, rgba(var(--gold-rgb),.09), rgba(var(--ink-rgb),0) 72%), linear-gradient(180deg, var(--ink-raised), var(--ink)); overflow: hidden">
-          <div style="position: absolute; left: min(4vw, 52px); top: 40px; width: 34px; height: 1px; background: var(--gold-dim)"></div>
-          <div style="display: flex; flex-direction: column; gap: 20px; opacity: {{ plateOp }}; transform: translateY({{ plateY }}); transition: opacity 380ms cubic-bezier(.16,1,.3,1), transform 480ms cubic-bezier(.16,1,.3,1)">
-            <span style="max-width: 18ch; font-family: 'Libertinus Serif Display', serif; font-size: clamp(30px, 3.4vw, 52px); line-height: 1.04; color: var(--parchment)">{{ activeTitle }}</span>
-            <p style="margin: 0; max-width: 46ch; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">{{ activeBody }}</p>
-          </div>
-        </div>
-      </div>
+<!-- practical -->
+<section class="sec pcw" aria-labelledby="x-title">
+  <div class="wrap">
+    <div class="pc-top">
+      <div><span class="lb">Why work with me</span><h2 class="h2" id="x-title">Practical design, built around <span class="g">real product work.</span></h2></div>
     </div>
-  </section>
+    <div class="pcs">
+      <div><span class="ic" style="background: #DDF58A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l6-6M14 4l6 6-8 8-6-6z"></path></svg></span><b>Built for implementation</b><p>Specs, components and handoff that developers can actually build from.</p></div>
+      <div><span class="ic" style="background: #BDEBF7"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg></span><b>Built around your users</b><p>Interviews, flows and usability tests come before opinions.</p></div>
+      <div><span class="ic" style="background: #F5B8CC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"></path></svg></span><b>Fluent in developer</b><p>A degree in informatics engineering and a stint as a Flutter software engineer, so technical constraints are part of the design.</p></div>
+      <div><span class="ic" style="background: #F5E663"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M12 3a9 9 0 0 1 0 18" fill="#111"></path></svg></span><b>Accessible by default</b><p>WCAG 2.1 AA checks for contrast, labels, touch targets and keyboard use.</p></div>
+    </div>
+  </div>
+</section>
 
-  <section data-screen-label="Constellation" style="position: relative; z-index: 2">
-    <div style="max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; padding-bottom: 8vh">
-        <div style="display: flex; flex-direction: column; gap: 14px; max-width: 52ch">
-          <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="240px,14px">The constellation</x-import>
-          <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3.2vw, 54px); line-height: 1.06; color: var(--parchment)">Where the <span style="font-style: italic; color: var(--gold)">craft</span> sits.</h2>
+<section id="toolkit" class="warm sec" aria-labelledby="k-title">
+  <div class="wrap">
+    <div class="q-top">
+      <div><span class="lb">Toolkit</span><h2 class="h2 rv" id="k-title">What’s in <span class="g">my backpack.</span></h2></div>
+      <button type="button" class="shuf" onClick="{{ shuffle }}"><span aria-hidden="true">⟳</span> Shuffle the stickers</button>
+    </div>
+    <div class="bento">
+      <sc-for list="{{ kit }}" as="k" hint-placeholder-count="4">
+        <div class="{{ k.cls }}">
+          <span class="bx-n">{{ k.n }}</span>
+          <b class="bx-t">{{ k.t }}</b>
+          <span class="bx-sh" aria-hidden="true"><svg viewBox="0 0 100 100"><path data-attr-d="{{ k.shape }}"></path></svg></span>
+          <div class="sks"><sc-for list="{{ k.items }}" as="i" hint-placeholder-count="5"><span class="{{ i.cls }}" style="{{ i.st }}">{{ i.t }}</span></sc-for></div>
         </div>
-        <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash-dim)">Hover a star</span>
-      </div>
-
-      <div data-reveal="true" ref="{{ fieldRef }}" style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 26px 40px">
-        <svg width="{{ fieldW }}" height="{{ fieldH }}" viewBox="{{ fieldBox }}" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0">
-          <sc-for list="{{ links }}" as="l" hint-placeholder-count="0">
-            <line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}" stroke="{{ l.stroke }}" stroke-width="1" stroke-dasharray="{{ l.dash }}" style="transition: stroke 320ms ease"></line>
-          </sc-for>
-          <sc-for list="{{ links }}" as="l" hint-placeholder-count="0">
-            <circle cx="{{ l.dot1x }}" cy="{{ l.dot1y }}" r="{{ l.r }}" fill="{{ l.fill }}" style="transition: fill 320ms ease"></circle>
-          </sc-for>
-          <sc-for list="{{ links }}" as="l" hint-placeholder-count="0">
-            <circle cx="{{ l.dot2x }}" cy="{{ l.dot2y }}" r="{{ l.r }}" fill="{{ l.fill }}" style="transition: fill 320ms ease"></circle>
-          </sc-for>
-        </svg>
-        <sc-for list="{{ stars }}" as="s" hint-placeholder-count="6">
-          <div data-star="true" onMouseEnter="{{ s.enter }}" onMouseLeave="{{ s.leave }}" style="position: relative; z-index: 1; flex: 0 1 {{ s.basis }}; min-width: 240px; margin-top: {{ s.offset }}; padding: 26px 26px 24px; border: 1px solid {{ s.border }}; background: {{ s.bg }}; cursor: default; transition: border-color 300ms cubic-bezier(.4,0,.2,1), background 300ms cubic-bezier(.4,0,.2,1), transform 400ms cubic-bezier(.16,1,.3,1); transform: translateY({{ s.lift }})">
-            <div style="display: flex; align-items: center; gap: 12px">
-              <span style="width: 7px; height: 7px; border: 1px solid var(--gold); background: {{ s.dot }}; transform: rotate(45deg); box-shadow: {{ s.glow }}; transition: background 300ms ease, box-shadow 300ms ease"></span>
-              <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(20px, 1.8vw, 27px); line-height: 1.16; color: {{ s.titleColor }}; transition: color 300ms ease">{{ s.title }}</span>
-            </div>
-            <div style="overflow: hidden; max-height: {{ s.max }}; opacity: {{ s.op }}; transition: max-height 420ms cubic-bezier(.16,1,.3,1), opacity 320ms ease">
-              <p style="margin: 14px 0 0; max-width: 40ch; font-size: 14px; line-height: 1.66; color: var(--ash); text-wrap: pretty">{{ s.body }}</p>
-            </div>
-          </div>
-        </sc-for>
-      </div>
+      </sc-for>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section data-screen-label="Instruments" style="position: relative; z-index: 2">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 72px; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 14px">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="240px,14px">Instruments</x-import>
-        <h2 style="margin: 0; max-width: 16ch; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3.2vw, 54px); line-height: 1.06; color: var(--parchment)">Tools are <span style="font-style: italic; color: var(--gold)">habits</span>, not identity.</h2>
-        <p style="margin: 0; max-width: 44ch; font-size: 15px; line-height: 1.7; color: var(--ash-dim); text-wrap: pretty">I care more about the method than the software. These are simply the ones I reach for most.</p>
-      </div>
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 34px">
-        <sc-for list="{{ kits }}" as="k" hint-placeholder-count="3">
-          <div style="display: flex; flex-direction: column; gap: 14px">
-            <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-dim)">{{ k.label }}</span>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px">
-              <sc-for list="{{ k.items }}" as="i" hint-placeholder-count="5">
-                <span style="padding: 9px 15px; border: 1px solid var(--line-strong); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .1em; color: var(--ash); transition: border-color 250ms cubic-bezier(.4,0,.2,1), color 250ms cubic-bezier(.4,0,.2,1)" style-hover="border-color: var(--gold); color: var(--gold-bright)">{{ i.name }}</span>
-              </sc-for>
-            </div>
-          </div>
-        </sc-for>
-      </div>
+</main>
+
+<footer class="wf" aria-label="Site footer">
+  <div class="wrap">
+    <div class="wf-top">
+      <div class="wf-intro"><span class="wf-ch">Chapter next · Open road</span><p class="wf-say">Open to the next chapter.<br/><span>Let’s walk the next path together.</span></p><div class="wf-cta"><a class="wf-b1" href="https://drive.google.com/drive/folders/1DG2bW8UIH0rnfBa0PBrw7l_vZZI6qqZW?usp=sharing" target="_blank" rel="noopener">Download CV</a></div></div>
+      <div class="wf-col"><h4>Elsewhere</h4><ul><li><a href="https://www.linkedin.com/in/arfianarya/" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://www.behance.net/arfianarya8a40" target="_blank" rel="noopener">Behance ↗</a></li><li></li></ul></div>
     </div>
-  </section>
-
-  <section ref="{{ footRef }}" data-screen-label="About footer" style="position: relative; z-index: 3; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: linear-gradient(180deg, rgba(var(--ink-rgb),0) 0%, rgba(var(--ink-rgb),.35) 18%, rgba(var(--ink-rgb),.7) 42%, rgba(var(--ink-rgb),.92) 68%, var(--ink) 100%)">
-
-    <div style="position: relative; display: grid; grid-template-columns: {{ contactCols }}; align-items: end; gap: 48px 64px; padding: 18vh min(6vw, 92px) 9vh">
-      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px; max-width: 760px">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="280px,14px">Open to the next chapter</x-import>
-        <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(34px, 4.6vw, 84px); line-height: 1.02; letter-spacing: -.015em; color: var(--parchment); text-wrap: balance">Let&#8217;s draw <span style="font-style: italic; color: var(--gold)">the next card</span> together.</h2>
-        <p style="margin: 0; max-width: 52ch; font-size: 17px; line-height: 1.68; color: var(--ash); text-wrap: pretty">Available for full-time Product Design roles, looking for a team where research, systems and craft are treated as the same job.</p>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 6px">
-          <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Button" href="mailto:arfianarya@gmail.com" hint-size="140px,42px">Email me</x-import>
-          <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Button" variant="secondary" href="https://drive.google.com/drive/folders/1DG2bW8UIH0rnfBa0PBrw7l_vZZI6qqZW?usp=sharing" target="_blank" rel="noopener" hint-size="140px,42px">Download CV</x-import>
-        </div>
-      </div>
-      <nav aria-label="Elsewhere" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; justify-self: {{ contactLinksJustify }}">
-        <span style="padding-bottom: 8px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash-dim)">Elsewhere</span>
-        <a href="https://www.linkedin.com/in/arfianarya/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; font-family: 'Libertinus Serif Display', serif; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; color: var(--parchment); transition: color 250ms ease" style-hover="color: var(--gold-bright)">LinkedIn <span aria-hidden="true" style="font-size: .7em; color: var(--gold)">&#8599;</span></a>
-        <a href="https://www.behance.net/arfianarya8a40" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; font-family: 'Libertinus Serif Display', serif; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; color: var(--parchment); transition: color 250ms ease" style-hover="color: var(--gold-bright)">Behance <span aria-hidden="true" style="font-size: .7em; color: var(--gold)">&#8599;</span></a>
-      </nav>
-    </div>
-
-
-    <div style="position: relative">
-
-      <div aria-hidden="true" style="position: relative; height: calc(100vw / 5.25 * 1.02); overflow: hidden">
-        <div style="position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; padding: 0; font-family: 'Geist', system-ui, sans-serif; font-weight: 700; font-size: calc(100vw / 5.25); line-height: .9; letter-spacing: -.075em; transform: scaleY(1.38); transform-origin: 50% 0; text-transform: uppercase; color: #8C7B5E; white-space: nowrap">
-          <sc-for list="{{ footLetters }}" as="L" hint-placeholder-count="8">
-            <span style="display: inline-block; transform: translateY({{ L.y }}); transition: transform 1100ms cubic-bezier(.16,1,.3,1) {{ L.delay }}">{{ L.ch }}</span>
-          </sc-for>
-        </div>
-        <div style="position: absolute; inset: 0; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); -webkit-mask-image: linear-gradient(180deg, transparent 38%, #000 70%); mask-image: linear-gradient(180deg, transparent 38%, #000 70%); pointer-events: none"></div>
-        <div style="position: absolute; inset: 0; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(180deg, transparent 62%, #000 92%); mask-image: linear-gradient(180deg, transparent 62%, #000 92%); pointer-events: none"></div>
-        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--ink-rgb),0) 45%, rgba(var(--ink-rgb),.7) 100%); pointer-events: none"></div>
-      </div>
-
-
-      <div style="position: relative; z-index: 2; display: grid; grid-template-columns: {{ footCols }}; justify-items: {{ footJustify }}; text-align: {{ footAlign }}; align-items: center; gap: {{ footGap }}; padding: 16px min(6vw, 92px); border-top: 1px solid var(--line); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ash-dim)">
-        <span style="white-space: nowrap">&#169; 2026 Arfian Arya</span>
-        <span style="white-space: nowrap">Every step reveals something new</span>
-        <span style="justify-self: {{ footEnd }}; white-space: nowrap">Mataram, Indonesia</span>
-      </div>
-    </div>
-  </section>
-
-  <div style="position: fixed; inset: 0; background-image: url(assets/grain.svg); opacity: .05; mix-blend-mode: overlay; pointer-events: none; z-index: 20"></div>
+  </div>
+  <div class="wf-stage" aria-hidden="true"><div class="wf-word wf-base">Wayfarer</div><div class="wf-word wf-fill">Wayfarer</div><span class="wf-walker"><svg viewBox="0 0 60 66"><rect x="5" y="30" width="15" height="22" rx="5" fill="#FFC7A3"></rect><rect x="8" y="36" width="9" height="6" rx="2" fill="#E89F74"></rect><path d="M17 34 Q30 26 43 34 L47 60 Q30 66 13 60 Z" fill="#D8CCFF"></path><ellipse class="f1" cx="23" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><ellipse class="f2" cx="37" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><line x1="50" y1="12" x2="53" y2="64" stroke="#C9A27A" stroke-width="3" stroke-linecap="round"></line><circle cx="50" cy="10" r="4.5" fill="#DDF58A"></circle><circle cx="51" cy="40" r="3.5" fill="#F4F4F4"></circle><path d="M36 14 Q48 2 52 14 Q46 13 42 18 Z" fill="#F4F4F4"></path><path d="M12 32 C12 9 48 9 48 32 C42 40 18 40 12 32 Z" fill="#F4F4F4"></path><ellipse cx="30" cy="28" rx="11" ry="8.5" fill="#151517"></ellipse><g class="wf-eyes"><circle cx="26" cy="28" r="2.6" fill="#BDEBF7"></circle><circle cx="34" cy="28" r="2.6" fill="#BDEBF7"></circle></g><path d="M17 37 Q30 44 43 37 L43 41 Q30 48 17 41 Z" fill="#DDF58A"></path><path d="M38 41 L42 51 L36 49 Z" fill="#DDF58A"></path></svg></span></div>
+  <div class="wrap wf-bar"><span>© 2026 Wayfarer</span><span class="wf-tag">Every step reveals something new</span><a href="#top">Back to top ↑</a></div>
+</footer>
 </div>
-
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;wordmark&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;LOGO&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
 class Component extends DCLogic {
-  state = { menu: false, mobile: typeof window !== "undefined" && (window.innerWidth < 760 || (window.innerWidth < 1200 && window.innerHeight >= window.innerWidth * 0.9)), phone: typeof window !== "undefined" && window.innerWidth < 760, tablet: typeof window !== "undefined" && window.innerWidth >= 760 && window.innerWidth < 1200 && window.innerHeight >= window.innerWidth * 0.9, scrolled: false, star: -1, tenet: 0, flip: 0, cardFlip: false, pts: [], field: { w: 0, h: 0 } };
-
-  edges = [[0,1],[1,2],[0,3],[3,4],[4,5],[1,4],[2,5]];
-  footRef = React.createRef();
-  fieldRef = React.createRef();
-  tiltRef = React.createRef();
-  shineRef = React.createRef();
-
-  motes = Array.from({ length: 12 }, () => ({
-    left: (Math.random() * 100).toFixed(1) + '%',
-    top: (Math.random() * 100).toFixed(1) + '%',
-    size: (1.4 + Math.random() * 2.4).toFixed(1) + 'px',
-    halo: (5 + Math.random() * 9).toFixed(1) + 'px',
-    dur: (9 + Math.random() * 11).toFixed(1) + 's',
-    delay: (-Math.random() * 12).toFixed(1) + 's',
-  }));
-
-  fireflies = Array.from({ length: 20 }, (_, i) => {
-    const near = i % 3 === 0;
-    const s = near ? 3 + Math.random() * 2 : 1.2 + Math.random() * 1.5;
-    return {
-      left: (5 + Math.random() * 90).toFixed(1) + '%',
-      top: (12 + Math.random() * 76).toFixed(1) + '%',
-      size: s.toFixed(1) + 'px',
-      blur: (near ? 0.3 : 0.9 + Math.random()).toFixed(1) + 'px',
-      halo: (s * 2.6).toFixed(1) + 'px',
-      haloWide: (s * 6).toFixed(1) + 'px',
-      peak: near ? 1 : (0.4 + Math.random() * 0.35).toFixed(2),
-      dur: (2.8 + Math.random() * 4.5).toFixed(1) + 's',
-      pathDur: (14 + Math.random() * 16).toFixed(1) + 's',
-      delay: (-Math.random() * 9).toFixed(1) + 's',
-    };
-  });
-
-  starData = [
-    { title: 'UI/UX Design', body: 'Research, interaction and information architecture, turned into interfaces that explain themselves.', basis: '30%', offset: '0px' },
-    { title: 'Design Systems', body: 'Components, patterns, tokens and the documentation that keeps a team honest at scale.', basis: '30%', offset: '46px' },
-    { title: 'Prototyping & Testing', body: 'Interactive prototypes, usability testing, and the iteration that follows what people actually do.', basis: '30%', offset: '14px' },
-    { title: 'Product Thinking', body: 'Reading business goals and user needs in the same pass, so the work solves something real.', basis: '30%', offset: '58px' },
-    { title: 'Visual Craft', body: 'Typography, hierarchy and restraint, carried over from a background in creative and marketing design.', basis: '30%', offset: '10px' },
-    { title: 'AI-assisted Practice', body: 'Using AI for research synthesis, copy iteration, documentation and repetitive production work.', basis: '30%', offset: '42px' },
-  ];
-
-  readTheme() {
-    try { return localStorage.getItem('wayfarer-theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; }
+  constructor(props) {
+    super(props);
+    this.state = { solid: false, step: 0, auto: true, tab: 'exp', rev: false, rw: 0 };
+    this.TABS = [
+      ['exp', 'Experience', 7, 'From writing code', 'to designing products.', 'I started as a software engineer, moved through UI/UX internships and real-estate creative work, and grew into product design for multi-platform products. The engineering side still shapes how I design.'],
+      ['edu', 'Education', 3, 'Always', 'still learning.', 'A technical degree, a UI/UX bootcamp and a game design community, each adding something to how I work.'],
+      ['cert', 'Certifications', 7, 'Seven courses,', 'one direction.', 'Short courses in the UX process, wireframing, prototyping and UI design.']
+    ];
+    this.onScroll = this.onScroll.bind(this);
+    this.STEPS = [
+      ['01 · LISTEN', 'Listen', 'Who is this for, and what are they trying to get done? I start with interviews, context and data before a single screen exists.', 'Interview notes & insights'],
+      ['02 · MAP', 'Map', 'Lay the journey and its business rules out end to end, so the hard parts and edge cases are visible to everyone.', 'User flows & IA'],
+      ['03 · EXPLORE', 'Explore', 'Several lo-fi directions, argued through with BA, PM and engineering early, before anything is polished.', 'Wireframes & prototypes'],
+      ['04 · TEST', 'Test', 'Usability tests and reviews decide, not opinions in a meeting room.', 'Usability findings'],
+      ['05 · SHIP', 'Ship', 'Polish the UI, prepare clean specs and reusable components, and stay close to the team while it gets built.', 'Specs, components & handoff']
+    ];
+    this.POS = [[8, 160], [29, 60], [50, 150], [71, 50], [92, 140]];
+    this.KIT = [
+      ['01 / RESEARCH', 'Research & testing', ['UX research', 'Usability testing', 'User flows', 'SEQ method', 'Design Thinking'], 'M50 5 L61 39 L95 39 L67 60 L78 94 L50 73 L22 94 L33 60 L5 39 L39 39 Z'],
+      ['02 / DESIGN', 'Design', ['User-centered design', 'Wireframing & prototyping', 'Design systems', 'Web & mobile', 'Visual / UI design'], 'M50 5 A45 45 0 1 1 49.9 5 Z M50 25 A25 25 0 1 1 49.9 25 Z'],
+      ['03 / TOOLS', 'Tools', ['Figma', 'FigJam', 'Maze', 'Notion', 'Jira', 'Adobe Illustrator', 'Adobe Premiere Pro', 'VS Code', 'Google Workspace', 'Microsoft Office'], 'M10 10 H90 V90 H10 Z M30 30 H70 V70 H30 Z'],
+      ['04 / TEAMWORK', 'Collaboration', ['Cross-functional teams', 'Stakeholder presentations', 'Communication', 'Problem solving', 'Adaptability', 'Time management'], 'M50 6 L94 90 H6 Z']
+    ];
+    this.seed = 21;
   }
-
-  applyTheme(t, animate) {
-    const el = document.documentElement;
-    if (animate) {
-      el.classList.add('theme-anim');
-      clearTimeout(this.themeT);
-      this.themeT = setTimeout(() => el.classList.remove('theme-anim'), 600);
-    }
-    if (t === 'light') el.setAttribute('data-theme', 'light'); else el.removeAttribute('data-theme');
-    try { localStorage.setItem('wayfarer-theme', t); } catch (e) {}
-    if (this.state.theme !== t) this.setState({ theme: t });
+  componentDidMount() { try { document.addEventListener('click', this.mnClose = function (e) { var t = document.getElementById('mn-t'); if (t && t.checked && e.target.closest && e.target.closest('.mn-p a')) t.checked = false; }); } catch (e) {} 
+    var self = this;
+    try { window.addEventListener('scroll', this.onScroll, { passive: true }); } catch (e) {}
+    this.rwT = setInterval(function () { self.setState({ rw: (self.state.rw + 1) % 4 }); }, 2600);
+    this.t = setInterval(function () { if (self.state.auto) self.setState({ step: (self.state.step + 1) % 5 }); }, 3200);
   }
-
-  componentDidMount() {
-    this.applyTheme(this.readTheme(), false);
-    const footEl = this.footRef.current;
-    if (footEl && typeof IntersectionObserver !== 'undefined') {
-      this.footIO = new IntersectionObserver((es) => {
-        if (es.some((e) => e.isIntersecting)) { this.setState({ footIn: true }); this.footIO.disconnect(); }
-      }, { threshold: 0.2 });
-      this.footIO.observe(footEl);
-    } else this.setState({ footIn: true });
-    this.onMq = () => { const w = window.innerWidth, h = window.innerHeight; const phone = w < 760, tablet = !phone && w < 1200 && h >= w * 0.9, m = phone || tablet; if (m !== this.state.mobile || phone !== this.state.phone || tablet !== this.state.tablet) this.setState({ mobile: m, phone, tablet }); };
-    window.addEventListener('resize', this.onMq);
-    this.onMq();
-    this.reveals = Array.from(document.querySelectorAll('[data-reveal]'));
-    this.reveals.forEach((el) => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(22px)';
-      el.style.transition = 'opacity 700ms cubic-bezier(.16,1,.3,1), transform 700ms cubic-bezier(.16,1,.3,1)';
-    });
-    this.io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.intersectionRatio > 0.06) {
-          e.target.style.opacity = '1';
-          e.target.style.transform = 'translateY(0)';
-          this.io.unobserve(e.target);
-        }
-      });
-    }, { threshold: [0, 0.06, 0.2] });
-    const vh = window.innerHeight || 0;
-    this.reveals.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.top < vh * 0.94 && r.bottom > 0) {
-        el.style.opacity = '1';
-        el.style.transform = 'translateY(0)';
-      } else {
-        this.io.observe(el);
-      }
-    });
-
-    this.onScroll = () => {
-      const scrolled = (window.scrollY || 0) > 60;
-      if (scrolled !== this.state.scrolled) this.setState({ scrolled });
-    };
-    window.addEventListener('scroll', this.onScroll, { passive: true });
-
-    this.measure = () => {
-      const host = this.fieldRef.current;
-      if (!host) return;
-      const box = host.getBoundingClientRect();
-      const pts = Array.from(host.querySelectorAll('[data-star]')).map((el) => {
-        const r = el.getBoundingClientRect();
-        return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2, hw: r.width / 2, hh: r.height / 2 };
-      });
-      const same = pts.length === this.state.pts.length && pts.every((p, i) => Math.abs(p.x - this.state.pts[i].x) < 1 && Math.abs(p.y - this.state.pts[i].y) < 1);
-      if (!same || Math.abs(box.width - this.state.field.w) > 1 || Math.abs(box.height - this.state.field.h) > 1) {
-        this.setState({ pts, field: { w: box.width, h: box.height } });
-      }
-    };
-    this.ro = new ResizeObserver(() => this.measure());
-    if (this.fieldRef.current) this.ro.observe(this.fieldRef.current);
-    this.measure();
-    setTimeout(this.measure, 500);
-    window.addEventListener('resize', this.measure);
-
-    this.onPointer = (e) => {
-      const nx = e.clientX / window.innerWidth - 0.5;
-      const ny = e.clientY / window.innerHeight - 0.5;
-      const tilt = this.tiltRef.current;
-      if (tilt) tilt.style.transform =
-        'rotateY(' + (nx * 9).toFixed(2) + 'deg) rotateX(' + (-ny * 7).toFixed(2) + 'deg) translate3d(' + (nx * -16).toFixed(1) + 'px,' + (ny * -10).toFixed(1) + 'px,0)';
-      const shine = this.shineRef.current;
-      if (shine) shine.style.background =
-        'radial-gradient(42% 30% at ' + (50 + nx * 46).toFixed(1) + '% ' + (32 + ny * 34).toFixed(1) + '%, rgba(255,246,214,.14), rgba(255,246,214,0) 72%)';
-    };
-    this.onPointerLeave = () => {
-      const tilt = this.tiltRef.current;
-      if (tilt) tilt.style.transform = '';
-    };
-    window.addEventListener('pointermove', this.onPointer, { passive: true });
-    window.addEventListener('pointerleave', this.onPointerLeave);
-  }
-
-  componentWillUnmount() {
-    if (this.footIO) this.footIO.disconnect();
-    window.removeEventListener('resize', this.onMq);
-    window.removeEventListener('scroll', this.onScroll);
-    window.removeEventListener('resize', this.measure);
-    window.removeEventListener('pointermove', this.onPointer);
-    window.removeEventListener('pointerleave', this.onPointerLeave);
-    if (this.ro) this.ro.disconnect();
-    if (this.io) this.io.disconnect();
-  }
-
+  componentWillUnmount() { clearInterval(this.t); clearInterval(this.rwT); try { window.removeEventListener('scroll', this.onScroll); } catch (e) {} }
+  onScroll() { var s = window.scrollY > 10; if (s !== this.state.solid) this.setState({ solid: s }); }
   renderVals() {
-    const { scrolled } = this.state;
-    const last = (i, n) => (i === n - 1 ? 'none' : '1px solid var(--line)');
-    const tenets = [
-      { num: '01', title: 'Ask first, draw later', body: 'The first version of a problem is never the real one. I spend the early hours on research, questions and constraints, because a clear brief makes the interface almost inevitable.', against: 'The opposite: a beautiful screen that answers a question nobody asked.' },
-      { num: '02', title: 'Clear beats clever', body: 'If a screen needs explaining, it is not finished. I would rather ship the obvious thing done well than the inventive thing people have to decode.', against: 'The opposite: an interface that impresses designers and confuses everyone else.' },
-      { num: '03', title: 'Build the kit, not the screen', body: 'Every decision is a precedent. Naming, spacing, states and components are designed to be reused, so the tenth screen costs less than the first.', against: 'The opposite: forty screens, thirty greys, and no way to change any of it.' },
-      { num: '04', title: 'Better with other people', body: 'Engineers, analysts and stakeholders all hold part of the answer. The best work I have done came from arguing well, early, with people who saw it differently.', against: 'The opposite: a perfect file handed over the wall, and rebuilt without you.' },
-    ];
-    const waypoints = [
-      { period: 'Apr 2025 - Aug 2026', role: 'UI/UX Designer', company: 'Madison Technologies', body: 'End-to-end web and mobile design, working with cross-functional teams and building scalable design systems.' },
-      { period: 'Jun 2023 - Mar 2025', role: 'Creative Designer', company: 'Syailendra Raya Group', body: 'Digital and print marketing design for real estate projects: campaigns, creative strategy, and visual communication.' },
-      { period: 'Apr 2023 - May 2023', role: 'UI/UX Designer', company: 'Rakamin Academy', body: 'Used research and a Design Sprint to redesign FundEx\u2019s landing page for a young audience.' },
-      { period: 'Sep 2022 - Dec 2022', role: 'UI/UX Designer', company: 'Sekawan Media', body: 'Designed and shipped 3+ websites with reusable components, presenting concepts to clients and stakeholders.' },
-      { period: 'Sep 2022 - Oct 2022', role: 'UI/UX Designer', company: 'Rakamin Academy', body: 'Redesigned Niagahoster\u2019s checkout with usability testing: 100% task completion and a 6.5 SEQ score.' },
-    ];
+    var self = this, S = this.state;
     return {
-      wordmark: this.props.wordmark ?? 'LOGO',
-      mob: !!this.state.mobile,
-      toggleMenu: () => this.setState({ menu: !this.state.menu }),
-      closeMenu: () => { if (this.state.menu) this.setState({ menu: false }); },
-      burgerDisplay: this.state.phone ? 'flex' : 'none',
-      burgerTop: this.state.phone ? (this.state.menu ? 'translateY(7px) rotate(45deg)' : 'none') : 'none',
-      burgerBot: this.state.phone ? (this.state.menu ? 'translateY(-7px) rotate(-45deg)' : 'none') : 'none',
-      burgerMidOp: this.state.phone ? (this.state.menu ? 0 : 1) : 1,
-      navLinksDisplay: this.state.phone ? (this.state.menu ? 'flex' : 'none') : 'flex',
-      navDir: this.state.phone ? 'column' : 'row',
-      navAlign: this.state.phone ? 'flex-start' : 'center',
-      navGap: this.state.phone ? '2px' : 'min(36px, 5.6vw)',
-      navItemW: this.state.phone ? '100%' : 'auto',
-      navItemMinH: this.state.phone ? '44px' : 'auto',
-      navItemAlign: this.state.phone ? 'stretch' : 'center',
-      goHome: () => { window.location.href = 'index.html'; },
-      goProjects: () => { window.location.href = 'projects.html'; },
-      goAbout: () => { window.location.href = 'about.html'; },
-      navMenuPos: this.state.phone ? 'absolute' : 'static',
-      navMenuTop: this.state.phone ? '100%' : 'auto',
-      navMenuSide: this.state.phone ? '0' : 'auto',
-      navMenuPad: this.state.phone ? '22px min(6vw, 92px) 26px' : '0',
-      toggleTheme: () => this.applyTheme(this.state.theme === 'light' ? 'dark' : 'light', true),
-      themeLabel: this.state.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme',
-      themeText: this.state.theme === 'light' ? 'Dark mode' : 'Light mode',
-      themeTextDisp: this.state.phone ? 'inline' : 'none',
-      themeBtnPad: this.state.phone ? '14px 16px' : '10px',
-      sunDisp: this.state.theme === 'light' ? 'none' : 'block',
-      moonDisp: this.state.theme === 'light' ? 'block' : 'none',
-      contactCols: this.state.mobile ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) auto',
-      contactLinksJustify: this.state.mobile ? 'start' : 'end',
-      footLetters: 'WAYFARER'.split('').map((ch, i) => ({ ch, y: this.state.footIn ? '0%' : '105%', delay: (i * 70) + 'ms' })),
-      footRef: this.footRef,
-      navMenuBg: this.state.phone ? 'var(--ink)' : 'transparent',
-      navMenuLine: this.state.phone ? '1px solid var(--line)' : 'none',
-      navMenuBlur: 'none',
-      navBlur: this.state.phone ? 'none' : 'blur(10px)',
-      footCols: this.state.mobile ? 'minmax(0, 1fr)' : '1fr auto 1fr',
-      footJustify: this.state.mobile ? 'center' : 'stretch',
-      footAlign: this.state.mobile ? 'center' : 'left',
-      footEnd: this.state.mobile ? 'center' : 'flex-end',
-      footStart: this.state.mobile ? 'center' : 'flex-start',
-      footGap: this.state.mobile ? '12px' : '14px 40px',
-      footWrap: this.state.mobile ? 'normal' : 'nowrap',
-      trueVal: true,
-      fireflies: this.fireflies,
-      navVeil: this.state.mobile ? '.9' : (scrolled ? '.86' : '0'),
-      navLine: this.state.mobile ? '.16' : (scrolled ? '.16' : '0'),
-      waypoints: waypoints.map((w, i) => ({ ...w, rule: last(i, waypoints.length) })),
-      tenets: tenets.map((t, i) => {
-        const on = this.state.tenet === i;
-        return {
-          num: t.num,
-          title: t.title,
-          rowBg: on ? 'linear-gradient(90deg, rgba(var(--gold-rgb),.09), rgba(var(--ink-rgb),.4))' : 'rgba(var(--ink-rgb),.42)',
-          spine: on ? 'var(--gold)' : 'transparent',
-          numColor: on ? 'var(--gold)' : 'var(--ash-dim)',
-          titleColor: on ? 'var(--gold-bright)' : 'var(--parchment)',
-          dot: on ? 'var(--gold)' : 'transparent',
-          glow: on ? '0 0 14px rgba(var(--gold-rgb),.75)' : '0 0 0 rgba(var(--gold-rgb),0)',
-          enter: () => { if (this.state.tenet !== i) this.setState({ tenet: i, flip: 1 }, () => { clearTimeout(this._ft); this._ft = setTimeout(() => this.setState({ flip: 0 }), 30); }); },
-        };
-      }),
-      activeNum: (tenets[this.state.tenet] || tenets[0]).num,
-      activeTitle: (tenets[this.state.tenet] || tenets[0]).title,
-      activeBody: (tenets[this.state.tenet] || tenets[0]).body,
-      activeAgainst: (tenets[this.state.tenet] || tenets[0]).against,
-      plateOp: this.state.flip ? 0 : 1,
-      plateY: this.state.flip ? '14px' : '0px',
-      sparkleSize: 9,
-      flipDeg: this.state.cardFlip ? '180deg' : '0deg',
-      flipHint: this.state.cardFlip ? 'Back to the plate' : 'Flip the card',
-      onFlip: () => this.setState((st) => ({ cardFlip: !st.cardFlip })),
-      onFlipKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.setState((st) => ({ cardFlip: !st.cardFlip })); } },
-      tiltRef: this.tiltRef,
-      shineRef: this.shineRef,
-      motes: this.motes,
-      fieldRef: this.fieldRef,
-      fieldW: this.state.field.w || 1,
-      fieldH: this.state.field.h || 1,
-      fieldBox: '0 0 ' + (this.state.field.w || 1) + ' ' + (this.state.field.h || 1),
-      links: this.edges.filter(([a, b]) => this.state.pts[a] && this.state.pts[b]).map(([a, b]) => {
-        const hot = this.state.star === a || this.state.star === b;
-        const p = this.state.pts[a], q = this.state.pts[b];
-        const edgePt = (from, to) => {
-          const dx = to.x - from.x, dy = to.y - from.y;
-          if (!dx && !dy) return { x: from.x, y: from.y };
-          const t = Math.min(dx ? (from.hw + 2) / Math.abs(dx) : Infinity, dy ? (from.hh + 2) / Math.abs(dy) : Infinity);
-          return { x: from.x + dx * t, y: from.y + dy * t };
-        };
-        const s1 = edgePt(p, q), s2 = edgePt(q, p);
-        return {
-          x1: s1.x, y1: s1.y, x2: s2.x, y2: s2.y,
-          dot1x: s1.x, dot1y: s1.y, dot2x: s2.x, dot2y: s2.y,
-          r: hot ? 2.6 : 1.8,
-          stroke: hot ? 'rgba(var(--gold-rgb),.62)' : 'rgba(var(--gold-rgb),.17)',
-          fill: hot ? 'rgba(227,192,138,.9)' : 'rgba(var(--gold-rgb),.3)',
-          dash: hot ? 'none' : '3 5',
-        };
-      }),
-      stars: this.starData.map((s, i) => {
-        const on = this.state.star === i;
-        return {
-          title: s.title,
-          body: s.body,
-          basis: s.basis,
-          offset: s.offset,
-          border: on ? 'var(--gold)' : 'var(--line)',
-          bg: on ? 'linear-gradient(180deg, rgba(var(--gold-rgb),.07), rgba(var(--ink-rgb),.35))' : 'rgba(var(--ink-rgb),.28)',
-          dot: on ? 'var(--gold)' : 'transparent',
-          glow: on ? '0 0 14px rgba(var(--gold-rgb),.75)' : '0 0 0 rgba(var(--gold-rgb),0)',
-          titleColor: on ? 'var(--gold-bright)' : 'var(--parchment)',
-          lift: on ? '-4px' : '0px',
-          max: on ? '180px' : '0px',
-          op: on ? 1 : 0,
-          enter: () => this.setState({ star: i }),
-          leave: () => this.setState({ star: -1 }),
-        };
-      }),
-      kits: [
-        { label: 'Design & prototyping', items: [{ name: 'Figma' }, { name: 'FigJam' }, { name: 'Adobe CC' }] },
-        { label: 'Method', items: [{ name: 'Design Sprint' }, { name: 'User interviews' }, { name: 'Usability testing' }, { name: 'Heuristic audit' }, { name: 'WCAG 2.1 AA' }, { name: 'Journey mapping' }] },
-        { label: 'Working with teams', items: [{ name: 'Jira' }, { name: 'Notion' }, { name: 'Slack' }, { name: 'ChatGPT' }, { name: 'Claude' }] },
-      ],
+      hdCls: S.solid ? 'hd s' : 'hd',
+      rword: ['insurance journeys.', 'clinical dashboards.', 'property super-apps.', 'digital magazines.'][S.rw], rwCls: 'ph-w w' + (S.rw % 2),
+      pcCls: S.rev ? 'pc gone' : 'pc', pbCls: S.rev ? 'pf-back on' : 'pf-back', pcLbl: 'Reveal Arfian\'s photo',
+      reveal: function () { self.setState({ rev: !self.state.rev }); },
+      setHero: function (el) { self.hero = el; },
+      setPf: function (el) { self.pf = el; },
+      tabs: this.TABS.map(function (t) { var on = t[0] === S.tab; return { label: t[1], n: t[2], cls: on ? 'on' : '', sel: on ? 'true' : 'false', go: function () { self.setState({ tab: t[0] }); } }; }),
+      jt: (function () { var t = self.TABS.filter(function (x) { return x[0] === S.tab; })[0]; return { a: t[3], b: t[4], p: t[5] }; })(),
+      isExp: S.tab === 'exp', isEdu: S.tab === 'edu', isCert: S.tab === 'cert',
+      tilt: function (e) { if (!self.pf) return; var r = e.currentTarget.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5; self.pf.style.transform = 'rotateY(' + (px * 8).toFixed(2) + 'deg) rotateX(' + (-py * 6).toFixed(2) + 'deg)'; },
+      untilt: function () { if (self.pf) self.pf.style.transform = ''; },
+      steps: this.STEPS.map(function (s, i) { var on = i === S.step; return { n: '0' + (i + 1), t: s[1], al: 'Level ' + (i + 1) + ': ' + s[1], pos: 'left: ' + self.POS[i][0] + '%; top: ' + self.POS[i][1] + 'px', cls: 'nd c' + i + (on ? ' on' : (i < S.step ? ' done' : '')), pr: on ? 'true' : 'false', go: function () { self.setState({ step: i, auto: false }); } }; }),
+      botPos: 'left: ' + this.POS[S.step][0] + '%; top: ' + this.POS[S.step][1] + 'px',
+      lit: (100 - S.step * 25).toFixed(1),
+      cur: { n: '0' + (S.step + 1), t: this.STEPS[S.step][1], d: this.STEPS[S.step][2], loot: this.STEPS[S.step][3] },
+      xp: ((S.step + 1) / 5 * 100) + '%',
+      xpLbl: ((S.step + 1) * 200) + ' / 1000',
+      prevStep: function () { self.setState({ step: (self.state.step + 4) % 5, auto: false }); },
+      nextStep: function () { self.setState({ step: (self.state.step + 1) % 5, auto: false }); },
+      kit: (function () {
+        var sd = S.seed || self.seed, rnd = function () { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; };
+        return self.KIT.map(function (k, i) { return { n: k[0], t: k[1], shape: k[3], cls: 'bx k' + i + ' rv', items: k[2].map(function (t, j) { var r = (rnd() * 14 - 7).toFixed(1); return { t: t, st: 'rotate: ' + r + 'deg', cls: 'sk' + ((j + i) % 4 === 1 ? ' dk2' : '') + ((j + i) % 3 === 2 ? ' sq' : '') }; }) }; });
+      })(),
+      shuffle: function () { self.setState({ seed: Math.floor(Math.random() * 100000) + 1 }); },
+      autoLbl: S.auto ? '❚❚ PAUSE' : '▶ PLAY',
+      toggleAuto: function () { self.setState({ auto: !self.state.auto }); }
     };
   }
 }
-
 </script>
 </body>
 </html>

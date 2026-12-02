@@ -1,701 +1,268 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>VetIT — Arfian Arya</title>
+<meta name="description" content="VetIT case study: a conceptual UX audit uncovering usability and accessibility issues, with practical redesign recommendations.">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="alternate icon" href="favicon.ico" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0A0A0A" />
+<style>x-dc{display:contents}x-dc:not(.ready){visibility:hidden}</style>
+<script src="wf-runtime.js" defer></script>
+<link rel="stylesheet" href="case.css">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/fonts.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/colors.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/typography.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/spacing.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/motion.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/effects.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/tokens/base.css">
-<link rel="stylesheet" href="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/styles.css">
-<link rel="stylesheet" href="theme.css">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script src="_ds/arcanum-design-system-2a7afc6e-2146-4e96-875d-f5aa3d720d5e/_ds_bundle.js"></script>
-<script src="night.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Gochi+Hand&amp;display=swap" />
 <style>
-  @keyframes night-fog { 0% { transform: translate3d(-5%,0,0) } 100% { transform: translate3d(5%,0,0) } }
-  :root { --ash: #D8D0C0; --ash-dim: #A39B8B; }
-  html, body { margin: 0; padding: 0; background: var(--ink); }
-  html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-snap-type: none; scroll-behavior: auto } }
-  a { color: var(--ash); text-decoration: none; }
-  a:hover { color: var(--gold-bright); }
-  @keyframes twinkle { 0%, 100% { opacity: .28 } 50% { opacity: .62 } }
-  @keyframes firefly-glow { 0%, 100% { opacity: .06; transform: scale(.75) } 38% { opacity: 1; transform: scale(1.18) } 64% { opacity: .3; transform: scale(.92) } }
-  @keyframes firefly-path { 0% { transform: translate3d(0,0,0) } 30% { transform: translate3d(22px,-16px,0) } 60% { transform: translate3d(-14px,-30px,0) } 100% { transform: translate3d(9px,-46px,0) } }
-  @keyframes forest-breathe { 0%, 100% { transform: scale(1.02) translate3d(0,0,0) } 50% { transform: scale(1.06) translate3d(-14px,8px,0) } }
-  @keyframes hint-drop { 0%, 100% { transform: translateY(0); opacity: .5 } 50% { transform: translateY(6px); opacity: 1 } }
-  @media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important } }
+body{margin:0}
+.warn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-top:28px;padding:18px 22px;border:1px solid rgba(91,63,217,.35);background:var(--redA);font-size:16px;line-height:1.6}
+.warn b{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--red)}
+.passes{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--tx)}
+.passes li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--ln);transition:background .3s,padding .4s cubic-bezier(.2,.8,.2,1)}
+.passes li:hover{background:var(--p1);padding-left:12px}
+.passes li:last-child{border-bottom:0}
+.passes b{display:block;font-family:var(--disp);font-weight:600;font-size:18px;margin-bottom:6px}
+.passes p{font-size:16px;margin:0;color:var(--mut)}
+.scr-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px}
+.scr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(18px,2.6vw,36px);margin-top:20px;align-items:start}
+.scr .fig{margin:0}
+.scr h3{font-family:var(--disp);font-weight:700;font-size:24px;margin:8px 0 10px}
+.fl{list-style:none;margin:14px 0 0;padding:0}
+.fl li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.fl li:last-child{border-bottom:0}
+.fl .n{font-family:var(--mono);font-size:12px;color:var(--red);padding-top:3px}
+.fl b{display:block;font-weight:600;font-size:16px;margin-bottom:4px}
+.fl span.t{font-size:15px;line-height:1.55;color:var(--mut)}
+.tg{display:inline-block;padding:5px 9px;font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.tg.a{background:var(--redA);color:#3B2A99;border:1px solid rgba(91,63,217,.3)}
+.tg.p{background:#E6EAFB;color:#1A30A8;border:1px solid rgba(26,48,168,.3)}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,3vw,44px);background:var(--tx);color:#fff}
+.verdict .num{font-family:var(--disp);font-weight:900;font-size:clamp(70px,10vw,150px);line-height:.85;color:#DDF58A}
+.verdict p{color:#D8D8DE;margin:0 0 12px}
+.verdict p.big{color:#fff}
+@media (max-width:1000px){.scr{grid-template-columns:minmax(0,1fr)}.verdict{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.passes li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.cmp{position:relative;overflow:hidden;border-radius:12px;background:#fff;user-select:none}
+.cmp > sc-if img,.cmp > img,.cmp img{display:block;width:100%;height:auto;border-radius:0}
+.cmp-p{position:absolute;inset:0;transition:clip-path .18s ease-out}
+.cmp-p img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.cmp-h{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#111;pointer-events:none;transition:left .18s ease-out}
+.cmp-h i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-style:normal;font-size:16px;box-shadow:0 0 0 4px #DDF58A}
+.cmp-l{position:absolute;top:12px;padding:5px 10px;border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+.cmp-l.l{left:12px;background:#111;color:#fff}.cmp-l.r{right:12px;background:#DDF58A;color:#111}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp:has(input:focus-visible) .cmp-h i{box-shadow:0 0 0 4px #5B3FD9}
+.lg .wf-mk{width:28px !important;height:28px !important;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.lg .wf-mk-eyes{transform-origin:15px 16.6px;animation:lgblink 4.2s infinite}
+@keyframes lgblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}
+.lg:hover .wf-mk{transform:rotate(-10deg) translateY(-1px)}
+.lg .wf-wm{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.035em}
+.lg .wf-wm i{font-style:normal;color:#DDF58A}
+.hd.s .lg .wf-wm i,.pg .hd .lg .wf-wm i{color:#5B3FD9}
 </style>
 </helmet>
 
-<div style="position: relative; width: 100%; background: var(--ink); font-family: Geist, system-ui, sans-serif; overflow-x: hidden">
-
-  <div style="position: fixed; inset: 0; z-index: 0; pointer-events: none">
-    <div style="position: absolute; inset: -8%; background-image: url(assets/forest.jpg); background-size: cover; background-position: 50% 40%; filter: brightness(.58) contrast(1.06); animation: forest-breathe 46s ease-in-out infinite"></div>
-    <div style="position: absolute; inset: 0; background: radial-gradient(70% 54% at 50% 40%, rgba(var(--ink-rgb),.46), rgba(var(--ink-rgb),.9) 78%), linear-gradient(180deg, rgba(var(--ink-rgb),.76), rgba(var(--ink-rgb),.5) 30%, rgba(var(--ink-rgb),.94))"></div>
-    <div data-night-depth="true" style="position: absolute; inset: 0; background: var(--ink); opacity: 0"></div>
-    <div data-night-fog="true" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0; will-change: opacity">
-      <div style="position: absolute; left: -30%; width: 160%; top: 52%; height: 42%; background: radial-gradient(30% 46% at 24% 50%, rgba(150,124,88,.06), rgba(150,124,88,0) 70%), radial-gradient(34% 40% at 66% 58%, rgba(150,124,88,.05), rgba(150,124,88,0) 70%), radial-gradient(24% 44% at 92% 46%, rgba(150,124,88,.055), rgba(150,124,88,0) 70%); animation: night-fog 80s ease-in-out infinite alternate"></div>
-      <div style="position: absolute; left: -30%; width: 160%; top: 8%; height: 36%; background: radial-gradient(28% 44% at 36% 50%, rgba(130,106,74,.045), rgba(130,106,74,0) 70%), radial-gradient(30% 40% at 78% 40%, rgba(130,106,74,.04), rgba(130,106,74,0) 70%); animation: night-fog 110s ease-in-out infinite alternate-reverse"></div>
-      <div style="position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, rgba(var(--ink-rgb),.35) 30%, rgba(var(--ink-rgb),.8) 100%)"></div>
-    </div>
-    <div style="position: absolute; inset: -14%; background: radial-gradient(44% 32% at 42% 26%, rgba(214,178,120,.10), rgba(214,178,120,0) 70%)"></div>
-    <sc-for list="{{ fireflies }}" as="f" hint-placeholder-count="12">
-      <div style="position: absolute; left: {{ f.left }}; top: {{ f.top }}; animation: firefly-path {{ f.pathDur }} ease-in-out infinite alternate; animation-delay: {{ f.delay }}">
-        <div style="width: {{ f.size }}; height: {{ f.size }}; border-radius: 50%; background: #F2DCAF; filter: blur({{ f.blur }}); box-shadow: 0 0 {{ f.halo }} rgba(227,192,138,.8), 0 0 {{ f.haloWide }} rgba(var(--gold-rgb),.4); opacity: {{ f.peak }}; animation: firefly-glow {{ f.dur }} ease-in-out infinite; animation-delay: {{ f.delay }}"></div>
-      </div>
-    </sc-for>
-    <div style="position: absolute; top: 14%; left: 12%; width: 1px; height: 1px; border-radius: 50%; background: #FFF6D6; opacity: .5; animation: twinkle 6s ease-in-out infinite; box-shadow: 0 0 0 .5px rgba(255,246,214,.6), 24vw 5vh 0 0 #FFF6D6, 44vw -2vh 0 0 rgba(255,246,214,.7), 61vw 9vh 0 0 #FFF6D6, 72vw 3vh 0 0 rgba(255,246,214,.55), 14vw 28vh 0 0 rgba(255,246,214,.7), 36vw 40vh 0 0 #FFF6D6, 50vw 22vh 0 0 rgba(255,246,214,.5), 66vw 46vh 0 0 rgba(255,246,214,.8), 79vw 32vh 0 0 #FFF6D6, 6vw 54vh 0 0 rgba(255,246,214,.6), 30vw 65vh 0 0 rgba(255,246,214,.75), 55vw 60vh 0 0 #FFF6D6, 74vw 70vh 0 0 rgba(255,246,214,.5), 20vw 76vh 0 0 rgba(255,246,214,.65), 46vw 82vh 0 0 #FFF6D6"></div>
+<div class="pg t-vetit" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="{{ hdCls }}">
+  <input type="checkbox" id="mn-t" class="mn-t" aria-label="Menu" aria-controls="mn-p" />
+  <div class="wrap hd-in">
+    <a class="lg" href="index.html" aria-label="Wayfarer, home"><svg class="wf-mk" viewBox="0 0 30 30" aria-hidden="true"><path d="M19.5 7.2 Q26.5 1.8 27.6 9.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4.5 19.5 C4.5 5.5 25.5 5.5 25.5 19.5 C21.8 25.4 8.2 25.4 4.5 19.5 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><g class="wf-mk-eyes"><circle cx="12.3" cy="16.6" r="2" fill="currentColor"/><circle cx="17.7" cy="16.6" r="2" fill="currentColor"/></g><path d="M7.5 25.6 Q15 29.4 22.5 25.6" fill="none" stroke="#5B3FD9" stroke-width="2.6" stroke-linecap="round"/></svg><span class="wf-wm">Wayfarer<i>.</i></span></a>
+    <nav aria-label="Primary"><ul class="nv"><li><a href="index.html">Home</a></li><li><a class="cur" href="projects.html">Project</a></li><li><a href="about.html">Profile</a></li></ul></nav>
+    <div class="hd-b"><a class="cta lt" href="mailto:arfianarya@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div>
+    <label class="mn-b" for="mn-t" aria-label="Open menu"><i></i><i></i></label>
   </div>
+  <span class="prog" ref="{{ setProg }}" aria-hidden="true"></span>
+  <div class="mn-p" id="mn-p"><ul><li><a href="index.html"><span>01</span>Home<em aria-hidden="true">↗</em></a></li><li><a class="cur" href="projects.html"><span>02</span>Project<em aria-hidden="true">↗</em></a></li><li><a href="about.html"><span>03</span>Profile<em aria-hidden="true">↗</em></a></li></ul><div class="mn-f"><a href="mailto:arfianarya@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div></div><label class="mn-x" for="mn-t" aria-hidden="true"></label>
+</header>
 
-  <div style="position: fixed; top: 0; left: 0; right: 0; z-index: 12; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px min(6vw, 92px); background: rgba(var(--ink-rgb),{{ navVeil }}); backdrop-filter: {{ navBlur }}; border-bottom: 1px solid rgba(var(--gold-rgb),{{ navLine }}); transition: background 400ms ease, border-color 400ms ease">
-    <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: var(--parchment)" style-hover="color: var(--gold-bright)">
-      <img src="assets/wordmark.png" alt="Wayfarer" decoding="async" style="display: block; height: clamp(22px, 6vw, 30px); width: auto">
-    </a>
-    <button type="button" onClick="{{ toggleMenu }}" aria-label="Menu" style="display: {{ burgerDisplay }}; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -10px; padding: 0; background: none; border: 0; cursor: pointer">
-      <span style="display: block; width: 22px; height: 1px; background: var(--gold); transform: {{ burgerTop }}; transition: transform 300ms cubic-bezier(.4,0,.2,1)"></span>
-      <span style="display: block; width: 22px; height: 1px; background: var(--gold); opacity: {{ burgerMidOp }}; transition: opacity 180ms ease"></span>
-      <span style="display: block; width: 22px; height: 1px; background: var(--gold); transform: {{ burgerBot }}; transition: transform 300ms cubic-bezier(.4,0,.2,1)"></span>
-    </button>
-    <div onClick="{{ closeMenu }}" style="display: {{ navLinksDisplay }}; flex-direction: {{ navDir }}; align-items: {{ navAlign }}; gap: {{ navGap }}; position: {{ navMenuPos }}; top: {{ navMenuTop }}; left: {{ navMenuSide }}; right: {{ navMenuSide }}; padding: {{ navMenuPad }}; background: {{ navMenuBg }}; border-bottom: {{ navMenuLine }}; backdrop-filter: {{ navMenuBlur }}">
-      <div data-nav-item="true" onClick="{{ goHome }}" style="display: flex; align-items: {{ navItemAlign }}; cursor: pointer; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.NavLink" href="index.html" hint-size="60px,18px">Home</x-import>
-      </div>
-      <div data-nav-item="true" onClick="{{ goProjects }}" style="display: flex; align-items: {{ navItemAlign }}; cursor: pointer; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.NavLink" href="projects.html" active="{{ trueVal }}" hint-size="70px,18px">Projects</x-import>
-      </div>
-      <div data-nav-item="true" onClick="{{ goAbout }}" style="display: flex; align-items: {{ navItemAlign }}; cursor: pointer; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.NavLink" href="about.html" hint-size="80px,18px">About Me</x-import>
-      </div>
-      <div style="display: flex; align-items: {{ navItemAlign }}; width: {{ navItemW }}; min-height: {{ navItemMinH }}">
-        <button type="button" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="display: flex; align-items: center; gap: 12px; width: {{ navItemW }}; padding: {{ themeBtnPad }}; background: none; border: 0; font: 600 14px/1.2 var(--font-body); letter-spacing: .02em; color: var(--parchment); cursor: pointer; transition: color 150ms ease" style-hover="color: var(--gold-bright)">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="display: {{ sunDisp }}; flex: none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: {{ moonDisp }}; flex: none"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
-          <span style="display: {{ themeTextDisp }}">{{ themeText }}</span>
-        </button>
-      </div>
+<main id="main">
+<section class="wrap ch">
+  <div class="ch-g">
+  <h1 class="ttl">Uncovering a better experience.</h1>
+    <div class="ch-r">
+    <p class="sub">A focused UX audit uncovering usability and accessibility issues across the VetIT experience, with practical recommendations to create a clearer, more efficient and user-friendly system.</p>
+      <div class="stks" aria-label="Key numbers"><span class="stk s0"><b>30/30</b><span>users preferred the redesign</span></span><span class="stk s1"><b>8</b><span>audit passes</span></span></div>
     </div>
   </div>
+</section>
+<div class="cover-x"><figure class="cover" style="margin-left: 0; margin-right: 0; margin-bottom: 0"><img src="assets/vetit/cover-wide.jpg" alt="VetIT platform screens" decoding="async" /></figure></div>
+<section class="wrap pinfo" aria-labelledby="pi-t">
+  <h2 class="mi" id="pi-t">Project information</h2>
+  <div class="meta"><div><span class="pl">Client</span><b>VetIT</b></div><div><span class="pl">Type</span><b>UX audit · SaaS</b></div><div><span class="pl">Year</span><b>2026</b></div><div><span class="pl">Role</span><b>UI/UX Designer</b></div></div>
+  <div class="warn"><span class="role-wf" aria-hidden="true"><span class="rw-fig"><svg viewBox="0 0 60 66"><rect x="5" y="30" width="15" height="22" rx="5" fill="#FFC7A3"></rect><rect x="8" y="36" width="9" height="6" rx="2" fill="#E89F74"></rect><path d="M17 34 Q30 26 43 34 L47 60 Q30 66 13 60 Z" fill="#D8CCFF"></path><ellipse  cx="23" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><ellipse  cx="37" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><line x1="50" y1="12" x2="53" y2="64" stroke="#C9A27A" stroke-width="3" stroke-linecap="round"></line><circle cx="50" cy="10" r="4.5" fill="#DDF58A"></circle><circle cx="51" cy="40" r="3.5" fill="#F4F4F4"></circle><path d="M36 14 Q48 2 52 14 Q46 13 42 18 Z" fill="#F4F4F4"></path><path d="M12 32 C12 9 48 9 48 32 C42 40 18 40 12 32 Z" fill="#F4F4F4"></path><ellipse cx="30" cy="28" rx="11" ry="8.5" fill="#151517"></ellipse><g class="rw-eyes"><circle cx="26" cy="28" r="2.6" fill="#BDEBF7"></circle><circle cx="34" cy="28" r="2.6" fill="#BDEBF7"></circle></g><path d="M17 37 Q30 44 43 37 L43 41 Q30 48 17 41 Z" fill="#DDF58A"></path><path d="M38 41 L42 51 L36 49 Z" fill="#DDF58A"></path></svg></span><span class="rw-say">Quick heads-up!</span></span><b>! NOTICE</b><span>This is a conceptual project, not an official redesign of the VetIT website. The aim was to identify potential usability issues and propose simplified solutions. Undertaken by a team of six UI/UX designers, the initiative was carried out purely for learning and skill development.</span></div>
+</section>
 
-  <div style="position: fixed; top: 50%; right: {{ railRight }}; z-index: 11; transform: translateY(-50%); display: {{ railDisplay }}; flex-direction: column; align-items: flex-end; gap: 2px; pointer-events: none; opacity: {{ railOp }}; transition: opacity 600ms ease">
-    <sc-for list="{{ pageNav }}" as="p" hint-placeholder-count="12">
-      <div onClick="{{ p.go }}" title="{{ p.label }}" style="position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 12px; height: 22px; padding-left: 14px; pointer-events: auto; cursor: pointer; color: {{ p.color }}; transition: color 300ms cubic-bezier(.4,0,.2,1)" style-hover="color: var(--gold-bright)">
-        <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; position: absolute; right: 46px; opacity: {{ p.labelOp }}; transform: translateX({{ p.labelX }}); pointer-events: none; transition: opacity 300ms cubic-bezier(.4,0,.2,1), transform 300ms cubic-bezier(.4,0,.2,1)">{{ p.label }}</span>
-        <span style="display: {{ p.numDisplay }}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .1em; opacity: {{ p.numOp }}; transition: opacity 300ms cubic-bezier(.4,0,.2,1)">{{ p.num }}</span>
-        <span style="width: {{ p.tick }}; height: 1px; background: currentColor; transition: width 300ms cubic-bezier(.4,0,.2,1)"></span>
+<div class="wrap cb">
+  <nav class="toc" aria-label="Table of content"><div class="toc-hd"><p class="toc-h">Table of Content</p><span class="toc-c">01 / 04</span></div><span class="toc-bar" aria-hidden="true"><i></i></span><a href="#lenses"><span class="te">Method</span><span class="tt">Four lenses</span><i aria-hidden="true">↘</i></a><a href="#passes"><span class="te">Process</span><span class="tt">Eight passes over the same system</span><i aria-hidden="true">↘</i></a><a href="#screens"><span class="te">Screen by screen</span><span class="tt">Audit vs. proposal</span><i aria-hidden="true">↘</i></a><a href="#verdict"><span class="te">The verdict</span><span class="tt">Validated</span><i aria-hidden="true">↘</i></a></nav>
+  <div>
+    <section id="lenses" class="cs rv">
+      <span class="mono red">Method</span>
+      <h2>Four <span class="h2g">lenses</span></h2>
+      <p>VetIT is a veterinary practice management platform: appointments, clients, tasks, stock and accounting in one workspace. Rather than reacting to what looked wrong, we audited it through four deliberate lenses, then synthesised the findings into recommendations and redesign concepts.</p>
+      <div class="cards k-lens">
+        <div class="cd"><span class="mono red">LENS A</span><h3>Layout pattern audit</h3><p>Structural grids and responsiveness: how the interface holds together, and where the underlying grid stops holding.</p></div>
+        <div class="cd"><span class="mono red">LENS B</span><h3>Interaction &amp; UI quality</h3><p>Visual hierarchy, system polish and microcopy clarity: the details that decide whether an interface feels trustworthy.</p></div>
+        <div class="cd"><span class="mono red">LENS C</span><h3>Heuristics &amp; laws of UX</h3><p>Nielsen's ten usability heuristics alongside Hick's Law and Fitts's Law, used to find cognitive friction and improve decision time and touch ergonomics.</p></div>
+        <div class="cd"><span class="mono red">LENS D</span><h3>Accessibility benchmark</h3><p>WCAG 2.1 Level AA compliance, resolving contrast and occlusion failures before synthesising everything into recommendations.</p></div>
       </div>
-    </sc-for>
-  </div>
+    </section>
 
-  <section data-screen-label="Case hero" style="position: relative; z-index: 2; scroll-snap-align: start; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 min(6vw, 92px) 16vh; max-width: 1400px; margin: 0 auto">
-    <div data-reveal="true" style="display: flex; flex-direction: column; gap: 20px">
-      <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="320px,14px">UX Audit · SaaS Platform · 2026</x-import>
-      <h1 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(40px, 7.4vmin, 116px); line-height: 1.0; letter-spacing: -.015em; color: var(--parchment); text-wrap: balance">VetIT — <span style="color: var(--gold)">Uncovering a Better Experience</span></h1>
-      <p style="margin: 0; max-width: 58ch; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.66; color: var(--ash); text-wrap: pretty">A focused UX audit uncovering usability and accessibility issues across the VetIT experience, with practical recommendations to create a clearer, more efficient, and user-friendly system.</p>
-    </div>
-    <div style="display: flex; align-items: center; gap: 10px; margin-top: 8vh">
-      <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash-dim)">Read the case</span>
-      <span style="width: 1px; height: 18px; background: linear-gradient(180deg, var(--gold-dim), transparent); animation: hint-drop 2.6s ease-in-out infinite"></span>
-    </div>
-  </section>
+    <section id="passes" class="cs rv">
+      <span class="mono red">Process</span>
+      <h2>Eight passes over <span class="h2g">the same system</span></h2>
+      <ol class="passes">
+        <li><span class="mono red">PASS 01</span><div><b>Understanding the existing experience</b><p>We started by getting familiar with the VetIT system, reviewing the existing screens and workflows to understand how the product currently worked and what users were expected to do.</p></div></li>
+        <li><span class="mono red">PASS 02</span><div><b>Mapping the user experience</b><p>We mapped the key workflows and navigation paths to understand how different parts of the system connected, while identifying areas where users might experience unnecessary steps or confusion.</p></div></li>
+        <li><span class="mono red">PASS 03</span><div><b>Extraction</b><p>With the structure in place, we examined how information was arranged on each screen, identified the layout patterns in use, and looked for areas where the structure could better support readability and usability.</p></div></li>
+        <li><span class="mono red">PASS 04</span><div><b>Looking beyond the layout</b><p>We evaluated interaction patterns, branding, consistency, content hierarchy and overall UI quality, considering how these elements affected usability.</p></div></li>
+        <li><span class="mono red">PASS 05</span><div><b>Testing against usability principles</b><p>We tested the experience against Nielsen's 10 Usability Heuristics, using each principle as a lens to identify usability issues and their potential impact.</p></div></li>
+        <li><span class="mono red">PASS 06</span><div><b>Making the experience more accessible</b><p>We evaluated the interface against WCAG 2.1 Level AA: contrast, labels, touch targets, keyboard interaction and information clarity.</p></div></li>
+        <li><span class="mono red">PASS 07</span><div><b>Connecting problems to UX principles</b><p>We applied selected Laws of UX to understand why certain decisions created friction: Hick's Law, Fitts's Law, Jakob's Law and Cognitive Load.</p></div></li>
+        <li><span class="mono red">PASS 08</span><div><b>Turning findings into improvements</b><p>Finally, we turned our findings into actionable recommendations, balancing quick wins with longer-term improvements to make VetIT clearer, more efficient and easier to use.</p></div></li>
+      </ol>
+    </section>
 
-  <section id="overview" data-screen-label="Cover" style="position: relative; z-index: 2; scroll-snap-align: start; height: 100vh; box-sizing: border-box; display: flex; align-items: center">
-    <div data-reveal="true" style="display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 5vh; width: 100%; height: 100%; box-sizing: border-box; max-width: 1400px; margin: 0 auto; padding: 7vh min(6vw, 92px)">
-      <div style="position: relative; min-height: 0; height: 100%; max-width: 100%; aspect-ratio: 16 / 8.4; justify-self: center; border: 1px solid var(--line-strong); background: radial-gradient(70% 90% at 50% 30%, rgba(var(--gold-rgb),.09), rgba(var(--ink-rgb),0) 72%), linear-gradient(180deg, var(--ink-raised), var(--ink)); overflow: hidden">
-        <img src="assets/vetit/cover-wide.png" alt="VetIT platform screens" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
+    <section id="screens" class="cs rv">
+      <span class="mono red">Screen by screen</span>
+      <h2>Audit <span class="h2g">vs. proposal</span></h2>
+      <p>Pick a screen, then switch between the audit of the current system and our redesign proposal.</p>
+      <div class="scr-bar">
+        <div class="seg" role="group" aria-label="Screen"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" class="{{ t.cls }}" aria-pressed="{{ t.pr }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for></div>
+        <div class="seg" role="group" aria-label="View"><button type="button" class="{{ aCls }}" aria-pressed="{{ aPr }}" onClick="{{ showA }}">Audit</button><button type="button" class="{{ pCls }}" aria-pressed="{{ pPr }}" onClick="{{ showP }}">Proposal</button></div>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2.6vw, 32px)">
-        <sc-for list="{{ meta }}" as="m" hint-placeholder-count="3">
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(16px, 4.2vw, 25px); color: var(--gold)">{{ m.label }}</span>
-            <span style="font-size: clamp(11.5px, 3.1vw, 24px); font-weight: 600; white-space: nowrap; color: var(--parchment)">{{ m.value }}</span>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section data-screen-label="Disclaimer" style="position: relative; z-index: 2; scroll-snap-align: start; min-height: 100vh; box-sizing: border-box; display: flex; align-items: center">
-    <div data-reveal="true" style="display: flex; flex-wrap: wrap; align-items: center; gap: 34px 48px; width: 100%; max-width: 1400px; margin: 0 auto; padding: 10vh min(6vw, 92px)">
-      <div style="flex: none; display: flex; align-items: center; justify-content: center; width: 78px; height: 78px; border: 1px solid var(--gold-dim); border-radius: 50%; box-shadow: 0 0 40px rgba(var(--gold-rgb),.18) inset, 0 0 26px rgba(var(--gold-rgb),.12)">
-        <span style="font-family: 'Libertinus Serif Display', serif; font-size: 40px; line-height: 1; color: var(--gold)">!</span>
-      </div>
-      <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold)">Disclaimer</span>
-        <p style="margin: 0; max-width: 68ch; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">This is a conceptual project, not an official redesign of the VetIT website. The aim was to identify potential usability issues and propose simplified solutions. Undertaken by a team of six UI/UX designers, the initiative was carried out purely for learning and skill development.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="lenses" data-screen-label="The Audit" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 7vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 18px; max-width: 62ch">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="300px,14px">How We Looked</x-import>
-        <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 62px); line-height: 1.06; color: var(--parchment)">Four <span style="font-style: italic; color: var(--gold)">lenses</span> on one system.</h2>
-        <p style="margin: 0; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">VetIT is a veterinary practice management platform: appointments, clients, tasks, stock, and accounting in one workspace. Rather than reacting to what looked wrong, we audited it through four deliberate lenses, then synthesised the findings into recommendations and redesign concepts.</p>
-      </div>
-
-      <div data-reveal="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1px">
-        <sc-for list="{{ lenses }}" as="l" hint-placeholder-count="4">
-          <div style="display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; outline: 1px solid var(--line); transition: background 250ms cubic-bezier(.4,0,.2,1)" style-hover="background: rgba(var(--gold-rgb),.05)">
-            <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-dim)">{{ l.key }}</span>
-            <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(21px, 1.8vw, 27px); line-height: 1.14; color: var(--parchment)">{{ l.title }}</span>
-            <p style="margin: 0; font-size: 14px; line-height: 1.66; color: var(--ash); text-wrap: pretty">{{ l.body }}</p>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="process" data-screen-label="The Process" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 6vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 18px; max-width: 62ch">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="300px,14px">The Process</x-import>
-        <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(30px, 3.2vw, 54px); line-height: 1.06; color: var(--parchment)">Eight <span style="font-style: italic; color: var(--gold)">passes</span> over the same system.</h2>
-      </div>
-      <div data-reveal="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); grid-auto-flow: {{ procFlow }}; grid-template-rows: {{ procRows }}; gap: 0 64px">
-        <sc-for list="{{ process }}" as="p" hint-placeholder-count="8">
-          <div onMouseEnter="{{ p.enter }}" onMouseLeave="{{ p.leave }}" style="display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: baseline; gap: 0 18px; padding: 22px 0; border-bottom: {{ p.rule }}; cursor: default; transition: background 250ms cubic-bezier(.4,0,.2,1)" style-hover="background: rgba(var(--gold-rgb),.045)">
-            <span style="grid-row: span 2; font-family: 'Libertinus Serif Display', serif; font-size: 30px; line-height: 1; color: var(--gold-dim)">{{ p.num }}</span>
-            <span style="font-size: clamp(16px, 1.4vw, 20px); font-weight: 600; letter-spacing: .01em; color: var(--parchment)">{{ p.title }}</span>
-            <div style="overflow: hidden; max-height: {{ p.detailMax }}; opacity: {{ p.detailOp }}; transition: max-height 420ms cubic-bezier(.16,1,.3,1), opacity 300ms ease">
-              <p style="margin: 12px 0 4px; padding-right: 24px; max-width: 54ch; font-size: 14px; line-height: 1.68; color: var(--ash); text-wrap: pretty">{{ p.body }}</p>
+      <div class="scr">
+        <figure class="fig" style="margin: 0">
+          <div class="cmp">
+            <sc-if value="{{ k2.dash }}" hint-placeholder-val="{{ true }}"><img src="assets/vetit/dash-a.png" alt="VetIT Dashboard, current design" decoding="async" /></sc-if>
+            <sc-if value="{{ k2.appt }}" hint-placeholder-val="{{ false }}"><img src="assets/vetit/appt-a.png" alt="VetIT Appointments, current design" decoding="async" /></sc-if>
+            <sc-if value="{{ k2.client }}" hint-placeholder-val="{{ false }}"><img src="assets/vetit/client-a.png" alt="VetIT Add New Client, current design" decoding="async" /></sc-if>
+            <sc-if value="{{ k2.tasks }}" hint-placeholder-val="{{ false }}"><img src="assets/vetit/tasks-a.png" alt="VetIT Tasks, current design" decoding="async" /></sc-if>
+            <div class="cmp-p" style="clip-path: inset(0 0 0 {{ cmpPos }})">
+              <sc-if value="{{ k2.dash }}" hint-placeholder-val="{{ true }}"><img src="assets/vetit/dash-p.png" alt="VetIT Dashboard, proposed redesign" decoding="async" /></sc-if>
+              <sc-if value="{{ k2.appt }}" hint-placeholder-val="{{ false }}"><img src="assets/vetit/appt-p.png" alt="VetIT Appointments, proposed redesign" decoding="async" /></sc-if>
+              <sc-if value="{{ k2.client }}" hint-placeholder-val="{{ false }}"><img src="assets/vetit/client-p.png" alt="VetIT Add New Client, proposed redesign" decoding="async" /></sc-if>
+              <sc-if value="{{ k2.tasks }}" hint-placeholder-val="{{ false }}"><img src="assets/vetit/tasks-p.png" alt="VetIT Tasks, proposed redesign" decoding="async" /></sc-if>
             </div>
+            <span class="cmp-h" style="left: {{ cmpPos }}" aria-hidden="true"><i>↔</i></span>
+            <span class="cmp-l l" aria-hidden="true">Current</span><span class="cmp-l r" aria-hidden="true">Proposal</span>
+            <button type="button" class="cmp-zoom" aria-label="View current and proposal screens">⤢ View</button>
+            <input type="range" min="0" max="100" step="1" value="{{ cmpV }}" onInput="{{ cmpIn }}" aria-label="Drag to compare the current design with the proposal" />
           </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="dashboard" data-screen-label="Dashboard" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 5vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 16px">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="340px,14px">Screen by Screen</x-import>
-        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px">
-          <div style="display: flex; align-items: baseline; gap: 20px">
-            <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .18em; color: var(--gold-dim)">01</span>
-            <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3vw, 50px); line-height: 1.06; color: var(--gold)">Dashboard</h2>
-          </div>
-          <div style="display: flex; align-items: center; gap: 1px; background: var(--line)">
-            <span onClick="{{ dashSetAudit }}" style="padding: 11px 20px; background: {{ dashAuditBg }}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: {{ dashAuditFg }}; cursor: pointer; transition: background 250ms cubic-bezier(.4,0,.2,1), color 250ms cubic-bezier(.4,0,.2,1)">Audit</span>
-            <span onClick="{{ dashSetProp }}" style="padding: 11px 20px; background: {{ dashPropBg }}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: {{ dashPropFg }}; cursor: pointer; transition: background 250ms cubic-bezier(.4,0,.2,1), color 250ms cubic-bezier(.4,0,.2,1)">Proposal</span>
-          </div>
-        </div>
-        <p style="margin: 0; max-width: 74ch; font-size: 15px; line-height: 1.7; color: var(--ash); text-wrap: pretty">The daily overview: waiting times, practice notes, lab tests, tasks, and debt in one grid. Six panels competing for the same glance.</p>
-      </div>
-
-      <div data-reveal="true" style="width: 100%">
-        <img src="{{ dashSrc }}" alt="VetIT dashboard" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto">
-      </div>
-
-      <div data-reveal="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 56px">
-        <sc-for list="{{ dashRows }}" as="r" hint-placeholder-count="4">
-          <div style="display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px 16px; padding: 22px 0; border-top: {{ r.rule }}">
-            <span style="grid-row: span 2; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; line-height: 1.5; color: {{ r.tone }}">{{ r.num }}</span>
-            <span style="font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--parchment)">{{ r.title }}</span>
-            <p style="margin: 0; max-width: 54ch; font-size: 14px; line-height: 1.66; color: var(--ash); text-wrap: pretty">{{ r.body }}</p>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="appointments" data-screen-label="Appointments" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 5vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 16px">
-        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px">
-          <div style="display: flex; align-items: baseline; gap: 20px">
-            <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .18em; color: var(--gold-dim)">02</span>
-            <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3vw, 50px); line-height: 1.06; color: var(--gold)">Appointments</h2>
-          </div>
-          <div style="display: flex; align-items: center; gap: 1px; background: var(--line)">
-            <span onClick="{{ apptSetAudit }}" style="padding: 11px 20px; background: {{ apptAuditBg }}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: {{ apptAuditFg }}; cursor: pointer; transition: background 250ms cubic-bezier(.4,0,.2,1), color 250ms cubic-bezier(.4,0,.2,1)">Audit</span>
-            <span onClick="{{ apptSetProp }}" style="padding: 11px 20px; background: {{ apptPropBg }}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: {{ apptPropFg }}; cursor: pointer; transition: background 250ms cubic-bezier(.4,0,.2,1), color 250ms cubic-bezier(.4,0,.2,1)">Proposal</span>
-          </div>
-        </div>
-        <p style="margin: 0; max-width: 74ch; font-size: 15px; line-height: 1.7; color: var(--ash); text-wrap: pretty">Eleven pages of calendars, timelines, and a day book: the busiest surface in the product, and the one carrying the most duplicated function.</p>
-      </div>
-
-      <div data-reveal="true" style="width: 100%">
-        <img src="{{ apptSrc }}" alt="VetIT appointments calendar" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto">
-      </div>
-
-      <div data-reveal="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 56px">
-        <sc-for list="{{ apptRows }}" as="r" hint-placeholder-count="5">
-          <div style="display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px 16px; padding: 22px 0; border-top: {{ r.rule }}">
-            <span style="grid-row: span 2; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; line-height: 1.5; color: {{ r.tone }}">{{ r.num }}</span>
-            <span style="font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--parchment)">{{ r.title }}</span>
-            <p style="margin: 0; max-width: 54ch; font-size: 14px; line-height: 1.66; color: var(--ash); text-wrap: pretty">{{ r.body }}</p>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="client" data-screen-label="Add New Client" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 5vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 16px">
-        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px">
-          <div style="display: flex; align-items: baseline; gap: 20px">
-            <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .18em; color: var(--gold-dim)">03</span>
-            <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3vw, 50px); line-height: 1.06; color: var(--gold)">Add New Client</h2>
-          </div>
-          <div style="display: flex; align-items: center; gap: 1px; background: var(--line)">
-            <span onClick="{{ clientSetAudit }}" style="padding: 11px 20px; background: {{ clientAuditBg }}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: {{ clientAuditFg }}; cursor: pointer; transition: background 250ms cubic-bezier(.4,0,.2,1), color 250ms cubic-bezier(.4,0,.2,1)">Audit</span>
-            <span onClick="{{ clientSetProp }}" style="padding: 11px 20px; background: {{ clientPropBg }}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: {{ clientPropFg }}; cursor: pointer; transition: background 250ms cubic-bezier(.4,0,.2,1), color 250ms cubic-bezier(.4,0,.2,1)">Proposal</span>
-          </div>
-        </div>
-        <p style="margin: 0; max-width: 74ch; font-size: 15px; line-height: 1.7; color: var(--ash); text-wrap: pretty">Fourteen pages and six steps to register one client: the longest single flow in the audit, and the clearest candidate for compression.</p>
-      </div>
-
-      <div data-reveal="true" style="width: 100%">
-        <img src="{{ clientSrc }}" alt="VetIT add new client flow" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto">
-      </div>
-
-      <div data-reveal="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 56px">
-        <sc-for list="{{ clientRows }}" as="r" hint-placeholder-count="4">
-          <div style="display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px 16px; padding: 22px 0; border-top: {{ r.rule }}">
-            <span style="grid-row: span 2; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; line-height: 1.5; color: {{ r.tone }}">{{ r.num }}</span>
-            <span style="font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--parchment)">{{ r.title }}</span>
-            <p style="margin: 0; max-width: 54ch; font-size: 14px; line-height: 1.66; color: var(--ash); text-wrap: pretty">{{ r.body }}</p>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="tasks" data-screen-label="Tasks" style="position: relative; z-index: 2; scroll-snap-align: start">
-    <div style="display: flex; flex-direction: column; gap: 5vh; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div data-reveal="true" style="display: flex; flex-direction: column; gap: 16px">
-        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px">
-          <div style="display: flex; align-items: baseline; gap: 20px">
-            <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .18em; color: var(--gold-dim)">04</span>
-            <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(28px, 3vw, 50px); line-height: 1.06; color: var(--gold)">Tasks</h2>
-          </div>
-          <div style="display: flex; align-items: center; gap: 1px; background: var(--line)">
-            <span onClick="{{ tasksSetAudit }}" style="padding: 11px 20px; background: {{ tasksAuditBg }}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: {{ tasksAuditFg }}; cursor: pointer; transition: background 250ms cubic-bezier(.4,0,.2,1), color 250ms cubic-bezier(.4,0,.2,1)">Audit</span>
-            <span onClick="{{ tasksSetProp }}" style="padding: 11px 20px; background: {{ tasksPropBg }}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: {{ tasksPropFg }}; cursor: pointer; transition: background 250ms cubic-bezier(.4,0,.2,1), color 250ms cubic-bezier(.4,0,.2,1)">Proposal</span>
-          </div>
-        </div>
-        <p style="margin: 0; max-width: 74ch; font-size: 15px; line-height: 1.7; color: var(--ash); text-wrap: pretty">A three-column board carrying the team's workload, where colour was doing all the work that hierarchy should have been doing.</p>
-      </div>
-
-      <div data-reveal="true" style="width: 100%">
-        <img src="{{ tasksSrc }}" alt="VetIT task board" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto">
-      </div>
-
-      <div data-reveal="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 56px">
-        <sc-for list="{{ tasksRows }}" as="r" hint-placeholder-count="5">
-          <div style="display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px 16px; padding: 22px 0; border-top: {{ r.rule }}">
-            <span style="grid-row: span 2; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; line-height: 1.5; color: {{ r.tone }}">{{ r.num }}</span>
-            <span style="font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--parchment)">{{ r.title }}</span>
-            <p style="margin: 0; max-width: 54ch; font-size: 14px; line-height: 1.66; color: var(--ash); text-wrap: pretty">{{ r.body }}</p>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="verdict" data-screen-label="The Verdict" style="position: relative; z-index: 2; scroll-snap-align: start; min-height: 100vh; box-sizing: border-box; display: flex; align-items: center">
-    <div data-reveal="true" style="display: flex; flex-direction: column; gap: 40px; width: 100%; max-width: 1400px; margin: 0 auto; padding: 12vh min(6vw, 92px)">
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="220px,14px">The Verdict</x-import>
-        <span style="font-family: 'Libertinus Serif Display', serif; font-size: clamp(72px, 12vmin, 190px); line-height: .9; letter-spacing: -.02em; color: var(--gold)">30/30</span>
-        <span style="font-size: clamp(15px, 1.3vw, 19px); color: var(--parchment)">Existing VetIT users preferred the redesign</span>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px 56px; max-width: 1120px; margin: 0 auto">
-        <p style="margin: 0; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">Participants consistently described the redesign as easier to navigate, less cognitively demanding, and a better overall experience. These were reported impressions rather than directly measured outcomes, but the consistency of the feedback reinforced the direction.</p>
-        <p style="margin: 0; font-size: 16px; line-height: 1.72; color: var(--ash); text-wrap: pretty">Participants who used the current system first were naturally slower when moving to the redesign. The preference held regardless of the order in which they used the two systems.</p>
-      </div>
-      <p style="margin: 0; max-width: 62ch; align-self: center; text-align: center; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ash-dim)">Conceptual academic project · Not affiliated with or endorsed by VetIT</p>
-    </div>
-  </section>
-
-  <section ref="{{ footRef }}" data-screen-label="Case footer" style="position: relative; z-index: 3; scroll-snap-align: start; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: linear-gradient(180deg, rgba(var(--ink-rgb),0) 0%, rgba(var(--ink-rgb),.35) 18%, rgba(var(--ink-rgb),.7) 42%, rgba(var(--ink-rgb),.92) 68%, var(--ink) 100%)">
-
-    <div style="position: relative; display: grid; grid-template-columns: {{ contactCols }}; align-items: end; gap: 48px 64px; padding: 18vh min(6vw, 92px) 9vh">
-      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px; max-width: 760px">
-        <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Eyebrow" hint-size="280px,14px">Open to the next chapter</x-import>
-        <h2 style="margin: 0; font-family: 'Libertinus Serif Display', serif; font-weight: 400; font-size: clamp(34px, 4.6vw, 84px); line-height: 1.02; letter-spacing: -.015em; color: var(--parchment); text-wrap: balance">Let&#8217;s draw <span style="font-style: italic; color: var(--gold)">the next card</span> together.</h2>
-        <p style="margin: 0; max-width: 52ch; font-size: 17px; line-height: 1.68; color: var(--ash); text-wrap: pretty">Available for full-time Product Design roles, looking for a team where research, systems and craft are treated as the same job.</p>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 6px">
-          <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Button" href="mailto:arfianarya@gmail.com" hint-size="140px,42px">Email me</x-import>
-          <x-import component-from-global-scope="ArcanumDesignSystem_2a7afc.Button" variant="secondary" href="https://drive.google.com/drive/folders/1DG2bW8UIH0rnfBa0PBrw7l_vZZI6qqZW?usp=sharing" target="_blank" rel="noopener" hint-size="140px,42px">Download CV</x-import>
+          <figcaption>{{ cap }} · drag to compare, or tap View to see both full size</figcaption>
+        </figure>
+        <div aria-live="polite">
+          <span class="{{ tagCls }}">{{ tagLbl }}</span>
+          <h3>{{ scr.title }}</h3>
+          <p style="font-size: 16px">{{ scr.intro }}</p>
+          <ul class="fl"><sc-for list="{{ items }}" as="i" hint-placeholder-count="4"><li><span class="n">{{ i.n }}</span><div><b>{{ i.t }}</b><span class="t">{{ i.b }}</span></div></li></sc-for></ul>
         </div>
       </div>
-      <nav aria-label="Elsewhere" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; justify-self: {{ contactLinksJustify }}">
-        <span style="padding-bottom: 8px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash-dim)">Elsewhere</span>
-        <a href="https://www.linkedin.com/in/arfianarya/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; font-family: 'Libertinus Serif Display', serif; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; color: var(--parchment); transition: color 250ms ease" style-hover="color: var(--gold-bright)">LinkedIn <span aria-hidden="true" style="font-size: .7em; color: var(--gold)">&#8599;</span></a>
-        <a href="https://www.behance.net/arfianarya8a40" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; font-family: 'Libertinus Serif Display', serif; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; color: var(--parchment); transition: color 250ms ease" style-hover="color: var(--gold-bright)">Behance <span aria-hidden="true" style="font-size: .7em; color: var(--gold)">&#8599;</span></a>
-      </nav>
-    </div>
+    </section>
 
-
-    <div style="position: relative">
-
-      <div aria-hidden="true" style="position: relative; height: calc(100vw / 5.25 * 1.02); overflow: hidden">
-        <div style="position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; padding: 0; font-family: 'Geist', system-ui, sans-serif; font-weight: 700; font-size: calc(100vw / 5.25); line-height: .9; letter-spacing: -.075em; transform: scaleY(1.38); transform-origin: 50% 0; text-transform: uppercase; color: #8C7B5E; white-space: nowrap">
-          <sc-for list="{{ footLetters }}" as="L" hint-placeholder-count="8">
-            <span style="display: inline-block; transform: translateY({{ L.y }}); transition: transform 1100ms cubic-bezier(.16,1,.3,1) {{ L.delay }}">{{ L.ch }}</span>
-          </sc-for>
+    <section id="verdict" class="cs rv">
+      <span class="mono red">The verdict</span>
+      <h2>Validated <span class="h2g">by users</span></h2>
+      <div class="verdict">
+        <span class="num"><span class="cnt">30</span>/30</span>
+        <div>
+          <p class="big"><b>Existing VetIT users preferred the redesign.</b> Participants consistently described the redesign as easier to navigate, less cognitively demanding, and a better overall experience.</p>
+          <p>These were reported impressions rather than directly measured outcomes, but the consistency of the feedback reinforced the direction. Participants who used the current system first were naturally slower when moving to the redesign. The preference held regardless of the order in which they used the two systems.</p>
+          <span class="mono" style="color: #9C9CA8">Conceptual academic project · Not affiliated with or endorsed by VetIT</span>
         </div>
-        <div style="position: absolute; inset: 0; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); -webkit-mask-image: linear-gradient(180deg, transparent 38%, #000 70%); mask-image: linear-gradient(180deg, transparent 38%, #000 70%); pointer-events: none"></div>
-        <div style="position: absolute; inset: 0; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(180deg, transparent 62%, #000 92%); mask-image: linear-gradient(180deg, transparent 62%, #000 92%); pointer-events: none"></div>
-        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--ink-rgb),0) 45%, rgba(var(--ink-rgb),.7) 100%); pointer-events: none"></div>
       </div>
-
-
-      <div style="position: relative; z-index: 2; display: grid; grid-template-columns: {{ footCols }}; justify-items: {{ footJustify }}; text-align: {{ footAlign }}; align-items: center; gap: {{ footGap }}; padding: 16px min(6vw, 92px); border-top: 1px solid var(--line); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ash-dim)">
-        <span style="white-space: nowrap">&#169; 2026 Arfian Arya</span>
-        <span style="white-space: nowrap">Every step reveals something new</span>
-        <span style="justify-self: {{ footEnd }}; white-space: nowrap">Mataram, Indonesia</span>
-      </div>
-    </div>
-  </section>
-
-  <div style="position: fixed; inset: 0; background-image: url(assets/grain.svg); opacity: .05; mix-blend-mode: overlay; pointer-events: none; z-index: 20"></div>
+    </section>
+  </div>
 </div>
-
+<section class="nxs" aria-label="Next project">
+  <a class="wrap next" href="gamuda.html">
+    <span class="nx-t"><span class="nx-e">Next project</span><span class="nx-nm">Gamuda Land</span><span class="nx-m">Property · 2025 – 2026</span><b>Three apps, one ecosystem.</b><span class="nx-d">A resident app, an admin platform and a guard app designed to work as one, so an action in one reaches the others.</span></span>
+    <span class="nx-a" aria-hidden="true">↗</span>
+    <span class="nx-i"><img src="assets/thumbs/gamuda.jpg" alt="" decoding="async" /></span>
+  </a>
+</section>
+</main>
+<footer class="wf" aria-label="Site footer">
+  <div class="wrap">
+    <div class="wf-top">
+      <div class="wf-intro"><span class="wf-ch">Chapter next · Open road</span><p class="wf-say">Open to the next chapter.<br/><span>Let’s walk the next path together.</span></p><div class="wf-cta"><a class="wf-b1" href="https://drive.google.com/drive/folders/1DG2bW8UIH0rnfBa0PBrw7l_vZZI6qqZW?usp=sharing" target="_blank" rel="noopener">Download CV</a></div></div>
+      <div class="wf-col"><h4>Elsewhere</h4><ul><li><a href="https://www.linkedin.com/in/arfianarya/" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://www.behance.net/arfianarya8a40" target="_blank" rel="noopener">Behance ↗</a></li><li></li></ul></div>
+    </div>
+  </div>
+  <div class="wf-stage" aria-hidden="true"><div class="wf-word wf-base">Wayfarer</div><div class="wf-word wf-fill">Wayfarer</div><span class="wf-walker"><svg viewBox="0 0 60 66"><rect x="5" y="30" width="15" height="22" rx="5" fill="#FFC7A3"></rect><rect x="8" y="36" width="9" height="6" rx="2" fill="#E89F74"></rect><path d="M17 34 Q30 26 43 34 L47 60 Q30 66 13 60 Z" fill="#D8CCFF"></path><ellipse class="f1" cx="23" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><ellipse class="f2" cx="37" cy="62" rx="5" ry="3" fill="#2A2A2E"></ellipse><line x1="50" y1="12" x2="53" y2="64" stroke="#C9A27A" stroke-width="3" stroke-linecap="round"></line><circle cx="50" cy="10" r="4.5" fill="#DDF58A"></circle><circle cx="51" cy="40" r="3.5" fill="#F4F4F4"></circle><path d="M36 14 Q48 2 52 14 Q46 13 42 18 Z" fill="#F4F4F4"></path><path d="M12 32 C12 9 48 9 48 32 C42 40 18 40 12 32 Z" fill="#F4F4F4"></path><ellipse cx="30" cy="28" rx="11" ry="8.5" fill="#151517"></ellipse><g class="wf-eyes"><circle cx="26" cy="28" r="2.6" fill="#BDEBF7"></circle><circle cx="34" cy="28" r="2.6" fill="#BDEBF7"></circle></g><path d="M17 37 Q30 44 43 37 L43 41 Q30 48 17 41 Z" fill="#DDF58A"></path><path d="M38 41 L42 51 L36 49 Z" fill="#DDF58A"></path></svg></span></div>
+  <div class="wrap wf-bar"><span>© 2026 Wayfarer</span><span class="wf-tag">Every step reveals something new</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;wordmark&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;LOGO&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7200}}'>
 class Component extends DCLogic {
-  state = { menu: false, mobile: typeof window !== "undefined" && (window.innerWidth < 760 || (window.innerWidth < 1200 && window.innerHeight >= window.innerWidth * 0.9)), phone: typeof window !== "undefined" && window.innerWidth < 760, tablet: typeof window !== "undefined" && window.innerWidth >= 760 && window.innerWidth < 1200 && window.innerHeight >= window.innerWidth * 0.9, scrolled: false, railFits: false, page: 0, gutter: 0, dash: 'a', appt: 'a', client: 'a', tasks: 'a', procHover: null };
-
-  fireflies = Array.from({ length: 18 }, (_, i) => {
-    const near = i % 3 === 0;
-    const s = near ? 3 + Math.random() * 2 : 1.2 + Math.random() * 1.5;
-    return {
-      left: (5 + Math.random() * 90).toFixed(1) + '%',
-      top: (12 + Math.random() * 76).toFixed(1) + '%',
-      size: s.toFixed(1) + 'px',
-      blur: (near ? 0.3 : 0.9 + Math.random()).toFixed(1) + 'px',
-      halo: (s * 2.6).toFixed(1) + 'px',
-      haloWide: (s * 6).toFixed(1) + 'px',
-      peak: near ? 1 : (0.4 + Math.random() * 0.35).toFixed(2),
-      dur: (2.8 + Math.random() * 4.5).toFixed(1) + 's',
-      pathDur: (14 + Math.random() * 16).toFixed(1) + 's',
-      delay: (-Math.random() * 9).toFixed(1) + 's',
-    };
-  });
-
-  pageNames = ['Opening', 'Cover', 'Disclaimer', 'The Audit', 'The Process', 'Dashboard', 'Appointments', 'Add New Client', 'Tasks', 'The Verdict', 'Contact'];
-
-  screens = {
-    dash: {
-      srcA: 'assets/vetit/dash-a.png', srcP: 'assets/vetit/dash-p.png',
-      audit: [
-        { num: 'I', title: 'Inconsistent use of colour', body: 'Panels use different colour treatments, creating visual noise and making it harder to identify priorities and status quickly.' },
-        { num: 'II', title: 'Inefficient space & scannability', body: 'Limited horizontal space and inconsistent tag placement make content harder to scan, especially when comparing multiple items or statuses.' },
-        { num: 'III', title: 'Weak error prevention', body: 'Small "X" buttons sit close to other interactive areas, increasing the risk of accidental widget removal without a confirmation step.' },
-        { num: 'IV', title: 'Unclear data context', body: '"Appointments Overview" uses progress bars without a total or scale, so it is hard to tell whether the displayed numbers are high or low.' },
-      ],
-      prop: [
-        { num: 'I', title: 'Standardise the colour system', body: 'Neutral colour for general information, specific colours reserved for important statuses, so meaning becomes consistent across panels.' },
-        { num: 'II', title: 'Refine spatial organisation', body: 'Reorganise the dashboard to use available space better and create a cleaner visual flow between cards and information.' },
-        { num: 'III', title: 'Improve error prevention', body: 'Make small interactive elements such as the "X" buttons easier to hit deliberately, while keeping the interface uncluttered.' },
-        { num: 'IV', title: 'Clarify appointment status', body: 'Present appointment volumes and statuses against a scale, so users can see what is happening and where attention is needed.' },
-      ],
-    },
-    appt: {
-      srcA: 'assets/vetit/appt-a.png', srcP: 'assets/vetit/appt-p.png',
-      audit: [
-        { num: 'I', title: 'Multiple views, overlapping functions', body: 'The experience spans eleven pages, including three calendars, three timelines, and a day book, with several views serving similar purposes.' },
-        { num: 'II', title: 'Information overload', body: 'Appointment cards carry too much information, making it difficult to identify the most important details at a glance.' },
-        { num: 'III', title: 'Hidden filters', body: 'Key filtering options are tucked inside a popup, making them less visible and harder to reach.' },
-        { num: 'IV', title: 'Unclear add action', body: 'Appointments can only be added by selecting a date, with no clearly visible "Add Appointment" action.' },
-        { num: 'V', title: 'Redundant navigation', body: 'Multiple calendar and timeline views create unnecessary complexity and make it harder to understand which view to use.' },
-      ],
-      prop: [
-        { num: 'I', title: 'Simplify view modes', body: 'Consolidate overlapping views into fewer, clearer modes.' },
-        { num: 'II', title: 'Reduce information density', body: 'Show only the most essential information on each appointment card.' },
-        { num: 'III', title: 'Improve filter accessibility', body: 'Keep filters visible and accessible directly on the page.' },
-        { num: 'IV', title: 'Make creation clearer', body: 'Add a dedicated "Add Appointment" button so the action is discoverable without guessing.' },
-        { num: 'V', title: 'Consolidate navigation', body: 'Remove duplicated calendar and timeline routes so each view has one obvious purpose.' },
-      ],
-    },
-    client: {
-      srcA: 'assets/vetit/client-a.png', srcP: 'assets/vetit/client-p.png',
-      audit: [
-        { num: 'I', title: 'Long & complex workflow', body: 'The longest section of the audit at fourteen pages, with multiple steps required to complete a single task.' },
-        { num: 'II', title: 'Too many steps', body: 'Adding a new client requires six separate steps, creating unnecessary effort for staff.' },
-        { num: 'III', title: 'Unclear consent status', body: 'Consent options do not clearly distinguish between "Declined" and "Not Yet Asked".' },
-        { num: 'IV', title: 'Redundant data entry', body: 'Staff must enter the client\u2019s age manually even though the date of birth is already provided.' },
-      ],
-      prop: [
-        { num: 'I', title: 'Simplify the flow', body: 'Merge related steps to reduce the process from six steps to four.' },
-        { num: 'II', title: 'Move duplicate checks earlier', body: 'Run the duplicate check at the end of the first step to prevent unnecessary data entry.' },
-        { num: 'III', title: 'Clarify consent states', body: 'Clearly distinguish between "Declined" and "Not Yet Asked".' },
-        { num: 'IV', title: 'Automate age calculation', body: 'Calculate the client\u2019s age automatically from their date of birth.' },
-      ],
-    },
-    tasks: {
-      srcA: 'assets/vetit/tasks-a.png', srcP: 'assets/vetit/tasks-p.png',
-      audit: [
-        { num: 'I', title: 'Difficult to scan', body: 'The task board uses heavy vertical stacking, making it hard to get a quick overview of the team\u2019s workload.' },
-        { num: 'II', title: 'Competing visual priorities', body: '"High Priority" and "Overdue" use similar red styling, making it harder to distinguish urgency from task status.' },
-        { num: 'III', title: 'Visual clutter', body: 'Repeated "No cards to display" messages add unnecessary noise to empty columns.' },
-        { num: 'IV', title: 'Limited filtering', body: 'Without global search or filters, users have to manually scan the board to find specific or high-priority tasks.' },
-        { num: 'V', title: 'High cognitive load', body: 'Each task contains multiple details and statuses, requiring users to process a lot of information at once.' },
-      ],
-      prop: [
-        { num: 'I', title: 'Improve structure & navigation', body: 'Improve the layout and allow tasks to be added directly from each column to make task management faster and easier.' },
-        { num: 'II', title: 'Simplify urgency & status', body: 'A clearer, more consistent colour system helps users distinguish between low, medium, high, and overdue tasks without relying on colour alone.' },
-        { num: 'III', title: 'Reduce visual noise', body: 'Replace repeated "No cards to display" messages with cleaner empty states to make the board easier to scan.' },
-        { num: 'IV', title: 'Strengthen visual hierarchy', body: 'Make task titles more prominent and simplify priority labels so important tasks read first.' },
-        { num: 'V', title: 'Add global filters', body: 'Filters for priority, assignee, status, and task type remove the need to scan the whole board.' },
-        { num: 'VI', title: 'Improve visual guidance', body: 'Subtle progress and status indicators give clearer cues when scanning through multiple tasks.' },
-      ],
-    },
-  };
-
-  footRef = React.createRef();
-
-  readTheme() {
-    try { return localStorage.getItem('wayfarer-theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; }
+  constructor(props) {
+    super(props);
+    this.state = { s: 0, v: 'a', c: 72 };
+    this.onScroll = this.onScroll.bind(this);
+    this.D = [
+      { id: 'dash', title: 'Dashboard', intro: 'The daily overview: waiting times, practice notes, lab tests, tasks and debt in one grid. Six panels competing for the same glance.',
+        a: [['Inconsistent use of colour', 'Panels use different colour treatments, creating visual noise and making it harder to identify priorities and status quickly.'], ['Inefficient space & scannability', 'Limited horizontal space and inconsistent tag placement make content harder to scan, especially when comparing multiple items or statuses.'], ['Weak error prevention', 'Small "X" buttons sit close to other interactive areas, increasing the risk of accidental widget removal without a confirmation step.'], ['Unclear data context', '"Appointments Overview" uses progress bars without a total or scale, so it is hard to tell whether the numbers are high or low.']],
+        p: [['Standardise the colour system', 'Neutral colour for general information, specific colours reserved for important statuses, so meaning becomes consistent across panels.'], ['Refine spatial organisation', 'Reorganise the dashboard to use available space better and create a cleaner visual flow between cards and information.'], ['Improve error prevention', 'Make small interactive elements such as the "X" buttons easier to hit deliberately, while keeping the interface uncluttered.'], ['Clarify appointment status', 'Present appointment volumes and statuses against a scale, so users can see what is happening and where attention is needed.']] },
+      { id: 'appt', title: 'Appointments', intro: 'Eleven pages of calendars, timelines and a day book: the busiest surface in the product, and the one carrying the most duplicated function.',
+        a: [['Multiple views, overlapping functions', 'The experience spans eleven pages, including three calendars, three timelines and a day book, with several views serving similar purposes.'], ['Information overload', 'Appointment cards carry too much information, making it difficult to identify the most important details at a glance.'], ['Hidden filters', 'Key filtering options are tucked inside a popup, making them less visible and harder to reach.'], ['Unclear add action', 'Appointments can only be added by selecting a date, with no clearly visible "Add Appointment" action.'], ['Redundant navigation', 'Multiple calendar and timeline views create unnecessary complexity and make it harder to understand which view to use.']],
+        p: [['Simplify view modes', 'Consolidate overlapping views into fewer, clearer modes.'], ['Reduce information density', 'Show only the most essential information on each appointment card.'], ['Improve filter accessibility', 'Keep filters visible and accessible directly on the page.'], ['Make creation clearer', 'Add a dedicated "Add Appointment" button so the action is discoverable without guessing.'], ['Consolidate navigation', 'Remove duplicated calendar and timeline routes so each view has one obvious purpose.']] },
+      { id: 'client', title: 'Add New Client', intro: 'Fourteen pages and six steps to register one client: the longest single flow in the audit, and the clearest candidate for compression.',
+        a: [['Long & complex workflow', 'The longest section of the audit at fourteen pages, with multiple steps required to complete a single task.'], ['Too many steps', 'Adding a new client requires six separate steps, creating unnecessary effort for staff.'], ['Unclear consent status', 'Consent options do not clearly distinguish between "Declined" and "Not Yet Asked".'], ['Redundant data entry', 'Staff must enter the client’s age manually even though the date of birth is already provided.']],
+        p: [['Simplify the flow', 'Merge related steps to reduce the process from six steps to four.'], ['Move duplicate checks earlier', 'Run the duplicate check at the end of the first step to prevent unnecessary data entry.'], ['Clarify consent states', 'Clearly distinguish between "Declined" and "Not Yet Asked".'], ['Automate age calculation', 'Calculate the client’s age automatically from their date of birth.']] },
+      { id: 'tasks', title: 'Tasks', intro: 'A three-column board carrying the team’s workload, where colour was doing all the work that hierarchy should have been doing.',
+        a: [['Difficult to scan', 'The task board uses heavy vertical stacking, making it hard to get a quick overview of the team’s workload.'], ['Competing visual priorities', '"High Priority" and "Overdue" use similar red styling, making it harder to distinguish urgency from task status.'], ['Visual clutter', 'Repeated "No cards to display" messages add unnecessary noise to empty columns.'], ['Limited filtering', 'Without global search or filters, users have to manually scan the board to find specific or high-priority tasks.'], ['High cognitive load', 'Each task contains multiple details and statuses, requiring users to process a lot of information at once.']],
+        p: [['Improve structure & navigation', 'Improve the layout and allow tasks to be added directly from each column to make task management faster and easier.'], ['Simplify urgency & status', 'A clearer, more consistent colour system helps users distinguish low, medium, high and overdue tasks without relying on colour alone.'], ['Reduce visual noise', 'Replace repeated "No cards to display" messages with cleaner empty states to make the board easier to scan.'], ['Strengthen visual hierarchy', 'Make task titles more prominent and simplify priority labels so important tasks read first.'], ['Add global filters', 'Filters for priority, assignee, status and task type remove the need to scan the whole board.'], ['Improve visual guidance', 'Subtle progress and status indicators give clearer cues when scanning through multiple tasks.']] }
+    ];
   }
-
-  applyTheme(t, animate) {
-    const el = document.documentElement;
-    if (animate) {
-      el.classList.add('theme-anim');
-      clearTimeout(this.themeT);
-      this.themeT = setTimeout(() => el.classList.remove('theme-anim'), 600);
-    }
-    if (t === 'light') el.setAttribute('data-theme', 'light'); else el.removeAttribute('data-theme');
-    try { localStorage.setItem('wayfarer-theme', t); } catch (e) {}
-    if (this.state.theme !== t) this.setState({ theme: t });
+  componentDidMount() { try { document.addEventListener('click', this.mnClose = function (e) { var t = document.getElementById('mn-t'); if (t && t.checked && e.target.closest && e.target.closest('.mn-p a')) t.checked = false; }); } catch (e) {}  try { window.addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll(); this.lbSetup(); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('scroll', this.onScroll); this.lbTeardown(); } catch (e) {} }
+  lbImgs() { return Array.prototype.filter.call(document.querySelectorAll('.cb img'), function (i) { return !i.closest('.cmp') && !i.closest('.nx-i') && i.offsetParent !== null; }); }
+  lbSetup() {
+    var self = this;
+    this.lbClick = function (e) { var t = e.target; var tmb = t && t.closest ? t.closest('.toc-m') : null; if (tmb) { var cbx = tmb.closest('.cb'); cbx.classList.toggle('toc-open'); tmb.setAttribute('aria-expanded', cbx.classList.contains('toc-open') ? 'true' : 'false'); return; } if (t && t.closest && t.closest('.toc a')) { var cby = t.closest('.cb'); if (cby) cby.classList.remove('toc-open'); var tmx = document.querySelector('.toc-m'); if (tmx) tmx.setAttribute('aria-expanded', 'false'); } var z = t && t.closest ? t.closest('.cmp-zoom') : null; if (z) { e.preventDefault(); var ims = Array.prototype.slice.call(z.closest('figure').querySelectorAll('.cmp img')); if (ims.length) self.lbOpen(ims[self.state.v === 'p' ? ims.length - 1 : 0], ims); return; } if (!t || t.tagName !== 'IMG' || !t.closest('.cb') || t.closest('.cmp') || t.closest('.nx-i')) return; e.preventDefault(); self.lbOpen(t); };
+    this.lbKey = function (e) { if (!self.lb) return; if (e.key === 'Escape') self.lbClose(); else if (e.key === 'ArrowRight') self.lbStep(1); else if (e.key === 'ArrowLeft') self.lbStep(-1); };
+    document.addEventListener('click', this.lbClick); document.addEventListener('keydown', this.lbKey);
   }
-
-  componentDidMount() {
-    this.applyTheme(this.readTheme(), false);
-    const footEl = this.footRef.current;
-    if (footEl && typeof IntersectionObserver !== 'undefined') {
-      this.footIO = new IntersectionObserver((es) => {
-        if (es.some((e) => e.isIntersecting)) { this.setState({ footIn: true }); this.footIO.disconnect(); }
-      }, { threshold: 0.2 });
-      this.footIO.observe(footEl);
-    } else this.setState({ footIn: true });
-    this.onMq = () => { const w = window.innerWidth, h = window.innerHeight; const phone = w < 760, tablet = !phone && w < 1200 && h >= w * 0.9, m = phone || tablet; if (m !== this.state.mobile || phone !== this.state.phone || tablet !== this.state.tablet) this.setState({ mobile: m, phone, tablet }); };
-    window.addEventListener('resize', this.onMq);
-    this.onMq();
-    this.reveals = Array.from(document.querySelectorAll('[data-reveal]'));
-    const vh = window.innerHeight || 800;
-    this.reveals.forEach((el) => {
-      if (el.getBoundingClientRect().top > vh * 0.9) {
-        el.dataset.hidden = '1';
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-      }
-      el.style.transition = 'opacity 700ms cubic-bezier(.16,1,.3,1), transform 700ms cubic-bezier(.16,1,.3,1)';
-    });
-    const show = (el) => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; };
-    this.io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.intersectionRatio > 0.06) { show(e.target); this.io.unobserve(e.target); }
-      });
-    }, { threshold: [0, 0.06, 0.2] });
-    this.reveals.forEach((el) => this.io.observe(el));
-    this.revealFallback = setInterval(() => {
-      const h = window.innerHeight || 800;
-      this.reveals.forEach((el) => {
-        if (el.dataset.hidden && el.getBoundingClientRect().top < h * 0.92) { delete el.dataset.hidden; show(el); }
-      });
-    }, 400);
-    this.pages = Array.from(document.querySelectorAll('section[data-screen-label]'));
-
-    this.onKey = (e) => {
-      const t = e.target;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); this.page(1); }
-      if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); this.page(-1); }
-    };
-    window.addEventListener('keydown', this.onKey);
-    this.onScroll = () => {
-      if (this.frame) return;
-      this.frame = requestAnimationFrame(() => { this.frame = null; this.tick(); });
-    };
-    window.addEventListener('scroll', this.onScroll, { passive: true });
-    window.addEventListener('resize', this.onScroll);
-    this.tick();
+  lbTeardown() { document.removeEventListener('click', this.lbClick); document.removeEventListener('keydown', this.lbKey); this.lbClose(); }
+  lbOpen(img, list) {
+    var self = this; this.lbClose(); this.lbList = list || this.lbImgs(); this.lbI = Math.max(0, this.lbList.indexOf(img));
+    var d = document.createElement('div'); d.className = 'lbx'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Image viewer');
+    d.innerHTML = '<div class="lbx-top"><span class="lbx-c"></span><span class="lbx-cap"></span><button type="button" class="lbx-x" aria-label="Close">×</button></div><div class="lbx-stage"><img class="lbx-img" alt="" /></div><button type="button" class="lbx-n p" aria-label="Previous image">←</button><button type="button" class="lbx-n n" aria-label="Next image">→</button><p class="lbx-h">Click outside, press Esc to close · ← → to browse</p>';
+    d.addEventListener('click', function (e) { var c = e.target.className || ''; if (c.indexOf('lbx-n p') > -1) self.lbStep(-1); else if (c.indexOf('lbx-n n') > -1) self.lbStep(1); else if (c === 'lbx' || c === 'lbx-stage' || c.indexOf('lbx-x') > -1) self.lbClose(); else if (c === 'lbx-img') d.classList.toggle('zm'); });
+    document.body.appendChild(d); this.lb = d; this.lbPrev = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    this.lbShow(); requestAnimationFrame(function () { d.classList.add('on'); }); try { d.querySelector('.lbx-x').focus(); } catch (e) {}
   }
+  lbShow() { if (!this.lb) return; var im = this.lbList[this.lbI], n = this.lbList.length, el = this.lb.querySelector('.lbx-img'); el.classList.remove('in'); void el.offsetWidth; el.src = im.currentSrc || im.src; el.alt = im.alt || ''; el.classList.add('in'); this.lb.classList.remove('zm'); this.lb.querySelector('.lbx-cap').textContent = im.alt || ''; this.lb.querySelector('.lbx-c').textContent = (this.lbI + 1) + ' / ' + n; this.lb.classList.toggle('one', n < 2); }
+  lbStep(k) { if (!this.lbList || !this.lbList.length) return; this.lbI = (this.lbI + k + this.lbList.length) % this.lbList.length; this.lbShow(); }
+  lbClose() { if (!this.lb) return; var d = this.lb; this.lb = null; document.body.style.overflow = this.lbPrev || ''; d.classList.remove('on'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 250); }
 
-  componentWillUnmount() {
-    if (this.footIO) this.footIO.disconnect();
-    window.removeEventListener('resize', this.onMq);
-    window.removeEventListener('scroll', this.onScroll);
-    window.removeEventListener('resize', this.onScroll);
-    window.removeEventListener('keydown', this.onKey);
-    if (this.io) this.io.disconnect();
-    clearInterval(this.revealFallback);
-    if (this.frame) cancelAnimationFrame(this.frame);
-  }
-
-  pageTo(i) {
-    const pages = this.pages || [];
-    if (!pages[i]) return;
-    const top = pages[i].getBoundingClientRect().top + (window.scrollY || 0);
-    window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: 'smooth' });
-    this.setState({ page: i });
-  }
-
-  page(dir) {
-    const pages = this.pages || [];
-    if (!pages.length) return;
-    this.pageTo(Math.min(pages.length - 1, Math.max(0, (this.state.page || 0) + dir)));
-  }
-
-  tick() {
-    const scrolled = (window.scrollY || 0) > 60;
-    const vw = window.innerWidth;
-    const gutter = Math.max(0, (vw - 1400) / 2) + Math.min(vw * 0.06, 92);
-    const railFits = vw > 620;
-    if (railFits !== this.state.railFits || Math.abs((this.state.gutter || 0) - gutter) > 1) this.setState({ railFits, gutter });
-    let page = this.state.page || 0;
-    if (this.pages && this.pages.length) {
-      const mid = window.innerHeight * 0.42;
-      let found = 0;
-      this.pages.forEach((el, i) => { if (el.getBoundingClientRect().top <= mid) found = i; });
-      page = found;
-    }
-    if (scrolled !== this.state.scrolled || page !== this.state.page) this.setState({ scrolled, page });
-  }
-
-  screenVals(key, prefix) {
-    const s = this.screens[key];
-    const mode = this.state[key];
-    const isAudit = mode === 'a';
-    const rows = (isAudit ? s.audit : s.prop).map((r, i) => ({ ...r, tone: isAudit ? 'var(--ash-dim)' : 'var(--gold)', rule: i < 2 ? 'none' : '1px solid var(--line)' }));
-    const out = {};
-    out[prefix + 'Src'] = isAudit ? s.srcA : s.srcP;
-    out[prefix + 'Rows'] = rows;
-    out[prefix + 'SetAudit'] = () => this.setState({ [key]: 'a' });
-    out[prefix + 'SetProp'] = () => this.setState({ [key]: 'p' });
-    out[prefix + 'AuditBg'] = isAudit ? 'rgba(var(--gold-rgb),.14)' : 'var(--ink-raised)';
-    out[prefix + 'AuditFg'] = isAudit ? 'var(--gold-bright)' : 'var(--ash-dim)';
-    out[prefix + 'PropBg'] = isAudit ? 'var(--ink-raised)' : 'rgba(var(--gold-rgb),.14)';
-    out[prefix + 'PropFg'] = isAudit ? 'var(--ash-dim)' : 'var(--gold-bright)';
-    return out;
-  }
-
+  onScroll() { var sd = window.scrollY > 10; if (sd !== !!this.state.solid) this.setState({ solid: sd }); var cn = document.querySelector('.verdict .cnt'); if (cn && !this.cDone && cn.getBoundingClientRect().top < window.innerHeight * .85) { this.cDone = true; var v = 0, st = Date.now(); cn.textContent = '0'; var tick = function () { var k = Math.min(1, (Date.now() - st) / 1400); v = Math.round(30 * (1 - Math.pow(1 - k, 3))); cn.textContent = String(v); if (k < 1) requestAnimationFrame(tick); else cn.parentNode.classList.add('done'); }; requestAnimationFrame(tick); } var ls = document.querySelectorAll('.toc a'), cur = 0, secs = [], pr = 0; ls.forEach(function (a, i) { var t = document.getElementById(a.getAttribute('href').slice(1)); secs.push(t); if (t && t.getBoundingClientRect().top < 200) cur = i; }); ls.forEach(function (a, i) { var t = secs[i], p = i < cur ? 1 : 0; if (i === cur && t) { var r = t.getBoundingClientRect(); p = Math.min(1, Math.max(0, (200 - r.top) / Math.max(1, r.height))); pr = p; } a.classList.toggle('on', i === cur); a.classList.toggle('done', i < cur); a.style.setProperty('--p', p.toFixed(3)); }); var tc = document.querySelector('.toc'); if (tc && ls.length) { tc.style.setProperty('--tp', ((cur + pr) / ls.length).toFixed(3)); var tmc = document.querySelector('.tm-c'); if (tmc && ls[cur]) { var ttx = ls[cur].querySelector('.tt'); tmc.textContent = ttx ? ttx.textContent : ''; var tmm = document.querySelector('.toc-m'); if (tmm) tmm.style.setProperty('--tp', ((cur + pr) / ls.length).toFixed(3)); } var c = tc.querySelector('.toc-c'); if (c) c.textContent = (cur < 9 ? '0' : '') + (cur + 1) + ' / ' + (ls.length < 10 ? '0' : '') + ls.length; } if (!this.prog) return; var de = document.documentElement, max = Math.max(1, de.scrollHeight - window.innerHeight); this.prog.style.width = Math.min(100, window.scrollY / max * 100) + '%'; }
   renderVals() {
-    const { scrolled } = this.state;
-    const compact = (this.state.gutter || 0) <= 62;
-    const roomForLabel = (this.state.gutter || 0) > 200;
+    var self = this, S = this.state, d = this.D[S.s], isA = S.v === 'a', k = {};
+    this.D.forEach(function (x, i) { k[x.id + '_a'] = i === S.s && isA; k[x.id + '_p'] = i === S.s && !isA; }); var k2 = {}; this.D.forEach(function (x, i) { k2[x.id] = i === S.s; });
     return {
-      wordmark: this.props.wordmark ?? 'LOGO',
-      procFlow: this.state.tablet ? 'column' : this.state.mobile ? 'row' : 'column',
-      procRows: this.state.tablet ? 'repeat(4, auto)' : this.state.mobile ? 'auto' : 'repeat(4, auto)',
-      mob: !!this.state.mobile,
-      toggleMenu: () => this.setState({ menu: !this.state.menu }),
-      closeMenu: () => { if (this.state.menu) this.setState({ menu: false }); },
-      burgerDisplay: this.state.phone ? 'flex' : 'none',
-      burgerTop: this.state.phone ? (this.state.menu ? 'translateY(7px) rotate(45deg)' : 'none') : 'none',
-      burgerBot: this.state.phone ? (this.state.menu ? 'translateY(-7px) rotate(-45deg)' : 'none') : 'none',
-      burgerMidOp: this.state.phone ? (this.state.menu ? 0 : 1) : 1,
-      navLinksDisplay: this.state.phone ? (this.state.menu ? 'flex' : 'none') : 'flex',
-      navDir: this.state.phone ? 'column' : 'row',
-      navAlign: this.state.phone ? 'flex-start' : 'center',
-      navGap: this.state.phone ? '2px' : 'min(36px, 5.6vw)',
-      navItemW: this.state.phone ? '100%' : 'auto',
-      navItemMinH: this.state.phone ? '44px' : 'auto',
-      navItemAlign: this.state.phone ? 'stretch' : 'center',
-      goHome: () => { window.location.href = 'index.html'; },
-      goProjects: () => { window.location.href = 'projects.html'; },
-      goAbout: () => { window.location.href = 'about.html'; },
-      navMenuPos: this.state.phone ? 'absolute' : 'static',
-      navMenuTop: this.state.phone ? '100%' : 'auto',
-      navMenuSide: this.state.phone ? '0' : 'auto',
-      navMenuPad: this.state.phone ? '22px min(6vw, 92px) 26px' : '0',
-      toggleTheme: () => this.applyTheme(this.state.theme === 'light' ? 'dark' : 'light', true),
-      themeLabel: this.state.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme',
-      themeText: this.state.theme === 'light' ? 'Dark mode' : 'Light mode',
-      themeTextDisp: this.state.phone ? 'inline' : 'none',
-      themeBtnPad: this.state.phone ? '14px 16px' : '10px',
-      sunDisp: this.state.theme === 'light' ? 'none' : 'block',
-      moonDisp: this.state.theme === 'light' ? 'block' : 'none',
-      contactCols: this.state.mobile ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) auto',
-      contactLinksJustify: this.state.mobile ? 'start' : 'end',
-      footLetters: 'WAYFARER'.split('').map((ch, i) => ({ ch, y: this.state.footIn ? '0%' : '105%', delay: (i * 70) + 'ms' })),
-      footRef: this.footRef,
-      navMenuBg: this.state.phone ? 'var(--ink)' : 'transparent',
-      navMenuLine: this.state.phone ? '1px solid var(--line)' : 'none',
-      navMenuBlur: 'none',
-      navBlur: this.state.phone ? 'none' : 'blur(10px)',
-      footCols: this.state.mobile ? 'minmax(0, 1fr)' : '1fr auto 1fr',
-      footJustify: this.state.mobile ? 'center' : 'stretch',
-      footAlign: this.state.mobile ? 'center' : 'left',
-      footEnd: this.state.mobile ? 'center' : 'flex-end',
-      footStart: this.state.mobile ? 'center' : 'flex-start',
-      footGap: this.state.mobile ? '12px' : '14px 40px',
-      footWrap: this.state.mobile ? 'normal' : 'nowrap',
-      trueVal: true,
-      fireflies: this.fireflies,
-      navVeil: this.state.mobile ? '.9' : (scrolled ? '.86' : '0'),
-      navLine: this.state.mobile ? '.16' : (scrolled ? '.16' : '0'),
-      railOp: this.state.railFits ? 1 : 0,
-      railDisplay: this.state.railFits ? 'flex' : 'none',
-      railRight: (this.state.gutter || 0) > 62 ? 'min(3vw, 30px)' : '8px',
-      pageNav: this.pageNames.map((label, i) => {
-        const on = i === (this.state.page || 0);
-        return {
-          label,
-          num: String(i + 1).padStart(2, '0'),
-          color: on ? 'var(--gold)' : 'var(--ash-dim)',
-          tick: compact ? (on ? '20px' : '9px') : (on ? '30px' : '12px'),
-          numDisplay: compact ? 'none' : 'inline',
-          numOp: on ? 1 : 0.5,
-          labelOp: on && roomForLabel ? 1 : 0,
-          labelX: on ? '0px' : '8px',
-          go: () => this.pageTo(i),
-        };
-      }),
-      meta: [
-        { label: 'Client', value: 'VetIT' },
-        { label: 'Year', value: '2026' },
-        { label: 'Role', value: 'UI/UX Designer' },
-      ],
-      lenses: [
-        { key: 'Lens A', title: 'Layout Pattern Audit', body: 'Structural grids and responsiveness: how the interface holds together, and where the underlying grid stops holding.' },
-        { key: 'Lens B', title: 'Interaction & UI Quality', body: 'Visual hierarchy, system polish, and microcopy clarity: the details that decide whether an interface feels trustworthy.' },
-        { key: 'Lens C', title: 'Heuristics & Laws of UX', body: 'Nielsen\u2019s ten usability heuristics alongside Hick\u2019s Law and Fitts\u2019s Law, used to find cognitive friction and improve decision time and touch ergonomics.' },
-        { key: 'Lens D', title: 'Accessibility Benchmark', body: 'WCAG 2.1 Level AA compliance, resolving contrast and occlusion failures before synthesising everything into recommendations.' },
-      ],
-      process: [
-        { num: '1', title: 'Understanding the Existing Experience', body: 'We started by getting familiar with the VetIT system, reviewing the existing screens and workflows to understand how the product currently worked and what users were expected to do.' },
-        { num: '2', title: 'Mapping the User Experience', body: 'We mapped the key workflows and navigation paths to understand how different parts of the system connected, while identifying areas where users might experience unnecessary steps or confusion.' },
-        { num: '3', title: 'Extraction', body: 'With the structure in place, we examined how information was arranged on each screen. We identified the layout patterns being used and looked for areas where the structure could better support readability and usability.' },
-        { num: '4', title: 'Looking Beyond the Layout', body: 'We looked beyond the visual design to evaluate interaction patterns, branding, consistency, content hierarchy, and overall UI quality, considering how these elements affected usability.' },
-        { num: '5', title: 'Testing Against Usability Principles', body: 'We tested the experience against Nielsen\u2019s 10 Usability Heuristics, using each principle as a lens to identify usability issues and understand their potential impact.' },
-        { num: '6', title: 'Making the Experience More Accessible', body: 'We then evaluated the interface against WCAG 2.1 Level AA, looking at areas such as contrast, labels, touch targets, keyboard interaction, and information clarity.' },
-        { num: '7', title: 'Connecting Problems to UX Principles', body: 'We applied selected Laws of UX to understand why certain design decisions created friction, connecting the observed problems to principles such as Hick\u2019s Law, Fitts\u2019s Law, Jakob\u2019s Law, and Cognitive Load.' },
-        { num: '8', title: 'Turning Findings Into Improvements', body: 'Finally, we brought our findings together and turned them into actionable recommendations, balancing quick wins with longer-term improvements to make the VetIT experience clearer, more efficient, and easier to use.' },
-      ].map((p, i) => ({
-        ...p,
-        rule: (i === 3 || i === 7) ? 'none' : '1px solid var(--line)',
-        detailMax: this.state.procHover === i ? '200px' : '0px',
-        detailOp: this.state.procHover === i ? 1 : 0,
-        enter: () => this.setState({ procHover: i }),
-        leave: () => this.setState((st) => (st.procHover === i ? { procHover: null } : null)),
-      })),
-      ...this.screenVals('dash', 'dash'),
-      ...this.screenVals('appt', 'appt'),
-      ...this.screenVals('client', 'client'),
-      ...this.screenVals('tasks', 'tasks'),
+      hdCls: this.state.solid ? 'hd s' : 'hd',
+      setProg: function (el) { self.prog = el; },
+      tabs: this.D.map(function (x, i) { var on = i === S.s; return { label: x.title, cls: on ? 'on' : '', pr: on ? 'true' : 'false', go: function () { self.setState({ s: i }); try { var sb = document.querySelector('.scr-bar'); if (sb && sb.getBoundingClientRect().top < 80) { var t = document.getElementById('screens'); var b = document.querySelector('.scr'); if (b) window.scrollTo({ top: window.scrollY + b.getBoundingClientRect().top - 150, behavior: 'smooth' }); } } catch (e) {} } }; }),
+      aCls: isA ? 'on r' : '', pCls: isA ? '' : 'on', aPr: isA ? 'true' : 'false', pPr: isA ? 'false' : 'true',
+      showA: function () { self.setState({ v: 'a', c: 82 }); }, showP: function () { self.setState({ v: 'p', c: 18 }); },
+      k2: k2, cmpPos: S.c + '%', cmpV: String(S.c),
+      cmpIn: function (e) { var v = Number(e && e.target ? e.target.value : 50); self.setState({ c: v, v: v < 50 ? 'p' : 'a' }); },
+      k: k,
+      cap: d.title + (isA ? ' · current system' : ' · redesign proposal'),
+      tagCls: isA ? 'tg a' : 'tg p', tagLbl: isA ? 'AUDIT FINDINGS' : 'PROPOSAL',
+      scr: { title: d.title, intro: d.intro },
+      items: (isA ? d.a : d.p).map(function (x, i) { return { n: '0' + (i + 1), t: x[0], b: x[1] }; })
     };
   }
 }
-
 </script>
 </body>
 </html>
