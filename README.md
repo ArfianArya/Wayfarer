@@ -15,5 +15,5 @@ which copies the site into `dist/`). `.assetsignore` lists files that are not pu
 
 `wf-runtime.js` renders the page templates (the `{{ }}` placeholders, show/hide
 and repeat blocks, clicks). `case.css` styles the case-study pages. Images are in
-`assets/`;
+`assets/`.
 Behance covers are in `assets/behance/`, named by Behance project ID.
