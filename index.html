@@ -1146,7 +1146,7 @@ class Component extends DCLogic {
       cvLeave: function () { self.m.on = false; },
       reshape: function () { if (self.P) self.setShape((self.state.shape + 1) % 6); },
       shapeLbl: 'FORM 0' + (S.shape + 1) + ' · ' + this.SHAPES[S.shape] + ' — CLICK TO RESHAPE',
-      crafts: this.CRAFTS.map(function (c, i) { var on = i === S.craft; return { n: '0' + (i + 1) + ' — ' + c[0], t: c[1], h: c[2], h2: c[3], p: c[4], tags: c[5], cls: 'ai k' + i + (on ? ' on' : ''), ex: on ? 'true' : 'false', m0: i === 0, m1: i === 1, m2: i === 2, m3: i === 3, go: function () { if (self.state.craft !== i) self.setState({ craft: i }); } }; }),
+      crafts: this.CRAFTS.map(function (c, i) { var on = i === S.craft; return { n: '0' + (i + 1), t: c[1], h: c[2], h2: c[3], p: c[4], tags: c[5], cls: 'ai k' + i + (on ? ' on' : ''), ex: on ? 'true' : 'false', m0: i === 0, m1: i === 1, m2: i === 2, m3: i === 3, go: function () { if (self.state.craft !== i) self.setState({ craft: i }); } }; }),
       beam: (S.step / 4 * 100) + '%',
       steps: this.STEPS.map(function (s, i) { var on = i === S.step; return { m: s[0], t: s[1], d: s[2], cls: on ? 'pb on' : (i < S.step ? 'pb done' : 'pb'), pr: on ? 'true' : 'false', go: function () { self.setState({ step: i, auto: false }); } }; }),
       autoLbl: S.auto ? '❚❚ PAUSE' : '▶ PLAY',
