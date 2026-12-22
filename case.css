@@ -897,3 +897,31 @@ a{color:#111111}a:hover{color:#5B3FD9}
   .t-gl .pov > .seg,.t-mm .cs > .seg{width:100%;box-sizing:border-box}
   .t-gl .pov > .seg button,.t-mm .cs > .seg button{flex:1 0 auto;padding:0 10px;text-align:center}
 }
+
+/* table of content on small screens (case-toc.js): bottom bar, clear of the sticky tabs at the top */
+.jmp{display:none}
+@media (max-width:1100px){
+  .jmp{display:block;position:relative;z-index:90;font-family:var(--body)}
+  .jmp-b{all:unset;box-sizing:border-box;cursor:pointer;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:min(calc(100% - 36px),400px);height:50px;padding:0 8px 0 18px;border-radius:999px;overflow:hidden;background:#111;color:#fff;box-shadow:0 0 0 4px #fff,0 10px 26px rgba(17,17,17,.24);opacity:0;visibility:hidden;transform:translate(-50%,24px);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s;-webkit-tap-highlight-color:transparent}
+  .jmp.in .jmp-b{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+  .jmp-b:focus-visible{outline:2px solid var(--acc);outline-offset:5px}
+  .jmp-n{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.65)}
+  .jmp-t{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jmp-i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;transition:transform .3s}
+  .jmp.open .jmp-i{transform:rotate(180deg)}
+  .jmp-p{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+  .jmp-l{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:2px;width:min(calc(100% - 36px),400px);max-height:min(62vh,540px);overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:24px;background:#fff;box-shadow:0 24px 60px rgba(17,17,17,.28);opacity:0;visibility:hidden;transform:translate(-50%,12px) scale(.98);transform-origin:bottom;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+  .jmp.open .jmp-l{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+  .jmp-l a{flex:none;display:flex;flex-direction:column;gap:3px;padding:11px 16px;border-radius:16px;color:#2A2A2A;text-decoration:none}
+  .jmp-l a:hover{background:var(--warm);color:#2A2A2A}
+  .jmp-l a:focus-visible{outline-offset:-2px}
+  .jmp-l a.on{background:#111;color:#fff}
+  .jmp-o{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2)}
+  .jmp-l a.on .jmp-o{color:rgba(255,255,255,.65)}
+  .jmp-s{font-size:14.5px;line-height:1.4}
+  .jmp-l a.on .jmp-s{font-weight:600}
+  .jmp-x{position:fixed;inset:0;background:rgba(10,10,10,.35);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+  .jmp.open .jmp-x{opacity:1;visibility:visible;transition:opacity .25s}
+}
+@media (max-width:1100px) and (prefers-reduced-motion:reduce){.jmp *{transition:none !important}}
+@media print{.jmp{display:none}}

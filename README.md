@@ -14,6 +14,7 @@ which copies the site into `dist/`). `.assetsignore` lists files that are not pu
 | MediaMICE case study | mediamice.html |
 
 `wf-runtime.js` renders the page templates (the `{{ }}` placeholders, show/hide
-and repeat blocks, clicks). `case.css` styles the case-study pages. Images are in
+and repeat blocks, clicks). `case.css` styles the case-study pages. `case-toc.js` turns their side table of content
+into a bottom bar at 1100px and narrower. Images are in
 `assets/`.
 Behance covers are in `assets/behance/`, named by Behance project ID.
