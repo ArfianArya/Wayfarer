@@ -891,3 +891,9 @@ a{color:#111111}a:hover{color:#5B3FD9}
   .t-vetit .scr-bar .seg:first-child button{flex:0 0 auto;padding:0 13px}
   .t-vetit .scr-bar .seg:last-child button{flex:1 1 0;padding:0;text-align:center}
 }
+
+/* Gamuda + MediaMICE sticky tabs on phones: fill the text column so copy doesn't show beside the pill */
+@media (max-width:700px){
+  .t-gl .pov > .seg,.t-mm .cs > .seg{width:100%;box-sizing:border-box}
+  .t-gl .pov > .seg button,.t-mm .cs > .seg button{flex:1 0 auto;padding:0 10px;text-align:center}
+}

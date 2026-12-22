@@ -254,7 +254,7 @@ class Component extends DCLogic {
       d0Cls: S.d === 0 ? 'on r' : '', d1Cls: S.d === 1 ? 'on' : '', d0Pr: S.d === 0 ? 'true' : 'false', d1Pr: S.d === 1 ? 'true' : 'false',
       pickD0: function () { self.setState({ d: 0 }); }, pickD1: function () { self.setState({ d: 1 }); },
       isMin: S.d === 0, isNeo: S.d === 1,
-      pages: this.P.map(function (x, i) { var on = i === S.p; return { label: x[0], short: ({ 'Homepage': 'Home', 'Article details': 'Article' })[x[0]] || x[0], cls: on ? 'on r' : '', pr: on ? 'true' : 'false', go: function () { self.setState({ p: i }); if (self.brw) self.brw.scrollTop = 0; } }; }),
+      pages: this.P.map(function (x, i) { var on = i === S.p; return { label: x[0], short: ({ 'Homepage': 'Home', 'Article details': 'Article' })[x[0]] || x[0], cls: on ? 'on r' : '', pr: on ? 'true' : 'false', go: function (e) { self.setState({ p: i }); var tb = e && e.currentTarget, sg = tb && tb.closest ? tb.closest('.seg') : null; if (sg && sg.scrollWidth > sg.clientWidth) { var tr = tb.getBoundingClientRect(), sr = sg.getBoundingClientRect(); sg.scrollTo({ left: sg.scrollLeft + tr.left - sr.left - (sr.width - tr.width) / 2, behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } if (self.brw) self.brw.scrollTop = 0; } }; }),
       k0: S.p === 0, k1: S.p === 1, k2: S.p === 2, k3: S.p === 3,
       pg: { n: '0' + (S.p + 1), label: pg[0], url: pg[1], desc: pg[2], al: pg[0] + ' full-length design, scrollable' }
     };
