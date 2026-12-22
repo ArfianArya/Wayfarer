@@ -250,7 +250,7 @@ class Component extends DCLogic {
     return {
       hdCls: this.state.solid ? 'hd s' : 'hd',
       setProg: function (el) { self.prog = el; },
-      tabs: this.D.map(function (x, i) { var on = i === S.s; return { label: x.title, cls: on ? 'on' : '', pr: on ? 'true' : 'false', go: function () { self.setState({ s: i }); try { var sb = document.querySelector('.scr-bar'); if (sb && sb.getBoundingClientRect().top < 80) { var t = document.getElementById('screens'); var b = document.querySelector('.scr'); if (b) window.scrollTo({ top: window.scrollY + b.getBoundingClientRect().top - 150, behavior: 'smooth' }); } } catch (e) {} } }; }),
+      tabs: this.D.map(function (x, i) { var on = i === S.s; return { label: x.title, cls: on ? 'on' : '', pr: on ? 'true' : 'false', go: function (e) { self.setState({ s: i }); var tb = e && e.currentTarget, sg = tb && tb.closest ? tb.closest('.seg') : null; if (sg && sg.scrollWidth > sg.clientWidth) sg.scrollTo({ left: tb.offsetLeft - sg.offsetLeft - (sg.clientWidth - tb.offsetWidth) / 2, behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); try { var sb = document.querySelector('.scr-bar'); if (sb && sb.getBoundingClientRect().top < 80) { var t = document.getElementById('screens'); var b = document.querySelector('.scr'); if (b) window.scrollTo({ top: window.scrollY + b.getBoundingClientRect().top - sb.offsetHeight - 86, behavior: 'smooth' }); } } catch (e) {} } }; }),
       aCls: isA ? 'on r' : '', pCls: isA ? '' : 'on', aPr: isA ? 'true' : 'false', pPr: isA ? 'false' : 'true',
       showA: function () { self.setState({ v: 'a', c: 82 }); }, showP: function () { self.setState({ v: 'p', c: 18 }); },
       k2: k2, cmpPos: S.c + '%', cmpV: String(S.c),

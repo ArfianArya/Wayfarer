@@ -881,3 +881,13 @@ a{color:#111111}a:hover{color:#5B3FD9}
 
 /* VetIT notice: stay inside the content gutter */
 .pg .pinfo .warn{margin-inline:max(var(--gut),calc((100% - 1440px)/2 + var(--gut)));margin-bottom:40px}
+
+/* VetIT sticky tabs on phones: screens scroll in one row, Audit / Proposal split the row below */
+@media (max-width:700px){
+  .t-vetit .scr-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100%;padding:6px;border-radius:26px;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 0 0 1px var(--ln),0 10px 26px rgba(17,17,17,.1)}
+  .t-vetit .scr-bar .seg{display:flex;flex-wrap:nowrap;width:100%;box-sizing:border-box;margin:0;border-radius:20px}
+  .t-vetit .scr-bar .seg:first-child{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .t-vetit .scr-bar .seg:first-child::-webkit-scrollbar{display:none}
+  .t-vetit .scr-bar .seg:first-child button{flex:0 0 auto;padding:0 13px}
+  .t-vetit .scr-bar .seg:last-child button{flex:1 1 0;padding:0;text-align:center}
+}
